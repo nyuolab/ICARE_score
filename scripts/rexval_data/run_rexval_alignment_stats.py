@@ -34,8 +34,10 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from clinical_stats.bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
+    bootstrap_metric_replicates,
     holm_adjust,
     make_indices,
+    mean_per_rater_from_matrix,
     null_centered_pvalue,
     paired_comparison_table,
     percentile_ci,
@@ -79,7 +81,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--mode",
-        choices=["original", "fractional", "pairwise"],
+        choices=["original", "fractional", "pairwise", "clinician_set"],
         required=True,
     )
     p.add_argument(
@@ -328,6 +330,65 @@ def joint_eligible_original(
     return float(prop[unique].mean()), float(base[unique].mean())
 
 
+
+def study_scores_clinician_set(
+    E: np.ndarray,
+    scores: Dict[str, np.ndarray],
+) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray], np.ndarray, int]:
+    """Clinician-set rule: skip 4-way rater ties; else 1 iff metric tops ⊆ rater best set.
+
+    Returns
+    -------
+    matrices : metric -> (S, R) with {0,1,nan}
+    per_rater_pct : metric -> (R,) alignment % per rater
+    ir_study : (S,) pairwise set-containment agreement among scored rater pairs
+    n_scored : number of (study, rater) observations that are not 4-way ties
+    """
+    S, C, R = E.shape
+    Sr = E == E.min(axis=1, keepdims=True)  # [S, C, R]
+    k = Sr.sum(axis=1)  # [S, R]
+    n_scored = int((k != 4).sum())
+
+    matrices: Dict[str, np.ndarray] = {}
+    per_rater_pct: Dict[str, np.ndarray] = {}
+    for m, sc in scores.items():
+        Sm = sc == sc.max(axis=1, keepdims=True)  # [S, C]
+        mat = np.full((S, R), np.nan, dtype=float)
+        for r in range(R):
+            for s in range(S):
+                if k[s, r] == 4:
+                    continue
+                # 1 iff every metric top is in the rater best set
+                mat[s, r] = 1.0 if bool(np.all(~Sm[s] | Sr[s, :, r])) else 0.0
+        matrices[m] = mat
+        counts = np.sum(~np.isnan(mat), axis=0)
+        matches = np.nansum(mat, axis=0)
+        pct = np.divide(
+            100.0 * matches,
+            counts,
+            out=np.full(R, np.nan, dtype=float),
+            where=counts > 0,
+        )
+        per_rater_pct[m] = pct
+
+    # Inter-rater under the same rule: treat other rater's best set as metric tops.
+    # For ordered pair (a, b) on studies where both scored: 1 iff Sr_b ⊆ Sr_a.
+    # Study-level value = mean over ordered pairs with both scored; nan if none.
+    pairs = list(itertools.combinations(range(R), 2))
+    ir_study = np.full(S, np.nan, dtype=float)
+    for s in range(S):
+        vals = []
+        for a, b in pairs:
+            if k[s, a] == 4 or k[s, b] == 4:
+                continue
+            # both directions
+            vals.append(1.0 if bool(np.all(~Sr[s, :, b] | Sr[s, :, a])) else 0.0)
+            vals.append(1.0 if bool(np.all(~Sr[s, :, a] | Sr[s, :, b])) else 0.0)
+        if vals:
+            ir_study[s] = float(np.mean(vals)) * 100.0
+    return matrices, per_rater_pct, ir_study, n_scored
+
+
 def run_mode(args: argparse.Namespace) -> None:
     studies, E, scores, raters = load_study_tables()
     cand_order = ["radgraph", "bertscore", "s_emb", "bleu"]
@@ -342,6 +403,10 @@ def run_mode(args: argparse.Namespace) -> None:
         )
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    per_rater_pct: Dict[str, np.ndarray] | None = None
+    n_scored_obs: int | None = None
+    matrices: Dict[str, np.ndarray] | None = None
 
     if args.mode == "original":
         per_study, ir_study = study_scores_original(E, scores, cand_order)
@@ -363,15 +428,36 @@ def run_mode(args: argparse.Namespace) -> None:
             else "alternative_fractional"
         )
         points = {m: float(np.nanmean(per_study[m])) for m in ALL_METRICS}
-    else:
+    elif args.mode == "pairwise":
         per_study, ir_study, den = study_scores_pairwise(E, scores)
         result_class = "alternative_pairwise"
         points = {m: float(np.nanmean(per_study[m])) for m in ALL_METRICS}
+    elif args.mode == "clinician_set":
+        matrices, per_rater_pct, ir_study, n_scored_obs = study_scores_clinician_set(
+            E, scores
+        )
+        result_class = "alternative_clinician_set"
+        # Study-level export: mean over raters who scored the study (nan if none).
+        per_study = {
+            m: np.nanmean(matrices[m], axis=1) * 100.0 for m in ALL_METRICS
+        }
+        points = {m: mean_per_rater_from_matrix(matrices[m]) for m in ALL_METRICS}
+    else:
+        raise ValueError(f"Unknown mode: {args.mode}")
 
     idx_ci = make_indices(S, args.n_boot_ci, args.seed)
     idx_paired = make_indices(S, args.n_boot_paired, args.seed)
-    boot_ci = bootstrap_mean_of_study_scores(per_study, idx_ci)
-    boot_paired = bootstrap_mean_of_study_scores(per_study, idx_paired)
+    if args.mode == "clinician_set":
+        assert matrices is not None
+        boot_ci = bootstrap_metric_replicates(
+            matrices, idx_ci, mean_per_rater_from_matrix
+        )
+        boot_paired = bootstrap_metric_replicates(
+            matrices, idx_paired, mean_per_rater_from_matrix
+        )
+    else:
+        boot_ci = bootstrap_mean_of_study_scores(per_study, idx_ci)
+        boot_paired = bootstrap_mean_of_study_scores(per_study, idx_paired)
     # Allow NaNs only in fractional_no4way edge cases; otherwise require finite.
     for name, reps in boot_paired.items():
         if args.mode == "fractional" and args.exclude_four_way_ties:
@@ -384,21 +470,25 @@ def run_mode(args: argparse.Namespace) -> None:
     rows = []
     for m in ALL_METRICS:
         lo, hi = percentile_ci(boot_ci[m][np.isfinite(boot_ci[m])])
-        rows.append(
-            {
-                "dataset": "ReXVal",
-                "protocol": args.mode,
-                "metric": m,
-                "n_studies": S,
-                "point": points[m],
-                "ci_lo": lo,
-                "ci_hi": hi,
-                "n_boot": args.n_boot_ci,
-                "seed": args.seed,
-                "result_class": result_class,
-                "exclude_four_way_ties": bool(args.exclude_four_way_ties),
-            }
-        )
+        row = {
+            "dataset": "ReXVal",
+            "protocol": args.mode,
+            "metric": m,
+            "n_studies": S,
+            "point": points[m],
+            "ci_lo": lo,
+            "ci_hi": hi,
+            "n_boot": args.n_boot_ci,
+            "seed": args.seed,
+            "result_class": result_class,
+            "exclude_four_way_ties": bool(args.exclude_four_way_ties),
+        }
+        if args.mode == "clinician_set":
+            assert per_rater_pct is not None and n_scored_obs is not None
+            row["n_scored_rater_studies"] = int(n_scored_obs)
+            for ri, rater_id in enumerate(raters):
+                row[f"rater_{rater_id}"] = float(per_rater_pct[m][ri])
+        rows.append(row)
     ci_df = pd.DataFrame(rows)
     ci_path = out_dir / f"rexval_{args.mode}_alignment_ci.csv"
     ci_df.to_csv(ci_path, index=False)
@@ -532,6 +622,40 @@ def run_mode(args: argparse.Namespace) -> None:
     }
     meta_path = out_dir / f"rexval_{args.mode}_analysis_metadata.json"
     meta_path.write_text(json.dumps(meta, indent=2, default=float))
+
+    forest_path = None
+    if args.mode == "clinician_set":
+        assert per_rater_pct is not None and n_scored_obs is not None
+        # Fig. 2e schema (panel_rexval_forest_per_rater.csv):
+        # metric, mean, ci_lo, ci_hi, inter_rater_pct, n_studies, rater_*
+        # inter_rater_pct: mean over studies of pairwise set-containment under the
+        # same rule (other rater's best set used as metric tops; both directions).
+        forest_rows = []
+        for m in ALL_METRICS:
+            lo, hi = percentile_ci(boot_ci[m][np.isfinite(boot_ci[m])])
+            d = {
+                "metric": m,
+                "mean": float(points[m]),
+                "ci_lo": float(lo),
+                "ci_hi": float(hi),
+                "inter_rater_pct": float(ir_point),
+                "n_studies": int(S),
+                "n_scored_rater_studies": int(n_scored_obs),
+            }
+            for ri, rater_id in enumerate(raters):
+                d[f"rater_{rater_id}"] = float(per_rater_pct[m][ri])
+            forest_rows.append(d)
+        forest_path = out_dir / "panel_rexval_forest_per_rater.csv"
+        pd.DataFrame(forest_rows).to_csv(forest_path, index=False)
+        meta["outputs"]["forest"] = str(forest_path)
+        meta["n_scored_rater_studies"] = int(n_scored_obs)
+        meta["inter_rater_definition"] = (
+            "Per study, among rater pairs where neither has a 4-way best-set tie: "
+            "score 1 in direction (a<-b) iff rater b's best set is a subset of "
+            "rater a's best set (same containment rule as metric tops ⊆ rater best); "
+            "average both directions; then mean over studies with ≥1 such pair."
+        )
+        meta_path.write_text(json.dumps(meta, indent=2, default=float))
 
     print(f"ReXVal mode={args.mode} complete.")
     print(f"  inter-rater: {ir_point:.2f}% [{ir_lo:.2f}, {ir_hi:.2f}]")
