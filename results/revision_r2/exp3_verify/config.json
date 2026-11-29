@@ -1,0 +1,46 @@
+{
+  "radpref": {
+    "dataset": "RadPref",
+    "unit": "(case, rater) per metric; single C1\u2013C2 pair per case",
+    "rows_per_metric": 300,
+    "n_cases": 100,
+    "n_raters": 3,
+    "n_pairs_per_sample": 1,
+    "score_gap": "|metric(C1) - metric(C2)|",
+    "clinician_tie": "equal 1\u20135 ratings \u2192 Indecision",
+    "metric_tie": "decisive rater + equal metric scores \u2192 Misalignment",
+    "alignment": "metric preference matches clinician preference",
+    "misalignment": "decisive rater and metric disagree, or metric tie",
+    "binning": "pd.qcut(gap, q=5, duplicates='drop') then Q1..Qn"
+  },
+  "rexval": {
+    "dataset": "ReXVal",
+    "unit": "(study, candidate-pair, rater) per metric; all C(4,2)=6 pairs",
+    "rows_per_metric": 1800,
+    "n_studies": 50,
+    "n_raters": 6,
+    "n_pairs_per_sample": 6,
+    "score_gap": "|score[a] - score[b]| for each candidate pair",
+    "clinician_tie": "equal clinically significant error counts \u2192 Indecision",
+    "metric_tie": "decisive rater + equal metric scores \u2192 Misalignment",
+    "alignment": "metric preference matches clinician preference (fewer errors)",
+    "misalignment": "decisive rater and metric disagree, or metric tie",
+    "binning": "pd.qcut(gap, q=5, duplicates='drop') then Q1..Qn"
+  },
+  "metrics": [
+    "ICARE_AVG",
+    "ICARE_PREDEFINED",
+    "BLEU",
+    "SembScore",
+    "BERTScore",
+    "GREEN",
+    "RadCliQ-v1",
+    "RadGraph",
+    "AlignScore",
+    "CRIMSON"
+  ],
+  "existing_csv": {
+    "radpref": "/gpfs/data/oermannlab/users/rd3571/ICARE_score_rev_stats/results/revision_r2/exp3/radpref_panel_triptych.csv",
+    "rexval": "/gpfs/data/oermannlab/users/rd3571/ICARE_score_rev_stats/results/revision_r2/exp3/rexval_panel_triptych.csv"
+  }
+}

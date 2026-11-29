@@ -1,0 +1,82 @@
+{
+  "radpref_csv": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv",
+    "sha256": "88bd4102e65faec9f930c2f9f4256a27b6e4711e022935281f0c5789999f6dde",
+    "exists": true
+  },
+  "radpref_ann_u1": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/CRIMSON/RadPref/radiologist_annotations/user_1.json",
+    "sha256": "b3f65de868c9124db880d238bb74bf3dd302b3af6be3cb980c402d8cfb5fd481",
+    "exists": true
+  },
+  "radpref_ann_u2": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/CRIMSON/RadPref/radiologist_annotations/user_2.json",
+    "sha256": "89ca347cccd9fd0b27e7cfc6da2025f49ec0337e44c5b27b46606ed49d3a23b6",
+    "exists": true
+  },
+  "radpref_ann_u3": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/CRIMSON/RadPref/radiologist_annotations/user_3.json",
+    "sha256": "9fa291d8f1c75606ec0b4bc17c4484468baef3cd48157bda4d0f789e9540ffc5",
+    "exists": true
+  },
+  "rexval_labels": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/rexval_physionet_labels/physionet.org/files/rexval-dataset/1.0.0/6_valid_raters_per_rater_error_categories.csv",
+    "sha256": "1a909dccfec69d79b5dca6696b2b81d1c4001cc646c3868d82fead19e4306467",
+    "exists": true
+  },
+  "rexval_csv": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/rexval/RexVal_test_icare_200.csv",
+    "sha256": "72450d23b3c248f35be31fa2d287e002d13fa5a26e5f6a49f070bc990066c75e",
+    "exists": true
+  },
+  "icare_avg_gt_radpref": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "f5f202aae460c61c15f20255e1ea5158362e3bcd6b030527b26a01dec1dd9232",
+    "exists": true
+  },
+  "icare_avg_gen_radpref": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/eval_seed_123/shuffled_ans_choices_data/gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "9daeb3be9a85fb1d4f0f4e33838813bd8e9823e2bbc2e7e7efe7f44f6f9f1903",
+    "exists": true
+  },
+  "icare_pred_radpref": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/predefined/eval_seed_123/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "00f007b11f76d1db0fd55e7ae4d729d531e9880ff249643a0201864a1539d4cd",
+    "exists": true
+  },
+  "icare_avg_gt_rexval": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "903dfb2b15724e17e1a4b02cb993b061f08b3c6bb18dbd8a00747099b03ef29c",
+    "exists": true
+  },
+  "icare_avg_gen_rexval": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data/gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "a6f6b6980b8bba5aa0e1b20528e6290b84560c12edca07bda5f0b702d1fe43fa",
+    "exists": true
+  },
+  "icare_pred_rexval": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/predefined/eval_seed_123/mcqa_eval/mcq_eval_report_level_stats.csv",
+    "sha256": "6aae871df58a61e8df28acaa95672cc3319f66b0b529dbad506e33286c17384c",
+    "exists": true
+  },
+  "rexval_crimson": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/crimson_results.json",
+    "sha256": "7b39998bfe80ee80279678178ec4f15e23f3661de11475ee1e3cf655f7f0963e",
+    "exists": true
+  },
+  "rexval_green": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/green/rexval_prepared_green_results.csv",
+    "sha256": "37f1dea03e2aa7da725be18459dc5c638f686f1db94fb6fc490cb257667550c6",
+    "exists": true
+  },
+  "rexval_align": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/alignscore/rexval_prepared_alignscore_results.csv",
+    "sha256": "8872f5a7db7cfd1e09be8f4ff9cc57f39df55fab60fa7aae06712fa2725afc85",
+    "exists": true
+  },
+  "rexval_rrg": {
+    "path": "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/rexval_test_200/rexval_prepared_results.csv",
+    "sha256": "b850aa1502c6af1efcc30d0015cb2fa0ea4710ef538beb3abb0dbc2cae582454",
+    "exists": true
+  }
+}
