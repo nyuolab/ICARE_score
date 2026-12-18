@@ -24,11 +24,13 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-RADPREF = Path("outputs/radpref")
-REXVAL_STATS = Path("outputs/rexval/rexval_test_200/clinical_alignment_stats")
-REXVAL_PAIRWISE = REXVAL_STATS / "pairwise"
+RESULTS = Path("data/processed/results")
+RADPREF = RESULTS / "radpref"
+REXVAL_ROOT = RESULTS / "rexval"
+REXVAL_PAIRWISE = REXVAL_ROOT
+IUXRAY_PROC = RESULTS / "iuxray"
+
 IUXRAY_PLOTS = Path("outputs/IU_xray/plots")
-SCORE_GAP = Path("outputs/score_gap")
 CLUSTERING = Path("data/processed/clustering")
 K_SENSITIVITY = CLUSTERING / "k_sensitivity"
 FIG_A10 = Path("outputs/figures/k_sensitivity/SourceData_R2_csv")
@@ -176,25 +178,23 @@ def main() -> None:
         "Fig2e_rexval_alignment.csv": REXVAL_PAIRWISE / "panel_rexval_forest_per_rater_pairwise.csv",
         "Fig3a_bradley_terry_rankings.csv": IUXRAY_PLOTS / "Fig3a_bradley_terry_rankings.csv",
         "Fig3b_icare_score_distributions.csv": IUXRAY_PLOTS / "Fig3b_icare_score_distributions.csv",
-        "Fig3c_matched_perturbation.csv": IUXRAY_PLOTS / "controlled_perturbation_data.csv",
+        "Fig3c_matched_perturbation.csv": IUXRAY_PROC / "controlled_perturbation_data.csv",
         "ExtFigA2_radpref_correlations.csv": RADPREF / "panel_radpref_correlation.csv",
-        "FigA4_perturbation.csv": IUXRAY_PLOTS
-        / "perturbation_word_level/model_seed_1/eval_seed_123/plot_data.csv",
+        "FigA4_perturbation.csv": IUXRAY_PROC
+        / "plots/perturbation_word_level/model_seed_1/eval_seed_123/plot_data.csv",
         "FigA5_icare_report_level_stability.csv": IUXRAY_PLOTS / "FigA4_icare_report_level_stability.csv",
-        "ExtFigA8_rexval_top1.csv": REXVAL_STATS / "clinician_set/panel_rexval_forest_per_rater.csv",
-        "ExtFigA9_radpref_score_gap.csv": SCORE_GAP / "radpref_panel_triptych.csv",
-        "ExtFigA9_rexval_score_gap.csv": SCORE_GAP / "rexval_panel_triptych.csv",
+        "ExtFigA8_rexval_top1.csv": REXVAL_ROOT / "panel_rexval_forest_per_rater_clinician_set.csv",
+        "ExtFigA9_radpref_score_gap.csv": RADPREF / "radpref_panel_triptych.csv",
+        "ExtFigA9_rexval_score_gap.csv": REXVAL_ROOT / "rexval_panel_triptych.csv",
         "ExtFigA10_k_sensitivity.csv": FIG_A10 / "FigB_grid.csv",
         "ExtFigA11_seed_consistency.csv": FIG_A11 / "FigA_panels_abc.csv",
         "ExtFigA11_cluster_names.csv": FIG_A11 / "FigA_key.csv",
         "ExtFigA11_cluster_table.csv": FIG_A11 / "TableA_clusters.csv",
         "ExtFigA11_summary.csv": FIG_A11 / "TableA_summary.csv",
-        "ExtTabA1_rexval_correlations.csv": Path(
-            "outputs/rexval/rexval_test_200/rexval_correlation_table.csv"
-        ),
+        "ExtTabA1_rexval_correlations.csv": REXVAL_ROOT / "rexval_correlation_table.csv",
     }
     paired = {
-        "ExtTabA5_radpref.csv": RADPREF / "clinical_alignment_stats/radpref_paired_comparisons.csv",
+        "ExtTabA5_radpref.csv": RADPREF / "radpref_paired_comparisons.csv",
         "ExtTabA5_rexval.csv": REXVAL_PAIRWISE / "paired_differences.csv",
     }
 

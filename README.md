@@ -213,7 +213,7 @@ Purpose: Exp 4 (cluster *K* sensitivity) and Exp 5 (eval-seed consistency) on th
 
 **Exp 3 (R1-C4):** Fig. 2a–style score-gap quintile triptych on RadPref and ReXVal (figures only) → `results/revision_r2/exp3/` via `python scripts/clinical_stats/run_exp3_score_gap.py` on `cpu_short`.
 
-**ReXVal pairwise (RadPref tie/mismatch rule):** additional standalone analysis → `python scripts/rexval_data/run_rexval_pairwise_tiemismatch.py` (oermannlab). Rater equal clinically significant errors skipped; metric ties count as mismatch. Outputs only under `outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise_tiemismatch/`.
+**ReXVal pairwise (RadPref tie/mismatch rule):** `python scripts/rexval_data/run_rexval_pairwise_alignment.py` (oermannlab). Rater equal clinically significant errors skipped; metric ties count as mismatch. Frozen tables: `data/processed/results/rexval/paired_differences.csv` (Ext. Table A5) and `panel_rexval_forest_per_rater_pairwise.csv` (Fig. 2e); runtime copies under `outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise/`. The Colab/export label `ReXVal:pairwise_tiemismatch` and legacy filename `panel_rexval_forest_per_rater_pairwise_tiemismatch.csv` refer to the same analysis.
 
 **Outputs:** `results/revision_r2/exp4/` and `results/revision_r2/exp5/` with `model_seeds_all/` (primary) and `model_seed_1/` subdirectories. Summaries + figures are committed; large CSVs / `.npy` / assignments are gitignored.
 

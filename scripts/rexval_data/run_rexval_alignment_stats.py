@@ -531,7 +531,8 @@ def run_mode(args: argparse.Namespace) -> None:
     export["inter_rater_study"] = ir_study
     for m in ALL_METRICS:
         export[f"align_{m}"] = per_study[m]
-    export_path = out_dir / f"rexval_{args.mode}_study_aligned_scores.csv"
+    export_path = REPO_ROOT / "data/processed/results/rexval" / f"rexval_{args.mode}_study_aligned_scores.csv"
+        export_path.parent.mkdir(parents=True, exist_ok=True)
     export.to_csv(export_path, index=False)
 
     # Jointly eligible sensitivity (original mode only).

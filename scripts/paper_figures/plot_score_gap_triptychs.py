@@ -16,8 +16,8 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SRC_DIR = REPO_ROOT / "results" / "revision_r2" / "exp3"
-OUT_DIR = REPO_ROOT / "results" / "revision_r2" / "figures_hires"
+PROC = REPO_ROOT / "data/processed/results"
+OUT_DIR = REPO_ROOT / "outputs/figures/score_gap_triptychs"
 
 PLOT_ORDER = [
     "ICARE (2025)",
@@ -203,11 +203,10 @@ def plot_triptych(trip: pd.DataFrame, header: str, stem: str) -> None:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     jobs = [
-        ("radpref_panel_triptych.csv", "RadPref: score gap vs clinician certainty", "radpref_fig2a_triptych"),
-        ("rexval_panel_triptych.csv", "ReXVal: score gap vs clinician certainty", "rexval_fig2a_triptych"),
+        (PROC / "radpref/radpref_panel_triptych.csv", "RadPref: score gap vs clinician certainty", "radpref_fig2a_triptych"),
+        (PROC / "rexval/rexval_panel_triptych.csv", "ReXVal: score gap vs clinician certainty", "rexval_fig2a_triptych"),
     ]
-    for csv_name, header, stem in jobs:
-        path = SRC_DIR / csv_name
+    for path, header, stem in jobs
         trip = pd.read_csv(path)
         plot_triptych(trip, header, stem)
         print(f"Wrote {stem}.pdf/.png from {path}")
