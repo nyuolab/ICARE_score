@@ -28,7 +28,7 @@ from scipy.optimize import linear_sum_assignment
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from question_categorization_and_analysis.make_r2_supp_figures import (  # noqa: E402
+from question_categorization_and_analysis.cluster_supp_io import (  # noqa: E402
     MODEL_ORDER,
     all_concept_match_info,
     display,
@@ -509,7 +509,7 @@ def run(repo: Path) -> None:
             n_same = int((sub.side == sub.side_at_K20).sum())
             agree[f"{md} | K={k}"] = f"{100.0 * n_same / K20:.0f}%"
     wide = pd.concat([pd.DataFrame(meta_rows), pd.DataFrame([agree])], ignore_index=True)
-    wide.to_csv(out / "SuppTableD_hungarian.csv", index=False)
+    wide.to_csv(out / "concept_matching_hungarian.csv", index=False)
 
     md_lines = [
         "# Supp Table D (Hungarian assignment)",
