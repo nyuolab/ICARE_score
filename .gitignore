@@ -29,7 +29,8 @@ logs/
 Thumbs.db
 
 
-# Revision R2 large intermediates (keep summary.md, figures, gate.md, plan)
+# Local clustering reruns (frozen tables live under data/processed/clustering/)
+results/clustering_work/
 results/clustering_work/**/clustered_questions_K*.csv
 results/clustering_work/**/clustered_questions_with_names_K*.csv
 results/clustering_work/**/scores_*.csv

@@ -4,13 +4,11 @@ Designed for RadPref / ReXVal clinical-alignment statistics:
   - shared resampling indices across metrics
   - percentile 95% CIs on paired bootstrap differences (10,000 resamples by default)
   - unadjusted paired comparisons (48 paper comparisons across datasets)
-
-``holm_adjust`` and ``null_centered_pvalue`` remain for legacy sensitivity exports.
 """
 
 from __future__ import annotations
 
-from typing import Callable, Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Callable, Dict, List, Mapping, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -30,44 +28,6 @@ def percentile_ci(replicates: np.ndarray, alpha: float = 0.05) -> Tuple[float, f
         replicates, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)]
     )
     return float(lo), float(hi)
-
-
-def null_centered_pvalue(observed_diff: float, boot_diff: np.ndarray) -> float:
-    """Approximate two-sided null-centered bootstrap p-value (RRG-Pref convention)."""
-    boot_diff = np.asarray(boot_diff, dtype=float)
-    if boot_diff.ndim != 1:
-        raise ValueError("boot_diff must be 1-D")
-    null = boot_diff - observed_diff
-    b = boot_diff.size
-    return float((1 + np.sum(np.abs(null) >= abs(observed_diff))) / (b + 1))
-
-
-def holm_adjust(
-    pvals: Sequence[float], alpha: float = 0.05
-) -> Tuple[np.ndarray, np.ndarray]:
-    """Holm step-down adjustment.
-
-    Returns (adjusted_p, reject) with adjusted_p in the original order.
-    Equivalent to statsmodels multipletests(..., method='holm').
-    """
-    p = np.asarray(pvals, dtype=float)
-    m = p.size
-    if m == 0:
-        return p.copy(), np.array([], dtype=bool)
-    order = np.argsort(p)
-    ranked = p[order]
-    adj = np.empty(m, dtype=float)
-    running = 0.0
-    for i, pv in enumerate(ranked):
-        running = max(running, (m - i) * pv)
-        adj[i] = min(1.0, running)
-    # Enforce monotonicity from largest to smallest rank
-    for i in range(m - 2, -1, -1):
-        adj[i] = min(adj[i], adj[i + 1])
-    out = np.empty(m, dtype=float)
-    out[order] = adj
-    reject = out <= alpha
-    return out, reject
 
 
 def mean_per_rater_from_matrix(matrix: np.ndarray) -> float:
