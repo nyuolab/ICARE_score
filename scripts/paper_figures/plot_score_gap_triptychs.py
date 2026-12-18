@@ -206,7 +206,7 @@ def main() -> None:
         (PROC / "radpref/radpref_panel_triptych.csv", "RadPref: score gap vs clinician certainty", "radpref_fig2a_triptych"),
         (PROC / "rexval/rexval_panel_triptych.csv", "ReXVal: score gap vs clinician certainty", "rexval_fig2a_triptych"),
     ]
-    for path, header, stem in jobs
+    for path, header, stem in jobs:
         trip = pd.read_csv(path)
         plot_triptych(trip, header, stem)
         print(f"Wrote {stem}.pdf/.png from {path}")
