@@ -176,10 +176,16 @@ def export_a4():
     pd.DataFrame(rows).to_csv(OUT / "A04_plotted_values_dataset_level.csv", index=False)
 
     # Composite: match create_separate_plots + create_separate_report_level_plots styling
-    # Original per-panel figsize (10,6) → composite (30, 12)
-    fig = plt.figure(figsize=(30, 12))
-    gs = GridSpec(2, 3, figure=fig, hspace=0.25, wspace=0.18, left=0.05, right=0.98, top=0.92, bottom=0.08)
+    # Taller canvas for bottom shared legend + spacing between rows/titles/labels
+    fig = plt.figure(figsize=(30, 13.5))
+    gs = GridSpec(2, 3, figure=fig, hspace=0.48, wspace=0.22, left=0.09, right=0.98, top=0.88, bottom=0.16)
     row_labels = ["Dataset-level", "Report-level"]
+    # Hierarchy: headings > axis titles > ticks
+    heading_fs = 36
+    axis_title_fs = 26
+    tick_fs = 24
+    legend_handles = None
+    legend_labels = None
     for ci, model in enumerate(order):
         d = data_dict[model]
         for ri in range(2):
@@ -187,10 +193,13 @@ def export_a4():
             if ri == 0:
                 gt_x, gt_y = d["gt_ques"]
                 gen_x, gen_y = d["gen_ques"]
-                ax.plot(gt_x, gt_y, "b-o", linewidth=2, markersize=8, label="Questions from GT Reports")
-                ax.plot(gen_x, gen_y, "r-o", linewidth=2, markersize=8, label="Questions from Generated Reports")
+                line_gt, = ax.plot(gt_x, gt_y, "b-o", linewidth=2, markersize=8, label="Questions from GT Reports")
+                line_gen, = ax.plot(gen_x, gen_y, "r-o", linewidth=2, markersize=8, label="Questions from Generated Reports")
                 ax.set_ylim(0, 100)
                 ylab = "Agreement (%)"
+                if legend_handles is None:
+                    legend_handles = [line_gt, line_gen]
+                    legend_labels = [h.get_label() for h in legend_handles]
             else:
                 gt_x, gt_y, gt_s = d["gt_ques_report"]
                 gen_x, gen_y, gen_s = d["gen_ques_report"]
@@ -202,19 +211,22 @@ def export_a4():
                 ylab = "Mean Agreement (%)"
             ax.set_xlim(0, 105)
             ax.grid(True, linestyle="--", alpha=0.7)
-            ax.tick_params(axis="both", labelsize=22)
+            ax.tick_params(axis="both", labelsize=tick_fs, pad=8)
             for lab in ax.get_xticklabels() + ax.get_yticklabels():
                 lab.set_fontweight("bold")
-            if ri == 1:
-                ax.set_xlabel("Perturbation Intensity (%)", fontsize=24, fontweight="bold")
+            ax.set_xlabel("Perturbation Intensity (%)", fontsize=axis_title_fs, fontweight="bold", labelpad=12)
             if ci == 0:
-                ax.set_ylabel(ylab, fontsize=24, fontweight="bold")
-                ax.text(-0.18, 0.5, row_labels[ri], transform=ax.transAxes, fontsize=22,
+                ax.set_ylabel(ylab, fontsize=axis_title_fs, fontweight="bold", labelpad=12)
+                ax.text(-0.28, 0.5, row_labels[ri], transform=ax.transAxes, fontsize=heading_fs,
                         fontweight="bold", rotation=90, va="center", ha="center")
             if ri == 0:
-                ax.set_title(d["title"], fontsize=22, fontweight="bold", pad=10)
-            if ri == 0 and ci == 2:
-                ax.legend(fontsize=16, prop={"weight": "bold", "size": 16}, loc="upper right")
+                ax.set_title(d["title"], fontsize=heading_fs, fontweight="bold", pad=18)
+    fig.legend(
+        legend_handles, legend_labels,
+        loc="lower center", ncol=2, frameon=True,
+        fontsize=22, prop={"weight": "bold", "size": 22},
+        bbox_to_anchor=(0.5, 0.01),
+    )
     save_tight(fig, "A04_perturbation")
     return {"max_diff": max_diff}
 
