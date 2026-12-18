@@ -2,7 +2,7 @@
 """Exp 3 (R1-C4): Fig. 2a–style score-gap quintile triptych on RadPref and ReXVal.
 
 Figures only — no hypothesis tests. Reuses existing RadPref/ReXVal loaders by import.
-Outputs exclusively under results/revision_r2/exp3/.
+Outputs exclusively under outputs/score_gap/.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO_ROOT / "results" / "revision_r2" / "exp3"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 

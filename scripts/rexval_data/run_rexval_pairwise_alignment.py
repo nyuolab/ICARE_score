@@ -5,7 +5,7 @@ Standalone additional analysis. Imports existing loaders / bootstrap helpers
 read-only; does not modify any other script or prior result files.
 
 Writes exclusively under:
-  outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise_tiemismatch/
+  outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise/
 
 Rules (match RadPref)
 ---------------------
@@ -35,9 +35,10 @@ import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from clinical_stats.bootstrap_utils import (  # noqa: E402
+from bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
     make_indices,
     mean_per_rater_from_matrix,
@@ -53,7 +54,7 @@ from rexval_data.run_rexval_alignment_stats import (  # noqa: E402
 
 OUT_DIR = (
     REPO_ROOT
-    / "outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise_tiemismatch"
+    / "outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise"
 )
 HASH_ROOTS = [
     REPO_ROOT / "outputs",
@@ -266,13 +267,13 @@ def main() -> None:
     boot_ci: Dict[str, np.ndarray] = {
         m: bootstrap_alignment(tensors[m], idx_ci) for m in ALL_METRICS
     }
-    assert_finite_replicates(boot_ci, "ReXVal pairwise_tiemismatch CI")
+    assert_finite_replicates(boot_ci, "ReXVal pairwise CI")
 
     # Paired comparisons (10,000 shared indices)
     boot_paired: Dict[str, np.ndarray] = {
         m: bootstrap_alignment(tensors[m], idx_paired) for m in ALL_METRICS
     }
-    assert_finite_replicates(boot_paired, "ReXVal pairwise_tiemismatch paired")
+    assert_finite_replicates(boot_paired, "ReXVal pairwise paired")
 
     # Inter-rater point + CI
     ir_point = interrater_pct_on_studies(E, all_idx)
@@ -307,7 +308,7 @@ def main() -> None:
         boot_paired,
         PROPOSED,
         BASELINE_METRICS,
-        dataset="ReXVal:pairwise_tiemismatch",
+        dataset="ReXVal:pairwise",
     )
     paired_df.to_csv(OUT_DIR / "paired_differences.csv", index=False)
 
@@ -327,16 +328,16 @@ def main() -> None:
         forest_rows.append(row)
     forest_df = pd.DataFrame(forest_rows)
     forest_df.to_csv(
-        OUT_DIR / "panel_rexval_forest_per_rater_pairwise_tiemismatch.csv",
+        OUT_DIR / "panel_rexval_forest_per_rater_pairwise.csv",
         index=False,
     )
 
     # --- metadata ---
     meta = {
-        "protocol": "pairwise_tiemismatch",
+        "protocol": "pairwise",
         "chance_pct": CHANCE_PCT,
         "commit": git_commit(),
-        "command": "python scripts/rexval_data/run_rexval_pairwise_tiemismatch.py",
+        "command": "python scripts/rexval_data/run_rexval_pairwise.py",
         "worktree": str(REPO_ROOT),
         "out_dir": str(OUT_DIR),
         "n_studies": S,

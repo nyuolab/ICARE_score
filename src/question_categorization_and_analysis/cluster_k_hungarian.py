@@ -39,8 +39,8 @@ from question_categorization_and_analysis.cluster_supp_io import (  # noqa: E402
 
 K20 = 20
 KS_OTHER = (10, 15, 25, 30)
-EXP4_ROOT_REL = Path("results/revision_r2/exp4")
-OUT_REL = Path("results/revision_r2/exp4/hungarian")
+CLUSTERING_REL = Path("data/processed/clustering")
+OUT_REL = Path("outputs/IU_xray/question_categorization/hungarian")
 TABLE_D_REL = Path("results/revision_r2/final/SuppTableD_concept_consistency_by_K.csv")
 M_REQUIRED = 1_000_000_000.0
 
@@ -251,8 +251,8 @@ def cell_side(
 
 
 def run(repo: Path) -> None:
-    exp4 = repo / EXP4_ROOT_REL
-    ms = exp4 / "model_seeds_all"
+    clustering = repo / CLUSTERING_REL
+    ms = clustering / "k_sensitivity"
     out = repo / OUT_REL
     rev = repo / "results/revision_r2"
     out.mkdir(parents=True, exist_ok=True)
@@ -276,7 +276,7 @@ def run(repo: Path) -> None:
                 "Stop — do not improvise."
             )
 
-    names20 = load_names(exp4, 20)
+    names20 = load_names(clustering, 20)
     if len(names20) < K20:
         raise SystemExit(f"K=20 names incomplete ({len(names20)}); stop.")
 
@@ -285,7 +285,7 @@ def run(repo: Path) -> None:
     if ids20 != list(range(K20)):
         raise SystemExit(f"K20 cluster ids unexpected: {ids20}")
 
-    scores_by_k = {k: load_scores(exp4, k) for k in (K20,) + KS_OTHER}
+    scores_by_k = {k: load_scores(clustering, k) for k in (K20,) + KS_OTHER}
 
     flow_checks: Dict[str, dict] = {}
     concept_k_info: Dict[int, Dict[int, dict]] = {i: {} for i in range(K20)}
@@ -645,7 +645,7 @@ def run(repo: Path) -> None:
             detail.append("_No side differences._")
 
         detail += ["", "## Mapping: greedy best-match vs Hungarian main id", ""]
-        greedy = all_concept_match_info(exp4)
+        greedy = all_concept_match_info(clustering)
         n_map = 0
         for oid in range(K20):
             for k in KS_OTHER:

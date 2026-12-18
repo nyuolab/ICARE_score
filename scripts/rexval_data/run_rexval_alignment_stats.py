@@ -30,9 +30,10 @@ import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from clinical_stats.bootstrap_utils import (  # noqa: E402
+from bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
     bootstrap_metric_replicates,
     holm_adjust,
@@ -81,8 +82,8 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--mode",
-        choices=["original", "fractional", "pairwise", "clinician_set"],
-        required=True,
+        choices=["clinician_set", "original", "fractional", "pairwise_ties_excluded"],
+        default="clinician_set",
     )
     p.add_argument(
         "--out-dir",
@@ -428,7 +429,7 @@ def run_mode(args: argparse.Namespace) -> None:
             else "alternative_fractional"
         )
         points = {m: float(np.nanmean(per_study[m])) for m in ALL_METRICS}
-    elif args.mode == "pairwise":
+    elif args.mode == "pairwise_ties_excluded":
         per_study, ir_study, den = study_scores_pairwise(E, scores)
         result_class = "alternative_pairwise"
         points = {m: float(np.nanmean(per_study[m])) for m in ALL_METRICS}

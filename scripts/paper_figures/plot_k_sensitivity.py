@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Re-export Supp Fig A/B: original layout; FigA fullpage: wider aspect, tighter gaps/margins, larger table so panels fill ED page better.
-Copied from make_r2_supp_figures.py. Writes outputs/hires_figA_fullpage/ only.
+"""Re-export Supp Fig A/B: original layout; bump3: FigB larger below/above legend; larger K= row labels with more left gap from plots.
+Copied from make_r2_supp_figures.py. Writes outputs/figures/k_sensitivity/ only.
 
 Original: Final R2 supplementary figures/tables/Source Data for Exp 4 & 5 (model_seeds_all only).
 
-Reads existing results/revision_r2/exp{4,5}/model_seeds_all/ outputs.
+Reads existing data/processed/clustering/model_seeds_all/ outputs.
 Does not recompute scores, re-cluster, or call LLMs for naming.
 Re-runnable: picks up cluster_names_K{K}.json when present.
 """
@@ -61,11 +61,11 @@ FIG4_DIAG_LW = 1.5
 FIG4_DIAG_ALPHA = 0.7
 AX_LIM = (0.0, 1.0)
 # Per-panel size in the submitted Fig. 4 figure (figsize 24x28, 3 left panels)
-FIG4_FIGSIZE = (28.0, 26.0)  # wider aspect for full-page ED include
-FIG4_WIDTH_RATIOS = (1.4, 1.15)
+FIG4_FIGSIZE = (24.0, 28.0)  # exact submitted Fig. 4
+FIG4_WIDTH_RATIOS = (1.5, 1.0)
 FIG4_HSPACE = 0.3
-FIG4_PANEL_W = 28.0 * 1.4 / 2.55  # left-column panel width (in)
-FIG4_PANEL_H = 26.0 / 3.0          # left-column panel height (in)
+FIG4_PANEL_W = 24.0 * 1.5 / 2.5  # left-column panel width (in)
+FIG4_PANEL_H = 28.0 / 3.0         # left-column panel height (in)
 ERRORBAR_ZORDER = 2
 MARKER_ZORDER = 3
 LABEL_ZORDER = 4
@@ -98,9 +98,9 @@ def display(model: str) -> str:
     return MODEL_DISPLAY_NAMES.get(model, model)
 
 
-def load_names(exp4: Path, k: int) -> Dict[int, str]:
+def load_names(clustering: Path, k: int) -> Dict[int, str]:
     """Load cluster_names_K{k}.json if present (K=20 always; others when named)."""
-    for base in (exp4 / "model_seeds_all", exp4):
+    for base in (clustering / "k_sensitivity", clustering / "model_seeds_all", clustering):
         p = base / f"cluster_names_K{k}.json"
         if p.is_file():
             raw = json.loads(p.read_text())
@@ -256,21 +256,21 @@ def draw_fig4_table(ax, names: Dict[int, str]) -> None:
         colLabels=["ID", "Cluster Name"],
         loc="center",
         cellLoc="left",
-        bbox=[0.0, 0.0, 1.05, 1.0],
-        colWidths=[0.22, 0.78],
+        bbox=[0.02, 0.02, 1.3, 0.98],
+        colWidths=[0.24, 0.76],
     )
     table.auto_set_font_size(False)
-    table.set_fontsize(28)
-    table.scale(1.25, 2.05)
+    table.set_fontsize(24)
+    table.scale(1.2, 1.8)
     for (row, col), cell in table.get_celld().items():
         if row == 0:
-            cell.set_text_props(weight="bold", fontsize=28)
+            cell.set_text_props(weight="bold", fontsize=24)
             cell.set_facecolor("#E6E6E6")
             cell._text.set_horizontalalignment("center")
             if col == 0:
                 cell.get_text().set_text("Cluster ID")
         else:
-            cell.set_text_props(weight="bold", fontsize=26)
+            cell.set_text_props(weight="bold", fontsize=22)
             if col == 0:
                 cell._text.set_horizontalalignment("center")
             else:
@@ -301,9 +301,17 @@ def save_fig(fig: plt.Figure, stem: Path) -> None:
     print(f"Wrote {stem.with_suffix('.pdf')} and .png")
 
 
+
+
+def _seed_csv_dir(exp5: Path) -> Path:
+    if (exp5 / "seed_consistency" / "across_seed_summary.csv").is_file():
+        return exp5 / "seed_consistency"
+    return exp5 / "model_seeds_all"
+
+
 def pooled_n_gt_exp5(exp5: Path) -> pd.DataFrame:
     """Pooled GT question count across all 5 eval seeds (Fig. 4 count definition)."""
-    sc = pd.read_csv(exp5 / "model_seeds_all" / "scores_by_eval_seed.csv")
+    sc = pd.read_csv(_seed_csv_dir(exp5) / "scores_by_eval_seed.csv")
     g = sc.groupby(["Model", "Cluster"], as_index=False)["n_gt"].sum()
     g = g.rename(columns={"n_gt": "pooled_n_gt"})
     return g
@@ -314,24 +322,24 @@ def pooled_n_gt_exp5(exp5: Path) -> pd.DataFrame:
 
 def build_supp_fig_a(exp5: Path, names: Dict[int, str], out: Path) -> pd.DataFrame:
     """Fig. 4 layout (3 stacked left + spanning table); colours + SD error bars only."""
-    summ = pd.read_csv(exp5 / "model_seeds_all" / "across_seed_summary.csv")
+    summ = pd.read_csv(_seed_csv_dir(exp5) / "across_seed_summary.csv")
     pooled = pooled_n_gt_exp5(exp5)
     summ = summ.merge(pooled, on=["Model", "Cluster"], how="left")
 
     # Exact Fig. 4 figure size + GridSpec; thin bottom strip for one-line legend
-    fig = plt.figure(figsize=(FIG4_FIGSIZE[0], FIG4_FIGSIZE[1] + 0.7))
+    fig = plt.figure(figsize=(FIG4_FIGSIZE[0], FIG4_FIGSIZE[1] + 0.9))
     gs = GridSpec(
         4,
         2,
         figure=fig,
         width_ratios=list(FIG4_WIDTH_RATIOS),
-        height_ratios=[1, 1, 1, 0.07],
-        hspace=0.32,
-        wspace=0.12,
-        left=0.05,
-        right=0.98,
-        top=0.98,
-        bottom=0.03,
+        height_ratios=[1, 1, 1, 0.10],
+        hspace=0.48,
+        wspace=0.15,
+        left=0.08,
+        right=0.92,
+        top=0.96,
+        bottom=0.04,
     )
     letters = ["a", "b", "c"]
     source_rows = []
@@ -413,11 +421,13 @@ def build_supp_fig_a(exp5: Path, names: Dict[int, str], out: Path) -> pd.DataFra
 
 
 def build_supp_table_a(exp5: Path, names: Dict[int, str], out: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    summ = pd.read_csv(exp5 / "model_seeds_all" / "across_seed_summary.csv")
-    lab = pd.read_csv(exp5 / "model_seeds_all" / "label_consistency.csv")
-    jac_sum = pd.read_csv(exp5 / "model_seeds_all" / "report_jaccard_summary.csv")
-    jac = pd.read_csv(exp5 / "model_seeds_all" / "report_jaccard.csv")
-    meta_path = exp5 / "model_seeds_all" / "mode_meta.json"
+    summ = pd.read_csv(_seed_csv_dir(exp5) / "across_seed_summary.csv")
+    lab = pd.read_csv(_seed_csv_dir(exp5) / "label_consistency.csv")
+    jac_sum = pd.read_csv(_seed_csv_dir(exp5) / "report_jaccard_summary.csv")
+    jac = pd.read_csv(_seed_csv_dir(exp5) / "report_jaccard.csv")
+    meta_path = exp5 / "seed_consistency" / "mode_meta.json"
+    if not meta_path.is_file():
+        meta_path = exp5 / "model_seeds_all" / "mode_meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
 
     rows = []
@@ -622,17 +632,28 @@ def build_supp_table_a(exp5: Path, names: Dict[int, str], out: Path) -> Tuple[pd
 
 # ========================= Exp 4 helpers =========================
 
-def load_scores(exp4: Path, k: int) -> pd.DataFrame:
-    p = exp4 / "model_seeds_all" / f"scores_K{k}.csv"
-    return pd.read_csv(p)
+def load_scores(clustering: Path, k: int) -> pd.DataFrame:
+    for p in (
+        clustering / "k_sensitivity" / f"scores_K{k}.csv",
+        clustering / "model_seeds_all" / f"scores_K{k}.csv",
+        clustering / f"scores_K{k}.csv",
+    ):
+        if p.is_file():
+            return pd.read_csv(p)
+    raise FileNotFoundError(f"scores_K{k}.csv not under {clustering}")
 
 
-def load_correspondence(exp4: Path, k: int) -> np.ndarray:
-    npy = exp4 / "model_seeds_all" / f"correspondence_K{k}.npy"
-    if npy.is_file():
-        return np.load(npy)
-    csv = pd.read_csv(exp4 / "model_seeds_all" / f"correspondence_K{k}.csv", index_col=0)
-    return csv.to_numpy(dtype=float)
+def load_correspondence(clustering: Path, k: int) -> np.ndarray:
+    bases = (clustering / "k_sensitivity", clustering / "model_seeds_all", clustering)
+    for base in bases:
+        npy = base / f"correspondence_K{k}.npy"
+        if npy.is_file():
+            return np.load(npy)
+        csvp = base / f"correspondence_K{k}.csv"
+        if csvp.is_file():
+            csv = pd.read_csv(csvp, index_col=0)
+            return csv.to_numpy(dtype=float)
+    raise FileNotFoundError(f"correspondence_K{k} not under {clustering}")
 
 
 def spearman_gt_gen(scores_k20: pd.DataFrame, scores_new: pd.DataFrame, mat: np.ndarray, model: str) -> Tuple[float, float, int]:
@@ -689,13 +710,16 @@ def below_above_counts(scores: pd.DataFrame, model: str, k: int) -> dict:
     }
 
 
-def build_exp4_metrics(exp4: Path) -> pd.DataFrame:
-    cons = pd.read_csv(exp4 / "model_seeds_all" / "consistency_by_K.csv")
-    s20 = load_scores(exp4, 20)
+def build_clustering_metrics(clustering: Path) -> pd.DataFrame:
+    cons_path = clustering / "k_sensitivity" / "consistency_by_K.csv"
+    if not cons_path.is_file():
+        cons_path = clustering / "model_seeds_all" / "consistency_by_K.csv"
+    cons = pd.read_csv(cons_path)
+    s20 = load_scores(clustering, 20)
     rows = []
     for k in KS:
-        sk = load_scores(exp4, k)
-        mat = load_correspondence(exp4, k)
+        sk = load_scores(clustering, k)
+        mat = load_correspondence(clustering, k)
         for model in MODEL_ORDER:
             ba = below_above_counts(sk, model, k)
             csub = cons[(cons.K == k) & (cons.Model == model)]
@@ -718,9 +742,13 @@ def build_exp4_metrics(exp4: Path) -> pd.DataFrame:
 
 
 # Correspondence-based concept matching (all K=20 concepts)
-def k20_unique_cluster_sizes(exp4: Path) -> Dict[int, float]:
+def k20_unique_cluster_sizes(clustering: Path) -> Dict[int, float]:
     """Unique-question counts per K=20 cluster (correspondence unit)."""
-    p = exp4 / "model_seeds_all" / "clustered_questions_K20.csv"
+    summary = clustering / "k_sensitivity" / "k20_cluster_unique_sizes.csv"
+    if summary.is_file():
+        df = pd.read_csv(summary)
+        return {int(r.cluster_id): float(r.n_unique) for r in df.itertuples()}
+    p = clustering / "model_seeds_all" / "clustered_questions_K20.csv"
     df = pd.read_csv(p, usecols=["Question_Text", "cluster_id"])
     sizes = (
         df.drop_duplicates(subset=["Question_Text"])
@@ -732,16 +760,16 @@ def k20_unique_cluster_sizes(exp4: Path) -> Dict[int, float]:
     return {int(k): float(v) for k, v in sizes.items()}
 
 
-def all_concept_match_info(exp4: Path) -> Dict[int, Dict[int, dict]]:
+def all_concept_match_info(clustering: Path) -> Dict[int, Dict[int, dict]]:
     """Per K and K=20 concept ID: best-matching new cluster + forward/reverse shares.
 
     Forward = share of the concept's unique questions in the best new cluster.
     Reverse = share of that new cluster's unique questions from the concept.
     """
-    sizes20 = k20_unique_cluster_sizes(exp4)
+    sizes20 = k20_unique_cluster_sizes(clustering)
     out: Dict[int, Dict[int, dict]] = {}
     for k in KS_GRID:
-        mat = load_correspondence(exp4, k)
+        mat = load_correspondence(clustering, k)
         n_new = mat.shape[1]
         size_new = np.zeros(n_new, dtype=float)
         for oid in range(20):
@@ -764,10 +792,10 @@ def all_concept_match_info(exp4: Path) -> Dict[int, Dict[int, dict]]:
     return out
 
 
-def concept_match_info(exp4: Path) -> Dict[int, Dict[str, dict]]:
+def concept_match_info(clustering: Path) -> Dict[int, Dict[str, dict]]:
     """Legacy name-keyed view for Lung Lobe / Calcified Granuloma (Table B)."""
-    names20 = load_names(exp4, 20)
-    id_info = all_concept_match_info(exp4)
+    names20 = load_names(clustering, 20)
+    id_info = all_concept_match_info(clustering)
     name_of = {int(i): names20.get(int(i), str(i)) for i in range(20)}
     # invert: known Fig. 4 IDs
     want = {
@@ -789,18 +817,18 @@ def concept_match_info(exp4: Path) -> Dict[int, Dict[str, dict]]:
     return out
 
 
-def concept_cluster_ids(exp4: Path) -> Dict[int, Dict[str, int]]:
+def concept_cluster_ids(clustering: Path) -> Dict[int, Dict[str, int]]:
     """K -> {concept: matched cluster_id}."""
-    info = concept_match_info(exp4)
+    info = concept_match_info(clustering)
     return {
         k: {c: int(d["cluster_id"]) for c, d in concepts.items()}
         for k, concepts in info.items()
     }
 
 
-def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str], out: Path) -> Dict[str, pd.DataFrame]:
+def build_supp_fig_b(clustering: Path, metrics: pd.DataFrame, names20: Dict[int, str], out: Path) -> Dict[str, pd.DataFrame]:
     """5x3 grid; each panel uses Fig. 4 panel size and scatter style (no edges/highlights)."""
-    scores_by_k = {k: load_scores(exp4, k) for k in KS_GRID}
+    scores_by_k = {k: load_scores(clustering, k) for k in KS_GRID}
 
     nrows, ncols = len(KS_GRID), len(MODEL_ORDER)
     fig_w = ncols * FIG4_PANEL_W
@@ -812,7 +840,7 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
         figure=fig,
         hspace=FIG4_HSPACE,
         wspace=0.18,
-        left=0.05,
+        left=0.12,
         right=0.99,
         top=0.95,
         bottom=0.03,
@@ -820,10 +848,10 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
     fig.legend(
         handles=colour_legend_handles(),
         loc="upper center",
-        bbox_to_anchor=(0.5, 0.995),
+        bbox_to_anchor=(0.55, 0.995),
         ncol=2,
         frameon=True,
-        fontsize=16,
+        fontsize=30,
         handletextpad=0.5,
         columnspacing=1.5,
     )
@@ -831,7 +859,7 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
 
     for ri, k in enumerate(KS_GRID):
         sk = scores_by_k[k]
-        name_map = load_names(exp4, k)
+        name_map = load_names(clustering, k)
         for ci, model in enumerate(MODEL_ORDER):
             ax = fig.add_subplot(gs[ri, ci])
             sub = sk[sk.Model == model].copy()
@@ -855,10 +883,23 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
                 ax.set_title(display(model), fontsize=24, weight="bold", pad=20)
             if ci == 0:
                 ax.set_ylabel(
-                    f"K = {k}\nICARE-GT",
-                    fontsize=36,
+                    "ICARE-GT",
+                    fontsize=26,
                     weight="bold",
-                    labelpad=15,
+                    labelpad=12,
+                )
+                # Row heading with gap from leftmost plot (outside axes)
+                ax.text(
+                    -0.42,
+                    0.5,
+                    f"K = {k}",
+                    transform=ax.transAxes,
+                    fontsize=44,
+                    fontweight="bold",
+                    va="center",
+                    ha="center",
+                    rotation=90,
+                    clip_on=False,
                 )
             add_correlation_box(ax, xs, ys)
 
@@ -885,7 +926,7 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
     )
     if len(fig.axes) != nrows * ncols:
         print(f"[WARN] unexpected axes count {len(fig.axes)}")
-    save_fig(fig, out / "SuppFigB_exp4_k_sensitivity")
+    save_fig(fig, out / "SuppFigB_clustering_k_sensitivity")
     return {
         "metrics": metrics,
         "fig_d": pd.DataFrame(source_d),
@@ -897,14 +938,14 @@ def build_supp_fig_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str],
 
 
 def build_concept_consistency_table(
-    exp4: Path, names20: Dict[int, str], out: Path
+    clustering: Path, names20: Dict[int, str], out: Path
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Concept-level consistency across K: side of diagonal for best-matching clusters.
 
     Returns (display_wide-ish long source, long source with shares).
     """
-    match = all_concept_match_info(exp4)
-    scores_by_k = {k: load_scores(exp4, k) for k in KS_GRID}
+    match = all_concept_match_info(clustering)
+    scores_by_k = {k: load_scores(clustering, k) for k in KS_GRID}
     shade = {"below": "red!15", "above": "blue!15", "on": "gray!10"}
 
     long_rows = []
@@ -1126,16 +1167,19 @@ def build_concept_consistency_table(
     return wide, source
 
 
-def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str], out: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
+def build_supp_table_b(clustering: Path, metrics: pd.DataFrame, names20: Dict[int, str], out: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
     part1 = metrics.copy()
-    part1.to_csv(out / "SuppTableB_exp4_part1.csv", index=False)
+    part1.to_csv(out / "SuppTableB_clustering_part1.csv", index=False)
 
-    ct = pd.read_csv(exp4 / "model_seeds_all" / "concept_tracking.csv")
+    ct_path = clustering / "k_sensitivity" / "concept_tracking.csv"
+    if not ct_path.is_file():
+        ct_path = clustering / "model_seeds_all" / "concept_tracking.csv"
+    ct = pd.read_csv(ct_path)
     concepts = ["Lung Lobe Abnormality", "Calcified Granuloma Location"]
     rows = []
     for k in KS:
-        sk = load_scores(exp4, k)
-        name_map = load_names(exp4, k)
+        sk = load_scores(clustering, k)
+        name_map = load_names(clustering, k)
         for concept in concepts:
             for model in MODEL_ORDER:
                 sub = ct[(ct.K == k) & (ct.concept == concept) & (ct.Model == model) & (ct.is_matched)]
@@ -1182,7 +1226,7 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
                     }
                 )
     part2 = pd.DataFrame(rows)
-    part2.to_csv(out / "SuppTableB_exp4_part2.csv", index=False)
+    part2.to_csv(out / "SuppTableB_clustering_part2.csv", index=False)
 
     # LaTeX part 1
     lines = [
@@ -1191,7 +1235,7 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
         r"\centering",
         r"\footnotesize",
         r"\caption{Exp 4: sensitivity to number of clusters $K$.}",
-        r"\label{tab:supp_exp4_part1}",
+        r"\label{tab:supp_clustering_part1}",
         r"\begin{tabular}{llrrrrrr}",
         r"\toprule",
         r"$K$ & Model & Below ($n$) & Below (\%) & Above ($n$) & Above (\%) & Agree w/ $K$=20 (\%) & Spearman GT / GEN \\",
@@ -1211,14 +1255,14 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
         r"\centering",
         r"\footnotesize",
         r"\caption{Exp 4: Lung Lobe Abnormality and Calcified Granuloma Location across $K$.}",
-        r"\label{tab:supp_exp4_part2}",
+        r"\label{tab:supp_clustering_part2}",
         r"\begin{tabular}{lllrlrrll}",
         r"\toprule",
         r"$K$ & Concept & Model & ID & K20 name (share) & ICARE-GT [95\% CI] & ICARE-GEN [95\% CI] & $n_{\mathrm{gt}}/n_{\mathrm{gen}}$ & Side \\",
         r"\midrule",
     ]
     for _, r in part2.sort_values(["concept", "K", "model"]).iterrows():
-        side_lab = {"below": "below", "above": "above", "on": "on"}[r.side_of_diagonal]
+        side_lab = {"below": "below", "above": "above", "on": "on", "undefined": "undefined"}.get(r.side_of_diagonal, r.side_of_diagonal)
         lines.append(
             f"{int(r.K)} & {r.concept} & {_tex(r.model)} & {int(r.matched_cluster_id)} & "
             f"{_tex(r.best_k20_name)[:28]} ({r.share:.2f}) & "
@@ -1233,16 +1277,16 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
         r"\end{flushleft}",
         r"\end{table*}",
     ]
-    (out / "SuppTableB_exp4.tex").write_text("\n".join(lines))
+    (out / "SuppTableB_clustering.tex").write_text("\n".join(lines))
     print(f"Wrote SuppTableB → {out}")
     return part1, part2
 
 
-def build_supp_table_c(exp4: Path, names20: Dict[int, str], out: Path) -> pd.DataFrame:
+def build_supp_table_c(clustering: Path, names20: Dict[int, str], out: Path) -> pd.DataFrame:
     rows = []
     for k in [10, 15, 25, 30]:
-        sk = load_scores(exp4, k)
-        name_map = load_names(exp4, k)
+        sk = load_scores(clustering, k)
+        name_map = load_names(clustering, k)
         # correspondence is shared across models; take first model for mapping cols
         model0 = MODEL_ORDER[0]
         sub = sk[sk.Model == model0]
@@ -1266,7 +1310,7 @@ def build_supp_table_c(exp4: Path, names20: Dict[int, str], out: Path) -> pd.Dat
                 }
             )
     df = pd.DataFrame(rows)
-    df.to_csv(out / "SuppTableC_exp4_cluster_keys.csv", index=False)
+    df.to_csv(out / "SuppTableC_clustering_cluster_keys.csv", index=False)
 
     lines = [
         r"% Supp Table C — cluster keys",
@@ -1274,7 +1318,7 @@ def build_supp_table_c(exp4: Path, names20: Dict[int, str], out: Path) -> pd.Dat
         r"\centering",
         r"\footnotesize",
         r"\caption{Exp 4 cluster keys: best-matching $K$=20 name and share.}",
-        r"\label{tab:supp_exp4_keys}",
+        r"\label{tab:supp_clustering_keys}",
         r"\begin{tabular}{rrlrl}",
         r"\toprule",
         r"$K$ & ID & Name (if available) & Best $K$=20 ID & Best $K$=20 name (share) \\",
@@ -1287,7 +1331,7 @@ def build_supp_table_c(exp4: Path, names20: Dict[int, str], out: Path) -> pd.Dat
             f"{int(r.best_k20_id)} & {_tex(r.best_k20_name)[:36]} ({r.best_k20_share:.2f}) \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
-    (out / "SuppTableC_exp4_cluster_keys.tex").write_text("\n".join(lines))
+    (out / "SuppTableC_clustering_cluster_keys.tex").write_text("\n".join(lines))
     print(f"Wrote SuppTableC → {out}")
     return df
 
@@ -1494,13 +1538,19 @@ def main() -> int:
         "--out",
         type=Path,
         default=None,
-        help="Output directory (default: outputs/hires_figA_fullpage)",
+        help="Output directory (default: outputs/figures/k_sensitivity)",
+    )
+    ap.add_argument(
+        "--clustering-root",
+        type=Path,
+        default=None,
+        help="Frozen clustering inputs (default: data/processed/clustering)",
     )
     args = ap.parse_args()
     root: Path = args.root
-    out: Path = args.out or (root / "outputs" / "hires_fonts_bump")
-    exp4 = root / "results" / "revision_r2" / "exp4"
-    exp5 = root / "results" / "revision_r2" / "exp5"
+    out: Path = args.out or (root / "outputs/figures/k_sensitivity")
+    clustering: Path = args.clustering_root or (root / "data/processed/clustering")
+    exp5 = clustering
     out.mkdir(parents=True, exist_ok=True)
 
     print("=== Model-name mapping (from cluster_analysis.py) ===")
@@ -1514,7 +1564,7 @@ def main() -> int:
     print(f"  axes lim={AX_LIM}; fonts from Fig. 4 (size 20 bold)")
 
     setup_style()
-    names20 = load_names(exp4, 20)
+    names20 = load_names(clustering, 20)
     if not names20:
         print("ERROR: cluster_names_K20.json not found", file=sys.stderr)
         return 1
@@ -1522,14 +1572,14 @@ def main() -> int:
     fig_a_src = build_supp_fig_a(exp5, names20, out)
     tab_a_wide, tab_a_sum = build_supp_table_a(exp5, names20, out)
 
-    metrics = build_exp4_metrics(exp4)
-    metrics.to_csv(out / "exp4_metrics_for_supp.csv", index=False)
-    fig_b_src = build_supp_fig_b(exp4, metrics, names20, out)
-    tab_b1, tab_b2 = build_supp_table_b(exp4, metrics, names20, out)
-    tab_c = build_supp_table_c(exp4, names20, out)
-    tab_d_wide, tab_d_src = build_concept_consistency_table(exp4, names20, out)
+    metrics = build_clustering_metrics(clustering)
+    metrics.to_csv(out / "clustering_metrics_for_supp.csv", index=False)
+    fig_b_src = build_supp_fig_b(clustering, metrics, names20, out)
+    tab_b1, tab_b2 = build_supp_table_b(clustering, metrics, names20, out)
+    tab_c = build_supp_table_c(clustering, names20, out)
+    tab_d_wide, tab_d_src = build_concept_consistency_table(clustering, names20, out)
 
-    write_captions(out, concept_cluster_ids(exp4))
+    write_captions(out, concept_cluster_ids(clustering))
     sheets = {
         "FigA_panels_abc": fig_a_src,
         "FigA_key": pd.DataFrame({"cluster_id": list(range(20)), "cluster_name": [names20.get(i, "") for i in range(20)]}),

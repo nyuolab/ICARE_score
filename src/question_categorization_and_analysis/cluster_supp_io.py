@@ -97,7 +97,7 @@ def display(model: str) -> str:
 
 def load_names(exp4: Path, k: int) -> Dict[int, str]:
     """Load cluster_names_K{k}.json if present (K=20 always; others when named)."""
-    for base in (exp4 / "model_seeds_all", exp4):
+    for base in (exp4 / "k_sensitivity", exp4 / "model_seeds_all", exp4):
         p = base / f"cluster_names_K{k}.json"
         if p.is_file():
             raw = json.loads(p.read_text())
@@ -298,9 +298,20 @@ def save_fig(fig: plt.Figure, stem: Path) -> None:
     print(f"Wrote {stem.with_suffix('.pdf')} and .png")
 
 
+
+
+def _seed_csv(exp5: Path, name: str) -> Path:
+    """Resolve seed-consistency tables (frozen layout or legacy model_seeds_all)."""
+    for base in (exp5 / "seed_consistency", exp5 / "model_seeds_all"):
+        candidate = base / name
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f"{name} not under {exp5}/seed_consistency or model_seeds_all")
+
+
 def pooled_n_gt_exp5(exp5: Path) -> pd.DataFrame:
     """Pooled GT question count across all 5 eval seeds (Fig. 4 count definition)."""
-    sc = pd.read_csv(exp5 / "model_seeds_all" / "scores_by_eval_seed.csv")
+    sc = pd.read_csv(_seed_csv(exp5, "scores_by_eval_seed.csv"))
     g = sc.groupby(["Model", "Cluster"], as_index=False)["n_gt"].sum()
     g = g.rename(columns={"n_gt": "pooled_n_gt"})
     return g
@@ -311,7 +322,7 @@ def pooled_n_gt_exp5(exp5: Path) -> pd.DataFrame:
 
 def build_supp_fig_a(exp5: Path, names: Dict[int, str], out: Path) -> pd.DataFrame:
     """Fig. 4 layout (3 stacked left + spanning table); colours + SD error bars only."""
-    summ = pd.read_csv(exp5 / "model_seeds_all" / "across_seed_summary.csv")
+    summ = pd.read_csv(_seed_csv(exp5, "across_seed_summary.csv"))
     pooled = pooled_n_gt_exp5(exp5)
     summ = summ.merge(pooled, on=["Model", "Cluster"], how="left")
 
@@ -410,11 +421,13 @@ def build_supp_fig_a(exp5: Path, names: Dict[int, str], out: Path) -> pd.DataFra
 
 
 def build_supp_table_a(exp5: Path, names: Dict[int, str], out: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    summ = pd.read_csv(exp5 / "model_seeds_all" / "across_seed_summary.csv")
-    lab = pd.read_csv(exp5 / "model_seeds_all" / "label_consistency.csv")
-    jac_sum = pd.read_csv(exp5 / "model_seeds_all" / "report_jaccard_summary.csv")
-    jac = pd.read_csv(exp5 / "model_seeds_all" / "report_jaccard.csv")
-    meta_path = exp5 / "model_seeds_all" / "mode_meta.json"
+    summ = pd.read_csv(_seed_csv(exp5, "across_seed_summary.csv"))
+    lab = pd.read_csv(_seed_csv(exp5, "label_consistency.csv"))
+    jac_sum = pd.read_csv(_seed_csv(exp5, "report_jaccard_summary.csv"))
+    jac = pd.read_csv(_seed_csv(exp5, "report_jaccard.csv"))
+    meta_path = exp5 / "seed_consistency" / "mode_meta.json"
+    if not meta_path.is_file():
+        meta_path = exp5 / "model_seeds_all" / "mode_meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
 
     rows = []
@@ -620,16 +633,27 @@ def build_supp_table_a(exp5: Path, names: Dict[int, str], out: Path) -> Tuple[pd
 # ========================= Exp 4 helpers =========================
 
 def load_scores(exp4: Path, k: int) -> pd.DataFrame:
-    p = exp4 / "model_seeds_all" / f"scores_K{k}.csv"
-    return pd.read_csv(p)
+    for p in (
+        exp4 / "k_sensitivity" / f"scores_K{k}.csv",
+        exp4 / "model_seeds_all" / f"scores_K{k}.csv",
+        exp4 / f"scores_K{k}.csv",
+    ):
+        if p.is_file():
+            return pd.read_csv(p)
+    raise FileNotFoundError(f"scores_K{k}.csv not under {exp4}")
 
 
 def load_correspondence(exp4: Path, k: int) -> np.ndarray:
-    npy = exp4 / "model_seeds_all" / f"correspondence_K{k}.npy"
-    if npy.is_file():
-        return np.load(npy)
-    csv = pd.read_csv(exp4 / "model_seeds_all" / f"correspondence_K{k}.csv", index_col=0)
-    return csv.to_numpy(dtype=float)
+    bases = (exp4 / "k_sensitivity", exp4 / "model_seeds_all", exp4)
+    for base in bases:
+        npy = base / f"correspondence_K{k}.npy"
+        if npy.is_file():
+            return np.load(npy)
+        csvp = base / f"correspondence_K{k}.csv"
+        if csvp.is_file():
+            csv = pd.read_csv(csvp, index_col=0)
+            return csv.to_numpy(dtype=float)
+    raise FileNotFoundError(f"correspondence_K{k} not under {exp4}")
 
 
 def spearman_gt_gen(scores_k20: pd.DataFrame, scores_new: pd.DataFrame, mat: np.ndarray, model: str) -> Tuple[float, float, int]:
@@ -687,7 +711,12 @@ def below_above_counts(scores: pd.DataFrame, model: str, k: int) -> dict:
 
 
 def build_exp4_metrics(exp4: Path) -> pd.DataFrame:
-    cons = pd.read_csv(exp4 / "model_seeds_all" / "consistency_by_K.csv")
+    cons_path = exp4 / "k_sensitivity" / "consistency_by_K.csv"
+    if not cons_path.is_file():
+        cons_path = exp4 / "model_seeds_all" / "consistency_by_K.csv"
+    cons = pd.read_csv(cons_path) if cons_path.is_file() else pd.DataFrame(
+        columns=["K", "Model", "pct_label_match_best"]
+    )
     s20 = load_scores(exp4, 20)
     rows = []
     for k in KS:
@@ -717,6 +746,10 @@ def build_exp4_metrics(exp4: Path) -> pd.DataFrame:
 # Correspondence-based concept matching (all K=20 concepts)
 def k20_unique_cluster_sizes(exp4: Path) -> Dict[int, float]:
     """Unique-question counts per K=20 cluster (correspondence unit)."""
+    summary = exp4 / "k_sensitivity" / "k20_cluster_unique_sizes.csv"
+    if summary.is_file():
+        df = pd.read_csv(summary)
+        return {int(r.cluster_id): float(r.n_unique) for r in df.itertuples()}
     p = exp4 / "model_seeds_all" / "clustered_questions_K20.csv"
     df = pd.read_csv(p, usecols=["Question_Text", "cluster_id"])
     sizes = (
@@ -1135,7 +1168,10 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
     part1 = metrics.copy()
     part1.to_csv(out / "SuppTableB_exp4_part1.csv", index=False)
 
-    ct = pd.read_csv(exp4 / "model_seeds_all" / "concept_tracking.csv")
+    ct_path = exp4 / "k_sensitivity" / "concept_tracking.csv"
+    if not ct_path.is_file():
+        ct_path = exp4 / "model_seeds_all" / "concept_tracking.csv"
+    ct = pd.read_csv(ct_path)
     concepts = ["Lung Lobe Abnormality", "Calcified Granuloma Location"]
     rows = []
     for k in KS:
@@ -1223,7 +1259,7 @@ def build_supp_table_b(exp4: Path, metrics: pd.DataFrame, names20: Dict[int, str
         r"\midrule",
     ]
     for _, r in part2.sort_values(["concept", "K", "model"]).iterrows():
-        side_lab = {"below": "below", "above": "above", "on": "on"}[r.side_of_diagonal]
+        side_lab = {"below": "below", "above": "above", "on": "on", "undefined": "undefined"}.get(r.side_of_diagonal, r.side_of_diagonal)
         lines.append(
             f"{int(r.K)} & {r.concept} & {_tex(r.model)} & {int(r.matched_cluster_id)} & "
             f"{_tex(r.best_k20_name)[:28]} ({r.share:.2f}) & "

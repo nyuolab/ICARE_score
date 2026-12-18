@@ -18,13 +18,14 @@ import pandas as pd
 # pdf.fonttype only — not a plotting change
 plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
 
-REPO = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score_rev_stats")
+REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "outputs" / "a5_original_pdf_only"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # ---- exact notebook config / plotting (seed1 only for paper A5 deliverables) ----
 DATASET = "IU_xray"
-BASE_DIR = "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs"
+_rrg = os.environ.get("RRGEVAL_BASE_DATA_PATH", "").strip()
+BASE_DIR = os.path.join(_rrg, "outputs") if _rrg else str(REPO.parent / "ICARE_score" / "outputs")
 model_names = ["mimic-cxr-findings-baseline", "chexpert-mimic-cxr-findings-baseline", "maira-2"]
 model_names_for_plots = ["ChexPertPlus_MIMIC", "ChexPertPlus_Chex_MIMIC", "MAIRA2"]
 

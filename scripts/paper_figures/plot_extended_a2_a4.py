@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """C9 export-only: original figure appearance; tight vector PDF + 600 dpi PNG.
-Writes ONLY to outputs/c9_export_only/. Does not overwrite pipeline outputs.
+Writes ONLY to outputs/figures/extended_a2_a4/. Does not overwrite pipeline outputs.
 """
 from __future__ import annotations
 
@@ -19,9 +19,10 @@ from matplotlib.gridspec import GridSpec
 import numpy as np
 import pandas as pd
 
-REPO = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score_rev_stats")
-OUT = REPO / "outputs/c9_export_only"
-ICARE = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score")
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "outputs/figures/extended_a2_a4"
+# removed ICARE checkout
+ICARE_BAD = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score")
 PAD = 0.02
 DPI = 600
 
@@ -345,7 +346,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     print("=== A2 ==="); export_a2()
     print("=== A4 ==="); export_a4()
-    print("=== A5 ==="); export_a5()
     print("DONE")
 
 

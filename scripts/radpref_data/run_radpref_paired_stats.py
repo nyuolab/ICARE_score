@@ -25,9 +25,10 @@ import pandas as pd
 
 # Allow ``python scripts/radpref_data/run_radpref_paired_stats.py`` from repo root.
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from clinical_stats.bootstrap_utils import (  # noqa: E402
+from bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
     bootstrap_metric_replicates,
     holm_adjust,
@@ -310,7 +311,7 @@ def main() -> None:
             observed = prop_pt - base_pt
             boot_diff = prop_reps - base_reps
             lo, hi = percentile_ci(boot_diff)
-            from clinical_stats.bootstrap_utils import null_centered_pvalue
+            from bootstrap_utils import null_centered_pvalue
 
             p = null_centered_pvalue(observed, boot_diff)
             joint_rows.append(
