@@ -78,11 +78,9 @@ def export_a2():
     tmp = OUT / "_tmp_a2_export.py"
     tmp.write_text(text2)
     # hash input panel before
-    old_csv = REPO / "outputs/radpref/panel_radpref_correlation.csv"
-    if not old_csv.is_file():
-        old_csv = ICARE / "outputs/radpref/panel_radpref_correlation.csv"
+    old_csv = REPO / "data/processed/results/radpref/panel_radpref_correlation.csv"
     old_hash = sha256(old_csv) if old_csv.is_file() else None
-    old_pdf = ICARE / "outputs/radpref/radpref_correlation_with_icare.pdf"
+    old_pdf = OUT / "A02_radpref_corr.pdf"
     print("A2 old panel CSV hash", old_hash)
     ns = {"__name__": "__main__", "__file__": str(tmp)}
     code = compile(text2, str(tmp), "exec")
@@ -110,7 +108,7 @@ def export_a4():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
 
-    base_dir = str(ICARE / "outputs/IU_xray")
+    base_dir = str(REPO / "data/processed/results/iuxray")
     perturbation_type = "word"
     model_seed, eval_seed = 1, 123
     models = {
@@ -235,7 +233,7 @@ def export_a4():
 # --------------------- A5 heatmaps ---------------------
 def export_a5(qa_reference: Path | None = None):
     """Re-export manuscript A5 (files historically named ExtendedData_FigA4_*) with tight pad."""
-    csv_path = ICARE / "outputs/IU_xray/plots/FigA4_icare_report_level_stability.csv"
+    csv_path = REPO / "outputs/IU_xray/plots/FigA4_icare_report_level_stability.csv"
     df = pd.read_csv(csv_path)
     df2 = df.rename(columns={
         "model": "Model", "reference_type": "Metric", "model_seed": "Model_Seed",
