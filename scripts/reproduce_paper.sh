@@ -56,7 +56,11 @@ echo "=== Paper figures (data/processed/clustering/) ==="
 "$PYTHON" scripts/paper_figures/plot_seed_consistency.py --clustering-root "$CLUSTERING"
 "$PYTHON" scripts/paper_figures/plot_score_gap_triptychs.py
 "$PYTHON" scripts/paper_figures/plot_extended_a2_a4.py
-"$PYTHON" scripts/paper_figures/export_extended_a5_pdf.py
+if [[ -n "${RRGEVAL_BASE_DATA_PATH:-}" ]] && [[ -d "${RRGEVAL_BASE_DATA_PATH}/outputs" ]]; then
+  "$PYTHON" scripts/paper_figures/export_extended_a5_pdf.py
+else
+  echo "skipped: needs RRGEVAL_BASE_DATA_PATH/outputs — Extended Data A5 PDF (not in Source Data export)"
+fi
 
 echo "=== Source Data export ==="
 "$PYTHON" scripts/export_source_data.py
