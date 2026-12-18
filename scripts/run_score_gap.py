@@ -23,7 +23,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = REPO_ROOT / "results" / "revision_r2" / "exp3"
+OUT_DIR = REPO_ROOT / "outputs" / "score_gap"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 
