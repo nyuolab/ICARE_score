@@ -4,7 +4,9 @@ import sys
 
 import pandas as pd
 
-GREEN_ROOT = "/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/GREEN"
+GREEN_ROOT = os.environ.get("GREEN_ROOT", "")
+if not GREEN_ROOT:
+    raise SystemExit("Set GREEN_ROOT to the GREEN evaluation package checkout.")
 if GREEN_ROOT not in sys.path:
     sys.path.insert(0, GREEN_ROOT)
 
@@ -12,9 +14,17 @@ from green_score import GREEN
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run GREEN and save sample-level + aggregate results.")
-    parser.add_argument("--input-csv", required=True, help="Input CSV with generated_report and ground_truth_report.")
-    parser.add_argument("--output-dir", required=True, help="Directory for GREEN outputs.")
+    parser = argparse.ArgumentParser(
+        description="Run GREEN and save sample-level + aggregate results."
+    )
+    parser.add_argument(
+        "--input-csv",
+        required=True,
+        help="Input CSV with generated_report and ground_truth_report.",
+    )
+    parser.add_argument(
+        "--output-dir", required=True, help="Directory for GREEN outputs."
+    )
     parser.add_argument("--model-name", default="StanfordAIMI/GREEN-radllama2-7b")
     args = parser.parse_args()
 
@@ -57,7 +67,9 @@ def main():
     summary_path = os.path.join(args.output_dir, "summary_of_averages.csv")
     summary_df.to_csv(summary_path, index=False)
 
-    summary_txt_path = os.path.join(args.output_dir, f"{input_basename}_green_summary.txt")
+    summary_txt_path = os.path.join(
+        args.output_dir, f"{input_basename}_green_summary.txt"
+    )
     with open(summary_txt_path, "w", encoding="utf-8") as f:
         f.write(summary)
 

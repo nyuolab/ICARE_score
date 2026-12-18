@@ -2,7 +2,7 @@
 """Hungarian one-to-many / many-to-one mapping of Exp4 clusters to K=20 (Fig. 4).
 
 Read-only w.r.t. existing Exp4/final artefacts. Writes only under
-``results/revision_r2/exp4/hungarian/``.
+``results/clustering_work/exp4/hungarian/``.
 
 Uses existing ``model_seeds_all/clustered_questions_K*.csv`` assignments and
 ``scores_K*.csv`` (pooled GT/GEN as Fig. 4). Does not re-embed, re-cluster, or rename.
@@ -41,7 +41,7 @@ K20 = 20
 KS_OTHER = (10, 15, 25, 30)
 CLUSTERING_REL = Path("data/processed/clustering")
 OUT_REL = Path("outputs/IU_xray/question_categorization/hungarian")
-TABLE_D_REL = Path("results/revision_r2/final/SuppTableD_concept_consistency_by_K.csv")
+TABLE_D_REL = Path("results/clustering_work/final/SuppTableD_concept_consistency_by_K.csv")
 M_REQUIRED = 1_000_000_000.0
 
 
@@ -254,7 +254,7 @@ def run(repo: Path) -> None:
     clustering = repo / CLUSTERING_REL
     ms = clustering / "k_sensitivity"
     out = repo / OUT_REL
-    rev = repo / "results/revision_r2"
+    rev = repo / "results/clustering_work"
     out.mkdir(parents=True, exist_ok=True)
 
     hashes_before_path = out / "hashes_before.txt"
@@ -694,10 +694,10 @@ def run(repo: Path) -> None:
         summary_bits = ["Table D missing; no comparison."]
 
     cmd = (
-        "cd /gpfs/data/oermannlab/users/rd3571/ICARE_score_rev_stats && "
+        "cd . && "
         "srun --partition=oermannlab --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=32G "
         "--time=00:30:00 --job-name=exp4-hungarian "
-        "/gpfs/data/oermannlab/users/rd3571/.conda/envs/radeval311/bin/python "
+        "${ICARE_DATA_ROOT:-.}/.conda/envs/radeval311/bin/python "
         "src/question_categorization_and_analysis/cluster_k_hungarian.py"
     )
     (out / "README").write_text(
@@ -733,11 +733,11 @@ def run(repo: Path) -> None:
         keys = sorted(set(before) | set(after))
         changed = [k for k in keys if before.get(k) != after.get(k)]
         raise SystemExit(
-            "ERROR: existing results/revision_r2 files changed:\n"
+            "ERROR: existing results/clustering_work files changed:\n"
             + "\n".join(changed[:80])
         )
 
-    print("HASH_OK: existing results/revision_r2 file hashes unchanged")
+    print("HASH_OK: existing results/clustering_work file hashes unchanged")
     print("FLOW_ALL_MATCH:", meta["flow_all_match"])
     print("FLOW_CHECKS:", json.dumps(flow_checks))
     for line in summary_bits:

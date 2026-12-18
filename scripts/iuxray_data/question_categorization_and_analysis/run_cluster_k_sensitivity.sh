@@ -4,10 +4,10 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=06:00:00
-#SBATCH -o results/revision_r2/exp4/logs/%x_%j.out
-#SBATCH -e results/revision_r2/exp4/logs/%x_%j.err
+#SBATCH -o results/clustering_work/exp4/logs/%x_%j.out
+#SBATCH -e results/clustering_work/exp4/logs/%x_%j.err
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #
 # Runs both --model-seeds all and --model-seeds 1.
 # Works with sbatch (from repo root) or bash inside srun. Never GPUs / login / sp-0010.
@@ -21,7 +21,7 @@ else
   ORIG_DIR="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 fi
 cd "$ORIG_DIR"
-mkdir -p results/revision_r2/exp4/logs
+mkdir -p results/clustering_work/exp4/logs
 
 if [ -f ".env" ]; then
     echo "Loading environment variables from .env file..."
@@ -35,7 +35,7 @@ if [ -f ".env" ]; then
     done < .env
 fi
 
-PY_BIN=/gpfs/data/oermannlab/users/rd3571/.conda/envs/rrg-eval-clean/bin/python
+PY_BIN="${PYTHON:-python3}"
 export OPENBLAS_NUM_THREADS=8
 export OMP_NUM_THREADS=8
 export MKL_NUM_THREADS=8

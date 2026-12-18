@@ -6,25 +6,25 @@
 #SBATCH --mem=128G
 #SBATCH --time=24:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/green/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/green/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/green/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/green/logs/%x-%j.err
 
 # =============================================================================
 # Run GREEN on the RadPref preference dataset (100 cases x 2 candidates).
 #
 # Usage:
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   sbatch scripts/radpref_data/green_eval_baselines.sh
 # =============================================================================
 
 set -eo pipefail
 
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
 RESULTS_DIR="${SCRIPT_ROOT}/outputs/radpref/baselines"
 GREEN_DIR="${RESULTS_DIR}/green"
 LOGS_DIR="${GREEN_DIR}/logs"
-RADPREF_CSV="/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv"
+RADPREF_CSV="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/radpref/radpref_icare.csv"
 PREPARED_CSV="${RESULTS_DIR}/radpref_prepared.csv"
 
 mkdir -p "${LOGS_DIR}"
@@ -52,8 +52,8 @@ echo ">>> Step 1: Preparing RadPref CSV..."
 python - <<'PYEOF'
 import pandas as pd
 
-src = "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv"
-dst = "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/radpref_prepared.csv"
+src = "${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/radpref/radpref_icare.csv"
+dst = "${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/radpref_prepared.csv"
 
 df = pd.read_csv(src)
 df.insert(0, "id", range(len(df)))

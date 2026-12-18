@@ -28,10 +28,10 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from clinical_stats.bootstrap_utils import make_indices, percentile_ci  # noqa: E402
 
 DEFAULT_FIG4 = Path(
-    "/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/MCQ_generation/"
+    "${ICARE_DATA_ROOT:-.}/RRG_evaluation/MCQ_generation/"
     "MCQ_gen_data_our_eval_summarized_results/IU_xray/question_categorization_and_analysis"
 )
-DEFAULT_OUT = REPO_ROOT / "results" / "revision_r2" / "exp5"
+DEFAULT_OUT = REPO_ROOT / "results" / "clustering_work" / "exp5"
 EVAL_SEEDS = (123, 456, 789, 202, 101)
 BOOT_SEED = 42
 T_CRIT = 2.776  # t_{0.975, df=4}
@@ -717,7 +717,7 @@ def write_top_summary(base: Path, metas: Dict[str, Dict]) -> None:
         "",
         "## Figure paths",
         "",
-        "Under `results/revision_r2/exp5/model_seeds_all/` and `.../model_seed_1/`:",
+        "Under `results/clustering_work/exp5/model_seeds_all/` and `.../model_seed_1/`:",
         "- `fig4_style_seed{123,456,789,202,101}.png/.pdf`",
         "- `combined_seed_grid.png`",
         "- `scatter_mean_with_errorbars.png`",

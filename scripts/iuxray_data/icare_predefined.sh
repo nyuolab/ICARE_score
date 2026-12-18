@@ -6,7 +6,7 @@
 #SBATCH --mem=128G
 #SBATCH --time=10:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-2
 
 # =============================================================================
@@ -45,7 +45,7 @@ conda activate rrg-eval-clean
 # -----------------------------------------------------------------------------
 MODEL_SEED="${MODEL_SEED:-1}"
 EVAL_SEED="${EVAL_SEED:-202}"
-BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-/gpfs/data/oermannlab/users/rd3571}"
+BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}}"
 
 PREDEFINED_JSON="${PREDEFINED_JSON:-${ORIG_DIR}/outputs/predefined_ques_list/mcqa_data.json}"
 PREDEFINED_CSV="${PREDEFINED_CSV:-${ORIG_DIR}/outputs/predefined_ques_list/predefined_questions.csv}"

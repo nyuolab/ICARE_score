@@ -6,9 +6,9 @@
 #SBATCH --mem=128G
 #SBATCH --time=24:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray/baselines/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray/baselines/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/IU_xray/baselines/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/IU_xray/baselines/logs/%x-%j.err
 
 # =============================================================================
 # Run CXR-Report-Metric baselines (BLEU, BERTScore, s-emb, RadGraph, RadCliQ)
@@ -17,15 +17,15 @@
 # occur when multiple tasks share a node.
 #
 # Usage:
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   mkdir -p outputs/IU_xray/baselines/logs
 #   sbatch scripts/iuxray_data/rrg_eval_baselines.sh
 # =============================================================================
 
 set -eo pipefail
 
-PROJECT_ROOT="/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/CXR-Report-Metric"
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
+PROJECT_ROOT="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/RRG_evaluation/CXR-Report-Metric"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     echo "Loading environment variables from .env file..."
@@ -37,7 +37,7 @@ else
     echo "Warning: .env file not found. Falling back to default base path."
 fi
 
-BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-/gpfs/data/oermannlab/users/rd3571}"
+BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}}"
 MODEL_SEED=1
 
 MODEL_NAMES=(

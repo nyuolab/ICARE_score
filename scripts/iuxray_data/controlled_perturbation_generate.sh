@@ -16,7 +16,7 @@
 # Run this FIRST, then submit controlled_perturbation_icare.sh and
 # controlled_perturbation_baselines.sh as dependents:
 #
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   mkdir -p logs
 #   JID=$(sbatch --parsable scripts/iuxray_data/controlled_perturbation_generate.sh)
 #   sbatch --dependency=afterok:${JID} scripts/iuxray_data/controlled_perturbation_icare.sh

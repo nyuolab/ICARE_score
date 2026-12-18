@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""C9 export-only: original figure appearance; tight vector PDF + 600 dpi PNG.
-Writes ONLY to outputs/figures/extended_a2_a4/. Does not overwrite pipeline outputs.
+"""Extended Data Fig. A2/A4 PDFs from frozen CSVs; tight vector PDF + 600 dpi PNG.
+
+Writes only to ``outputs/figures/extended_a2_a4/``.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +15,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
@@ -21,8 +24,6 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "outputs/figures/extended_a2_a4"
-# removed ICARE checkout
-ICARE_BAD = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score")
 PAD = 0.02
 DPI = 600
 
@@ -60,7 +61,7 @@ def export_a2():
         'OUT_DIR              = BASE / "ICARE_score/outputs/radpref"',
         f'OUT_DIR              = Path("{OUT}")',
     )
-    text2 = text2.replace('pad_inches=0.3', f'pad_inches={PAD}')
+    text2 = text2.replace("pad_inches=0.3", f"pad_inches={PAD}")
     # Ensure pdf.fonttype before first save
     if "pdf.fonttype" not in text2:
         text2 = text2.replace(
@@ -94,7 +95,9 @@ def export_a2():
     # Compare: recompute averaged values from same CSV (script didn't rewrite deployment CSV)
     df = pd.read_csv(old_csv)
     df.to_csv(OUT / "A02_panel_radpref_correlation.csv", index=False)
-    print("A2 used stored panel CSV (unchanged deployment); figure regenerated with same code path")
+    print(
+        "A2 used stored panel CSV (unchanged deployment); figure regenerated with same code path"
+    )
     return {"panel_csv_hash": old_hash}
 
 
@@ -122,28 +125,42 @@ def export_a4():
         seed = f"model_seed_{model_seed}/eval_seed_{eval_seed}"
         model_name = f"{model}-{seed}"
         gt_base_path = os.path.join(
-            base_dir, model, seed,
+            base_dir,
+            model,
+            seed,
             f"shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval_perturbed_gen_reports_{perturbation_type}_level",
         )
         gt_zero_path = os.path.join(
-            base_dir, model, seed,
+            base_dir,
+            model,
+            seed,
             "shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_dataset_level_agreement_stats.csv",
         )
         gen_base_path = os.path.join(
-            base_dir, model, seed,
+            base_dir,
+            model,
+            seed,
             f"shuffled_ans_choices_data/gen_reports_as_ref/mcqa_eval_perturbed_gt_reports_{perturbation_type}_level",
         )
         gen_zero_path = os.path.join(
-            base_dir, model, seed,
+            base_dir,
+            model,
+            seed,
             "shuffled_ans_choices_data/gen_reports_as_ref/mcqa_eval/mcq_eval_dataset_level_agreement_stats.csv",
         )
         gt_data = mod.collect_agreement_data(gt_base_path, gt_zero_path)
         gen_data = mod.collect_agreement_data(gen_base_path, gen_zero_path)
         gt_report = mod.collect_report_level_data(
-            gt_base_path, gt_zero_path.replace("dataset_level_agreement_stats", "report_level_stats_aggregated")
+            gt_base_path,
+            gt_zero_path.replace(
+                "dataset_level_agreement_stats", "report_level_stats_aggregated"
+            ),
         )
         gen_report = mod.collect_report_level_data(
-            gen_base_path, gen_zero_path.replace("dataset_level_agreement_stats", "report_level_stats_aggregated")
+            gen_base_path,
+            gen_zero_path.replace(
+                "dataset_level_agreement_stats", "report_level_stats_aggregated"
+            ),
         )
         data_dict[model] = {
             "gt_ques": gt_data,
@@ -166,18 +183,34 @@ def export_a4():
         gen_x, gen_y = data_dict[model]["gen_ques"]
         for src, xs, ys in [("gt_ques", gt_x, gt_y), ("gen_ques", gen_x, gen_y)]:
             for x, y in zip(xs, ys):
-                ref = old[(old.model == key) & (old.question_source == src) & (old.perturbation_intensity == x)]
+                ref = old[
+                    (old.model == key)
+                    & (old.question_source == src)
+                    & (old.perturbation_intensity == x)
+                ]
                 if len(ref):
                     d = abs(float(ref.iloc[0].agreement_percentage) - float(y))
                     max_diff = max(max_diff, d)
-                rows.append({"model": model, "source": src, "intensity": x, "agreement": y})
+                rows.append(
+                    {"model": model, "source": src, "intensity": x, "agreement": y}
+                )
     print("A4 dataset-level max abs diff vs plot_data.csv:", max_diff)
     pd.DataFrame(rows).to_csv(OUT / "A04_plotted_values_dataset_level.csv", index=False)
 
     # Composite: match create_separate_plots + create_separate_report_level_plots styling
     # Taller canvas for bottom shared legend + spacing between rows/titles/labels
     fig = plt.figure(figsize=(30, 13.5))
-    gs = GridSpec(2, 3, figure=fig, hspace=0.48, wspace=0.22, left=0.09, right=0.98, top=0.88, bottom=0.16)
+    gs = GridSpec(
+        2,
+        3,
+        figure=fig,
+        hspace=0.48,
+        wspace=0.22,
+        left=0.09,
+        right=0.98,
+        top=0.88,
+        bottom=0.16,
+    )
     row_labels = ["Dataset-level", "Report-level"]
     # Hierarchy: headings > axis titles > ticks
     heading_fs = 36
@@ -192,8 +225,22 @@ def export_a4():
             if ri == 0:
                 gt_x, gt_y = d["gt_ques"]
                 gen_x, gen_y = d["gen_ques"]
-                line_gt, = ax.plot(gt_x, gt_y, "b-o", linewidth=2, markersize=8, label="Questions from GT Reports")
-                line_gen, = ax.plot(gen_x, gen_y, "r-o", linewidth=2, markersize=8, label="Questions from Generated Reports")
+                (line_gt,) = ax.plot(
+                    gt_x,
+                    gt_y,
+                    "b-o",
+                    linewidth=2,
+                    markersize=8,
+                    label="Questions from GT Reports",
+                )
+                (line_gen,) = ax.plot(
+                    gen_x,
+                    gen_y,
+                    "r-o",
+                    linewidth=2,
+                    markersize=8,
+                    label="Questions from Generated Reports",
+                )
                 ax.set_ylim(0, 100)
                 ylab = "Agreement (%)"
                 if legend_handles is None:
@@ -202,10 +249,28 @@ def export_a4():
             else:
                 gt_x, gt_y, gt_s = d["gt_ques_report"]
                 gen_x, gen_y, gen_s = d["gen_ques_report"]
-                ax.errorbar(gt_x, gt_y, yerr=gt_s, fmt="b-o", linewidth=2, markersize=8,
-                            capsize=5, capthick=2, label="Questions from GT Reports")
-                ax.errorbar(gen_x, gen_y, yerr=gen_s, fmt="r-o", linewidth=2, markersize=8,
-                            capsize=5, capthick=2, label="Questions from Generated Reports")
+                ax.errorbar(
+                    gt_x,
+                    gt_y,
+                    yerr=gt_s,
+                    fmt="b-o",
+                    linewidth=2,
+                    markersize=8,
+                    capsize=5,
+                    capthick=2,
+                    label="Questions from GT Reports",
+                )
+                ax.errorbar(
+                    gen_x,
+                    gen_y,
+                    yerr=gen_s,
+                    fmt="r-o",
+                    linewidth=2,
+                    markersize=8,
+                    capsize=5,
+                    capthick=2,
+                    label="Questions from Generated Reports",
+                )
                 ax.set_ylim(0, 105)
                 ylab = "Mean Agreement (%)"
             ax.set_xlim(0, 105)
@@ -213,17 +278,37 @@ def export_a4():
             ax.tick_params(axis="both", labelsize=tick_fs, pad=8)
             for lab in ax.get_xticklabels() + ax.get_yticklabels():
                 lab.set_fontweight("bold")
-            ax.set_xlabel("Perturbation Intensity (%)", fontsize=axis_title_fs, fontweight="bold", labelpad=12)
+            ax.set_xlabel(
+                "Perturbation Intensity (%)",
+                fontsize=axis_title_fs,
+                fontweight="bold",
+                labelpad=12,
+            )
             if ci == 0:
-                ax.set_ylabel(ylab, fontsize=axis_title_fs, fontweight="bold", labelpad=12)
-                ax.text(-0.28, 0.5, row_labels[ri], transform=ax.transAxes, fontsize=heading_fs,
-                        fontweight="bold", rotation=90, va="center", ha="center")
+                ax.set_ylabel(
+                    ylab, fontsize=axis_title_fs, fontweight="bold", labelpad=12
+                )
+                ax.text(
+                    -0.28,
+                    0.5,
+                    row_labels[ri],
+                    transform=ax.transAxes,
+                    fontsize=heading_fs,
+                    fontweight="bold",
+                    rotation=90,
+                    va="center",
+                    ha="center",
+                )
             if ri == 0:
                 ax.set_title(d["title"], fontsize=heading_fs, fontweight="bold", pad=18)
     fig.legend(
-        legend_handles, legend_labels,
-        loc="lower center", ncol=2, frameon=True,
-        fontsize=22, prop={"weight": "bold", "size": 22},
+        legend_handles,
+        legend_labels,
+        loc="lower center",
+        ncol=2,
+        frameon=True,
+        fontsize=22,
+        prop={"weight": "bold", "size": 22},
         bbox_to_anchor=(0.5, 0.01),
     )
     save_tight(fig, "A04_perturbation")
@@ -235,30 +320,54 @@ def export_a5(qa_reference: Path | None = None):
     """Re-export manuscript A5 (files historically named ExtendedData_FigA4_*) with tight pad."""
     csv_path = REPO / "outputs/IU_xray/plots/FigA4_icare_report_level_stability.csv"
     df = pd.read_csv(csv_path)
-    df2 = df.rename(columns={
-        "model": "Model", "reference_type": "Metric", "model_seed": "Model_Seed",
-        "mean_icare_score": "mean", "std_icare_score": "std",
-    })
+    df2 = df.rename(
+        columns={
+            "model": "Model",
+            "reference_type": "Metric",
+            "model_seed": "Model_Seed",
+            "mean_icare_score": "mean",
+            "std_icare_score": "std",
+        }
+    )
     df2["Model_Seed"] = df2["Model_Seed"].astype(str)
     # identity vs previous values export
     if qa_reference is not None and qa_reference.is_file():
         ov = pd.read_csv(qa_reference)
         # compare mean/std on overlapping cols
-        merge_cols = [c for c in ["Model", "Metric", "Model_Seed", "mean", "std"] if c in ov.columns and c in df2.columns]
+        merge_cols = [
+            c
+            for c in ["Model", "Metric", "Model_Seed", "mean", "std"]
+            if c in ov.columns and c in df2.columns
+        ]
         # old has figure col and maybe different names
         o2 = ov.rename(columns={c: c for c in ov.columns})
         if "mean" in o2.columns:
-            a = df2.sort_values(["Model", "Metric", "Model_Seed"]).reset_index(drop=True)
+            a = df2.sort_values(["Model", "Metric", "Model_Seed"]).reset_index(
+                drop=True
+            )
             # try align
             b = o2.copy()
             if "Model" not in b.columns and "model" in b.columns:
-                b = b.rename(columns={"model": "Model", "reference_type": "Metric", "model_seed": "Model_Seed",
-                                      "mean_icare_score": "mean", "std_icare_score": "std"})
+                b = b.rename(
+                    columns={
+                        "model": "Model",
+                        "reference_type": "Metric",
+                        "model_seed": "Model_Seed",
+                        "mean_icare_score": "mean",
+                        "std_icare_score": "std",
+                    }
+                )
             b["Model_Seed"] = b["Model_Seed"].astype(str)
             b = b.sort_values(["Model", "Metric", "Model_Seed"]).reset_index(drop=True)
-            dmean = float(np.nanmax(np.abs(a["mean"].to_numpy(float) - b["mean"].to_numpy(float))))
-            dstd = float(np.nanmax(np.abs(a["std"].to_numpy(float) - b["std"].to_numpy(float))))
-            print(f"A5 value diffs vs figures_hires values CSV: mean={dmean} std={dstd}")
+            dmean = float(
+                np.nanmax(np.abs(a["mean"].to_numpy(float) - b["mean"].to_numpy(float)))
+            )
+            dstd = float(
+                np.nanmax(np.abs(a["std"].to_numpy(float) - b["std"].to_numpy(float)))
+            )
+            print(
+                f"A5 value diffs vs figures_hires values CSV: mean={dmean} std={dstd}"
+            )
         else:
             print("A5: old values CSV schema unexpected; hashing source CSV only")
     print("A5 source CSV sha256", sha256(csv_path))
@@ -281,38 +390,64 @@ def export_a5(qa_reference: Path | None = None):
         fig, axes = plt.subplots(1, 3, figsize=(18, 6))
         im = None
         for j, model in enumerate(model_names):
-            model_data = df2[(df2["Model"] == model) & (df2["Metric"] == metric) & (df2["Model_Seed"] == model_seed)].copy()
+            model_data = df2[
+                (df2["Model"] == model)
+                & (df2["Metric"] == metric)
+                & (df2["Model_Seed"] == model_seed)
+            ].copy()
             ax = axes[j]
             agreement_bins = [0, 20, 40, 60, 80, 100]
             std_bins = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
-            hist, _, _ = np.histogram2d(model_data["mean"], model_data["std"], bins=[agreement_bins, std_bins])
-            im = ax.imshow(hist.T, origin="lower", aspect="auto", extent=[0, 100, 0, 50],
-                           cmap="YlGnBu", vmin=0, vmax=100)
+            hist, _, _ = np.histogram2d(
+                model_data["mean"], model_data["std"], bins=[agreement_bins, std_bins]
+            )
+            im = ax.imshow(
+                hist.T,
+                origin="lower",
+                aspect="auto",
+                extent=[0, 100, 0, 50],
+                cmap="YlGnBu",
+                vmin=0,
+                vmax=100,
+            )
             for k in range(len(agreement_bins) - 1):
                 for l in range(len(std_bins) - 1):
                     if hist[k, l] > 0:
-                        ax.text((agreement_bins[k] + agreement_bins[k + 1]) / 2,
-                                (std_bins[l] + std_bins[l + 1]) / 2,
-                                f"{int(hist[k, l])}", ha="center", va="center",
-                                color="black" if hist[k, l] < 50 else "white",
-                                fontweight="bold", fontsize=14)
+                        ax.text(
+                            (agreement_bins[k] + agreement_bins[k + 1]) / 2,
+                            (std_bins[l] + std_bins[l + 1]) / 2,
+                            f"{int(hist[k, l])}",
+                            ha="center",
+                            va="center",
+                            color="black" if hist[k, l] < 50 else "white",
+                            fontweight="bold",
+                            fontsize=14,
+                        )
             for bin_edge in agreement_bins:
                 ax.axvline(bin_edge, color="gray", linestyle="--", alpha=0.5)
             for bin_edge in std_bins:
                 ax.axhline(bin_edge, color="gray", linestyle="--", alpha=0.5)
-            ax.set_title(f"{model_names_for_plots[j]}", fontsize=20, fontweight="bold", pad=15)
-            ax.set_xlabel("Mean Agreement Percentage", fontsize=20, fontweight="bold", labelpad=15)
+            ax.set_title(
+                f"{model_names_for_plots[j]}", fontsize=20, fontweight="bold", pad=15
+            )
+            ax.set_xlabel(
+                "Mean Agreement Percentage", fontsize=20, fontweight="bold", labelpad=15
+            )
             ax.tick_params(axis="both", which="major", labelsize=18)
             for tick in ax.get_xticklabels() + ax.get_yticklabels():
                 tick.set_fontweight("bold")
             yticks = ax.get_yticks()
             yticklabels = [label.get_text() for label in ax.get_yticklabels()]
-            new_yticks = [tick for tick, label in zip(yticks, yticklabels) if label != "0"]
+            new_yticks = [
+                tick for tick, label in zip(yticks, yticklabels) if label != "0"
+            ]
             ax.set_yticks(new_yticks)
             for tick in ax.get_yticklabels():
                 tick.set_fontweight("bold")
             if j == 0:
-                ax.set_ylabel("Standard Deviation", fontsize=20, fontweight="bold", labelpad=15)
+                ax.set_ylabel(
+                    "Standard Deviation", fontsize=20, fontweight="bold", labelpad=15
+                )
         if im is not None:
             cbar_ax = fig.add_axes([0.92, 0.15, 0.02, 0.7])
             cbar = fig.colorbar(im, cax=cbar_ax)
@@ -332,24 +467,44 @@ def export_a5(qa_reference: Path | None = None):
     values.insert(0, "figure", "ExtendedData_A5")
     values.to_csv(OUT / "A05_plotted_values.csv", index=False)
     # For Desktop naming A05.pdf — use gen_reports as first panel set matching previous hi-res default order
-    shutil.copy(OUT / "A05_stability_heatmap_seed1_gen_reports_as_ref.pdf", OUT / "A05_report_stability.pdf")
-    shutil.copy(OUT / "A05_stability_heatmap_seed1_gen_reports_as_ref.png", OUT / "A05_report_stability.png")
-    shutil.copy(OUT / "A05_stability_heatmap_seed1_gt_reports_as_ref.pdf", OUT / "A05_report_stability_gt_ref.pdf")
-    shutil.copy(OUT / "A05_stability_heatmap_seed1_gt_reports_as_ref.png", OUT / "A05_report_stability_gt_ref.png")
+    shutil.copy(
+        OUT / "A05_stability_heatmap_seed1_gen_reports_as_ref.pdf",
+        OUT / "A05_report_stability.pdf",
+    )
+    shutil.copy(
+        OUT / "A05_stability_heatmap_seed1_gen_reports_as_ref.png",
+        OUT / "A05_report_stability.png",
+    )
+    shutil.copy(
+        OUT / "A05_stability_heatmap_seed1_gt_reports_as_ref.pdf",
+        OUT / "A05_report_stability_gt_ref.pdf",
+    )
+    shutil.copy(
+        OUT / "A05_stability_heatmap_seed1_gt_reports_as_ref.png",
+        OUT / "A05_report_stability_gt_ref.png",
+    )
     return {"exported": exported}
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    print("=== A2 ==="); export_a2()
-    print("=== A4 ==="); export_a4()
+    print("=== A2 ===")
+    export_a2()
+    print("=== A4 ===")
+    export_a4()
     print("DONE")
 
 
 if __name__ == "__main__":
     import argparse
+
     _ap = argparse.ArgumentParser()
-    _ap.add_argument("--qa-reference", type=Path, default=None, help="Optional legacy values CSV for QA diff (off by default)")
+    _ap.add_argument(
+        "--qa-reference",
+        type=Path,
+        default=None,
+        help="Optional legacy values CSV for QA diff (off by default)",
+    )
     _qa, _ = _ap.parse_known_args()
 
     main()

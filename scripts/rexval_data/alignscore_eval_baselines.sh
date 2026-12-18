@@ -6,26 +6,26 @@
 #SBATCH --mem=64G
 #SBATCH --time=4:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/alignscore/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/alignscore/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines/alignscore/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines/alignscore/logs/%x-%j.err
 
 # =============================================================================
 # Run AlignScore on the RexVal 200-pair test set.
 #
 # Usage:
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   sbatch scripts/rexval_data/alignscore_eval_baselines.sh
 # =============================================================================
 
 set -eo pipefail
 
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
-CKPT_PATH="/gpfs/data/oermannlab/users/rd3571/AlignScore-base.ckpt"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
+CKPT_PATH="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/AlignScore-base.ckpt"
 RESULTS_DIR="${SCRIPT_ROOT}/outputs/rexval/rexval_test_200/baselines"
 ALIGNSCORE_DIR="${RESULTS_DIR}/alignscore"
 LOGS_DIR="${ALIGNSCORE_DIR}/logs"
-REXVAL_CSV="/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
+REXVAL_CSV="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
 PREPARED_CSV="${RESULTS_DIR}/rexval_prepared.csv"
 
 mkdir -p "${LOGS_DIR}"
@@ -54,8 +54,8 @@ echo ">>> Step 1: Preparing RexVal CSV..."
 python - <<'PYEOF'
 import pandas as pd
 
-src = "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
-dst = "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/rexval_prepared.csv"
+src = "${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
+dst = "${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines/rexval_prepared.csv"
 
 df = pd.read_csv(src)
 df = df.rename(columns={"Unnamed: 0": "id"})

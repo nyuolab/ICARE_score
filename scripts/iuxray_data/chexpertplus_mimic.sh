@@ -6,7 +6,7 @@
 #SBATCH --mem=128G
 #SBATCH --time=40:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-4
 
 # Load environment variables from .env file

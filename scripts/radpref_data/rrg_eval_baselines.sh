@@ -6,9 +6,9 @@
 #SBATCH --mem=128G
 #SBATCH --time=10:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/logs/%x-%j.err
 
 # =============================================================================
 # Run CXR-Report-Metric baselines (BLEU, BERTScore, s-emb, RadGraph, RadCliQ)
@@ -16,16 +16,16 @@
 # comparison with ICARE.
 #
 # Usage (from login node):
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   sbatch scripts/radpref_data/rrg_eval_baselines.sh
 # =============================================================================
 
 set -eo pipefail
 
-PROJECT_ROOT="/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/CXR-Report-Metric"
-RESULTS_DIR="/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines"
+PROJECT_ROOT="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/RRG_evaluation/CXR-Report-Metric"
+RESULTS_DIR="${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines"
 LOGS_DIR="${RESULTS_DIR}/logs"
-RADPREF_CSV="/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv"
+RADPREF_CSV="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/radpref/radpref_icare.csv"
 PREPARED_CSV="${RESULTS_DIR}/radpref_prepared.csv"
 
 mkdir -p "$LOGS_DIR"
@@ -53,8 +53,8 @@ echo ">>> Step 1: Preparing RadPref CSV..."
 python - <<'PYEOF'
 import pandas as pd
 
-src = "/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv"
-dst = "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/radpref_prepared.csv"
+src = "${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/radpref/radpref_icare.csv"
+dst = "${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/radpref_prepared.csv"
 
 df = pd.read_csv(src)
 df.insert(0, "id", range(len(df)))   # sequential 0-based id → aligns to Report_ID in ICARE
@@ -78,7 +78,7 @@ echo ">>> Step 2 complete."
 # -----------------------------------------------------------------------------
 echo ""
 echo ">>> Step 3: Summarizing results..."
-python /gpfs/data/oermannlab/users/rd3571/RRG_evaluation/CXR-Report-Metric/summarize_results.py \
+python ${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/RRG_evaluation/CXR-Report-Metric/summarize_results.py \
     --results-dir "${RESULTS_DIR}"
 echo ">>> Step 3 complete."
 

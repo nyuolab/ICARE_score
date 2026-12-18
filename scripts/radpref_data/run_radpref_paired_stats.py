@@ -6,7 +6,7 @@ Reuses the same inputs and preference-alignment estimand as
 
   * aligns all scores explicitly by case_id before resampling
   * uses shared bootstrap indices across metrics
-  * reports paired ICARE-vs-baseline comparisons with Holm correction
+  * reports paired ICARE-vs-baseline bootstrap differences with 95% CIs (unadjusted)
   * writes only under a dedicated output directory (does not touch plot outputs)
 
 Original plotting script is left unchanged.
@@ -28,23 +28,26 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import os
+
 from bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
     bootstrap_metric_replicates,
-    holm_adjust,
     make_indices,
     mean_per_rater_from_matrix,
     paired_comparison_table,
     percentile_ci,
 )
 
-# Paths mirror plot_radpref_correlation.py (submission main).
-BASE = Path("/gpfs/data/oermannlab/users/rd3571")
-ICARE_SHUFFLED_OUT = BASE / "ICARE_score/outputs/radpref/eval_seed_123/shuffled_ans_choices_data"
-ICARE_PREDEFINED_OUT = BASE / "ICARE_score/outputs/radpref/predefined/eval_seed_123/mcqa_eval"
-BASELINES_DIR = BASE / "ICARE_score/outputs/radpref/baselines"
-RADPREF_CSV = BASE / "cxr_report_datasets/radpref/radpref_icare.csv"
-ANN_DIR = BASE / "CRIMSON/RadPref/radiologist_annotations"
+# External evaluation trees (set ICARE_DATA_ROOT when regenerating).
+_DATA_ROOT = Path(os.environ.get("ICARE_DATA_ROOT", "."))
+ICARE_SHUFFLED_OUT = (
+    _DATA_ROOT / "outputs/radpref/eval_seed_123/shuffled_ans_choices_data"
+)
+ICARE_PREDEFINED_OUT = _DATA_ROOT / "outputs/radpref/predefined/eval_seed_123/mcqa_eval"
+BASELINES_DIR = _DATA_ROOT / "outputs/radpref/baselines"
+RADPREF_CSV = _DATA_ROOT / "cxr_report_datasets/radpref/radpref_icare.csv"
+ANN_DIR = _DATA_ROOT / "CRIMSON/RadPref/radiologist_annotations"
 
 # Published point estimates (manuscript Fig. 2d / prior audit), 1 d.p. check.
 PUBLISHED_POINTS = {
@@ -90,7 +93,9 @@ def load_case_table() -> pd.DataFrame:
     c1 = icare_csv[icare_csv["candidate"] == "C1"].reset_index(drop=True)
     c2 = icare_csv[icare_csv["candidate"] == "C2"].reset_index(drop=True)
     if len(c1) != 100 or len(c2) != 100:
-        raise AssertionError(f"Expected 100 C1 and 100 C2 rows, got {len(c1)}, {len(c2)}")
+        raise AssertionError(
+            f"Expected 100 C1 and 100 C2 rows, got {len(c1)}, {len(c2)}"
+        )
     if not np.array_equal(c1["case_id"].values, c2["case_id"].values):
         raise AssertionError("C1/C2 case_id order mismatch in radpref_icare.csv")
     # Explicit positional indices used by ICARE report-level stats (submission layout).
@@ -109,12 +114,16 @@ def load_rater_prefs(case_ids: np.ndarray) -> Dict[str, np.ndarray]:
     prefs = {}
     for uid in [1, 2, 3]:
         ann = json.load(open(ANN_DIR / f"user_{uid}.json"))["annotations"]
-        diffs = np.array([ann[cid]["C1"]["rating"] - ann[cid]["C2"]["rating"] for cid in case_ids])
+        diffs = np.array(
+            [ann[cid]["C1"]["rating"] - ann[cid]["C2"]["rating"] for cid in case_ids]
+        )
         prefs[f"rater_{uid}"] = np.sign(diffs).astype(float)
     return prefs
 
 
-def score_diff_from_array(scores: np.ndarray, idx_c1: np.ndarray, idx_c2: np.ndarray) -> np.ndarray:
+def score_diff_from_array(
+    scores: np.ndarray, idx_c1: np.ndarray, idx_c2: np.ndarray
+) -> np.ndarray:
     return scores[idx_c1] - scores[idx_c2]
 
 
@@ -122,17 +131,33 @@ def load_metric_diffs(cases: pd.DataFrame) -> Dict[str, np.ndarray]:
     idx1 = cases["idx_c1"].to_numpy()
     idx2 = cases["idx_c2"].to_numpy()
 
-    gt = pd.read_csv(ICARE_SHUFFLED_OUT / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
-    gen = pd.read_csv(ICARE_SHUFFLED_OUT / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
+    gt = pd.read_csv(
+        ICARE_SHUFFLED_OUT
+        / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+    ).set_index("Report_ID")
+    gen = pd.read_csv(
+        ICARE_SHUFFLED_OUT
+        / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+    ).set_index("Report_ID")
     combined = gt.join(gen, how="left", lsuffix="_gt", rsuffix="_gen")
-    icare = combined[["Agreement_Percentage_gt", "Agreement_Percentage_gen"]].mean(axis=1).to_numpy()
-    pred = pd.read_csv(ICARE_PREDEFINED_OUT / "mcq_eval_report_level_stats.csv").set_index("Report_ID")
+    icare = (
+        combined[["Agreement_Percentage_gt", "Agreement_Percentage_gen"]]
+        .mean(axis=1)
+        .to_numpy()
+    )
+    pred = pd.read_csv(
+        ICARE_PREDEFINED_OUT / "mcq_eval_report_level_stats.csv"
+    ).set_index("Report_ID")
     pred_sc = pred.loc[range(200), "Agreement_Percentage"].to_numpy()
 
     with open(BASELINES_DIR / "crimson_results.json") as f:
         crimson = np.array([r["crimson_score"] for r in json.load(f)["results"]])
-    green = pd.read_csv(BASELINES_DIR / "green/radpref_prepared_green_results.csv")["green_score"].to_numpy()
-    align = pd.read_csv(BASELINES_DIR / "alignscore/radpref_prepared_alignscore_results.csv")["alignscore"].to_numpy()
+    green = pd.read_csv(BASELINES_DIR / "green/radpref_prepared_green_results.csv")[
+        "green_score"
+    ].to_numpy()
+    align = pd.read_csv(
+        BASELINES_DIR / "alignscore/radpref_prepared_alignscore_results.csv"
+    )["alignscore"].to_numpy()
     rrg = pd.read_csv(BASELINES_DIR / "radpref/radpref_prepared_results.csv")
 
     diffs = {
@@ -143,7 +168,9 @@ def load_metric_diffs(cases: pd.DataFrame) -> Dict[str, np.ndarray]:
         "AlignScore": score_diff_from_array(align, idx1, idx2),
         "BERTScore": score_diff_from_array(rrg["bertscore"].to_numpy(), idx1, idx2),
         "SembScore": score_diff_from_array(rrg["semb_score"].to_numpy(), idx1, idx2),
-        "RadGraph": score_diff_from_array(rrg["radgraph_combined"].to_numpy(), idx1, idx2),
+        "RadGraph": score_diff_from_array(
+            rrg["radgraph_combined"].to_numpy(), idx1, idx2
+        ),
         "BLEU": score_diff_from_array(rrg["bleu_score"].to_numpy(), idx1, idx2),
         # RadCliQ is an error metric; negate so higher = better (plot script L393).
         "RadCliQ-v1": score_diff_from_array(-rrg["RadCliQ-v1"].to_numpy(), idx1, idx2),
@@ -154,7 +181,9 @@ def load_metric_diffs(cases: pd.DataFrame) -> Dict[str, np.ndarray]:
     return diffs
 
 
-def build_alignment_matrix(metric_diff: np.ndarray, rater_prefs: Dict[str, np.ndarray]) -> np.ndarray:
+def build_alignment_matrix(
+    metric_diff: np.ndarray, rater_prefs: Dict[str, np.ndarray]
+) -> np.ndarray:
     """(n_cases, n_raters) with 1/0/nan. Excludes clinician ties; metric ties count as mismatch."""
     m_pref = np.sign(metric_diff)
     cols = []
@@ -188,7 +217,9 @@ def build_joint_matrix(
     return np.column_stack(prop_cols), np.column_stack(base_cols)
 
 
-def interrater_pct_on_cases(rater_prefs: Dict[str, np.ndarray], case_idx: np.ndarray) -> float:
+def interrater_pct_on_cases(
+    rater_prefs: Dict[str, np.ndarray], case_idx: np.ndarray
+) -> float:
     """Pairwise top-1 agreement among decisive rater pairs (plot script L421-430)."""
     ids = ["rater_1", "rater_2", "rater_3"]
     agrees = []
@@ -213,13 +244,17 @@ def main() -> None:
     rater_prefs = load_rater_prefs(case_ids)
     metric_diffs = load_metric_diffs(cases)
 
-    matrices = {m: build_alignment_matrix(metric_diffs[m], rater_prefs) for m in ALL_METRICS}
+    matrices = {
+        m: build_alignment_matrix(metric_diffs[m], rater_prefs) for m in ALL_METRICS
+    }
     points = {m: mean_per_rater_from_matrix(matrices[m]) for m in ALL_METRICS}
 
     # Provenance / reproduction checks.
     for m, pub in PUBLISHED_POINTS.items():
         if abs(points[m] - pub) > args.tol_published:
-            raise AssertionError(f"Point estimate mismatch for {m}: got {points[m]}, published {pub}")
+            raise AssertionError(
+                f"Point estimate mismatch for {m}: got {points[m]}, published {pub}"
+            )
 
     n_cases = len(cases)
     assert n_cases == 100
@@ -230,7 +265,9 @@ def main() -> None:
 
     boot_ci = bootstrap_metric_replicates(matrices, idx_ci, mean_per_rater_from_matrix)
     assert_finite_replicates(boot_ci, "RadPref CI")
-    boot_paired = bootstrap_metric_replicates(matrices, idx_paired, mean_per_rater_from_matrix)
+    boot_paired = bootstrap_metric_replicates(
+        matrices, idx_paired, mean_per_rater_from_matrix
+    )
     assert_finite_replicates(boot_paired, "RadPref paired")
 
     # Shared-index check across metrics.
@@ -298,11 +335,17 @@ def main() -> None:
     # per-metric unrestricted matrices and apply joint mask via paired rebuild.
     for proposed in PROPOSED:
         for baseline in BASELINES:
-            jp, jb = build_joint_matrix(metric_diffs[proposed], metric_diffs[baseline], rater_prefs)
+            jp, jb = build_joint_matrix(
+                metric_diffs[proposed], metric_diffs[baseline], rater_prefs
+            )
             prop_pt = mean_per_rater_from_matrix(jp)
             base_pt = mean_per_rater_from_matrix(jb)
-            prop_reps = np.array([mean_per_rater_from_matrix(jp[idx]) for idx in idx_paired])
-            base_reps = np.array([mean_per_rater_from_matrix(jb[idx]) for idx in idx_paired])
+            prop_reps = np.array(
+                [mean_per_rater_from_matrix(jp[idx]) for idx in idx_paired]
+            )
+            base_reps = np.array(
+                [mean_per_rater_from_matrix(jb[idx]) for idx in idx_paired]
+            )
             # Skip pairs with undefined point (should not happen often).
             if not np.isfinite(prop_pt) or not np.isfinite(base_pt):
                 continue
@@ -311,9 +354,6 @@ def main() -> None:
             observed = prop_pt - base_pt
             boot_diff = prop_reps - base_reps
             lo, hi = percentile_ci(boot_diff)
-            from bootstrap_utils import null_centered_pvalue
-
-            p = null_centered_pvalue(observed, boot_diff)
             joint_rows.append(
                 {
                     "Dataset": "RadPref",
@@ -325,14 +365,10 @@ def main() -> None:
                     "Difference (pp)": observed,
                     "CI low": lo,
                     "CI high": hi,
-                    "p-value": p,
                 }
             )
     joint_df = pd.DataFrame(joint_rows)
     if len(joint_df):
-        adj, reject = holm_adjust(joint_df["p-value"].to_numpy())
-        joint_df["Holm-adjusted p (within dataset)"] = adj
-        joint_df["Significant (within dataset)"] = reject
         joint_df = joint_df.sort_values(
             ["Proposed metric", "Difference (pp)"], ascending=[True, False]
         ).reset_index(drop=True)

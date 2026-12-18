@@ -14,11 +14,13 @@ Usage:
 """
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy import stats
@@ -26,22 +28,33 @@ from scipy import stats
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE      = Path("/gpfs/data/oermannlab/users/rd3571")
-EVAL_DIR  = BASE / "ICARE_score/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data"
-PRED_DIR  = BASE / "ICARE_score/outputs/rexval/predefined/eval_seed_123/mcqa_eval"
-BASELINES = BASE / "ICARE_score/outputs/rexval/rexval_test_200/baselines"
-REXVAL_CSV = BASE / "cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
-LABELS_CSV = (BASE / "cxr_report_datasets/rexval_physionet_labels"
-              / "physionet.org/files/rexval-dataset/1.0.0"
-              / "6_valid_raters_per_rater_error_categories.csv")
-OUT_DIR   = BASE / "ICARE_score/outputs/rexval/rexval_test_200"
+REPO = Path(__file__).resolve().parents[2]
+_DATA_ROOT = Path(os.environ.get("ICARE_DATA_ROOT", "."))
+EVAL_DIR = (
+    _DATA_ROOT
+    / "outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data"
+)
+PRED_DIR = _DATA_ROOT / "outputs/rexval/predefined/eval_seed_123/mcqa_eval"
+BASELINES = _DATA_ROOT / "outputs/rexval/rexval_test_200/baselines"
+REXVAL_CSV = _DATA_ROOT / "cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
+LABELS_CSV = (
+    _DATA_ROOT
+    / "cxr_report_datasets/rexval_physionet_labels"
+    / "physionet.org/files/rexval-dataset/1.0.0"
+    / "6_valid_raters_per_rater_error_categories.csv"
+)
+OUT_DIR = REPO / "outputs/rexval/rexval_test_200"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 N_BOOT = 2000
-RNG    = np.random.default_rng(42)
+RNG = np.random.default_rng(42)
 CANDIDATES = ["radgraph", "bertscore", "s_emb", "bleu"]
-CAND_LABELS = {"radgraph": "RadGraph", "bertscore": "BERTScore",
-               "s_emb": "SembScore", "bleu": "BLEU"}
+CAND_LABELS = {
+    "radgraph": "RadGraph",
+    "bertscore": "BERTScore",
+    "s_emb": "SembScore",
+    "bleu": "BLEU",
+}
 
 # ---------------------------------------------------------------------------
 # Load RexVal reports CSV
@@ -52,21 +65,21 @@ rexval_df = pd.read_csv(REXVAL_CSV).rename(columns={"Unnamed: 0": "row_id"})
 # ---------------------------------------------------------------------------
 # Load and aggregate clinically significant error labels
 # ---------------------------------------------------------------------------
-labels_df  = pd.read_csv(LABELS_CSV)
-clin_sig   = labels_df[labels_df["clinically_significant"] == True].copy()
+labels_df = pd.read_csv(LABELS_CSV)
+clin_sig = labels_df[labels_df["clinically_significant"] == True].copy()
 
 # Sum errors across categories per (study, candidate, rater)
 per_rater_err = (
-    clin_sig
-    .groupby(["study_number", "candidate_type", "rater_index"], as_index=False)["num_errors"]
+    clin_sig.groupby(["study_number", "candidate_type", "rater_index"], as_index=False)[
+        "num_errors"
+    ]
     .sum()
     .rename(columns={"num_errors": "errors", "candidate_type": "origin"})
 )
 
 # Mean across raters per (study, candidate)
 error_scores = (
-    per_rater_err
-    .groupby(["study_number", "origin"], as_index=False)["errors"]
+    per_rater_err.groupby(["study_number", "origin"], as_index=False)["errors"]
     .mean()
     .rename(columns={"errors": "mean_clin_sig_errors"})
 )
@@ -76,94 +89,106 @@ RATERS = sorted(per_rater_err["rater_index"].unique())
 # ---------------------------------------------------------------------------
 # Load ICARE (shuffled) — gt, gen, avg
 # ---------------------------------------------------------------------------
-gt_stats  = pd.read_csv(EVAL_DIR / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
-gen_stats = pd.read_csv(EVAL_DIR / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
+gt_stats = pd.read_csv(
+    EVAL_DIR / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+).set_index("Report_ID")
+gen_stats = pd.read_csv(
+    EVAL_DIR / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+).set_index("Report_ID")
 
-ap_gt  = gt_stats.loc[range(200), "Agreement_Percentage"].values
+ap_gt = gt_stats.loc[range(200), "Agreement_Percentage"].values
 ap_gen = gen_stats.loc[range(200), "Agreement_Percentage"].values
 ap_avg = (ap_gt + ap_gen) / 2
 
 # ---------------------------------------------------------------------------
 # Load ICARE predefined
 # ---------------------------------------------------------------------------
-pred_stats = pd.read_csv(PRED_DIR / "mcq_eval_report_level_stats.csv").set_index("Report_ID")
-ap_pred    = pred_stats.loc[range(200), "Agreement_Percentage"].values
+pred_stats = pd.read_csv(PRED_DIR / "mcq_eval_report_level_stats.csv").set_index(
+    "Report_ID"
+)
+ap_pred = pred_stats.loc[range(200), "Agreement_Percentage"].values
 
 # ---------------------------------------------------------------------------
 # Load CRIMSON baseline
 # ---------------------------------------------------------------------------
 with open(BASELINES / "crimson_results.json") as f:
     crimson_json = json.load(f)
-crimson_scores = np.array([r["crimson_score"] for r in crimson_json["results"]])  # (200,)
+crimson_scores = np.array(
+    [r["crimson_score"] for r in crimson_json["results"]]
+)  # (200,)
 
 # ---------------------------------------------------------------------------
 # Load GREEN baseline
 # ---------------------------------------------------------------------------
-green_df     = pd.read_csv(BASELINES / "green/rexval_prepared_green_results.csv")
+green_df = pd.read_csv(BASELINES / "green/rexval_prepared_green_results.csv")
 green_scores = green_df["green_score"].values  # (200,)
 
 # ---------------------------------------------------------------------------
 # Load AlignScore baseline
 # ---------------------------------------------------------------------------
-alignscore_df     = pd.read_csv(BASELINES / "alignscore/rexval_prepared_alignscore_results.csv")
+alignscore_df = pd.read_csv(
+    BASELINES / "alignscore/rexval_prepared_alignscore_results.csv"
+)
 alignscore_scores = alignscore_df["alignscore"].values  # (200,)
 
 # ---------------------------------------------------------------------------
 # Load RRG baselines (BLEU, BERTScore, SembScore, RadGraph, RadCliQ-v1)
 # ---------------------------------------------------------------------------
-rrg_df    = pd.read_csv(BASELINES / "rexval_test_200/rexval_prepared_results.csv")
-bleu_sc   = rrg_df["bleu_score"].values
-bert_sc   = rrg_df["bertscore"].values
-semb_sc   = rrg_df["semb_score"].values
-rg_sc     = rrg_df["radgraph_combined"].values
-rcq_sc    = rrg_df["RadCliQ-v1"].values   # higher = more errors = worse
+rrg_df = pd.read_csv(BASELINES / "rexval_test_200/rexval_prepared_results.csv")
+bleu_sc = rrg_df["bleu_score"].values
+bert_sc = rrg_df["bertscore"].values
+semb_sc = rrg_df["semb_score"].values
+rg_sc = rrg_df["radgraph_combined"].values
+rcq_sc = rrg_df["RadCliQ-v1"].values  # higher = more errors = worse
 
 # ---------------------------------------------------------------------------
 # Build merged DataFrame aligned by row_id (0..199)
 # ---------------------------------------------------------------------------
 merged = rexval_df[["row_id", "study_number", "origin"]].copy()
-merged["ap_gt"]     = ap_gt
-merged["ap_gen"]    = ap_gen
-merged["ap_avg"]    = ap_avg
-merged["ap_pred"]   = ap_pred
-merged["crimson"]    = crimson_scores
-merged["green"]      = green_scores
+merged["ap_gt"] = ap_gt
+merged["ap_gen"] = ap_gen
+merged["ap_avg"] = ap_avg
+merged["ap_pred"] = ap_pred
+merged["crimson"] = crimson_scores
+merged["green"] = green_scores
 merged["alignscore"] = alignscore_scores
-merged["bleu"]       = bleu_sc
+merged["bleu"] = bleu_sc
 merged["bertscore"] = bert_sc
-merged["semb"]      = semb_sc
-merged["radgraph"]  = rg_sc
-merged["radcliq"]   = rcq_sc
+merged["semb"] = semb_sc
+merged["radgraph"] = rg_sc
+merged["radcliq"] = rcq_sc
 
 # Merge with error labels
 merged = merged.merge(error_scores, on=["study_number", "origin"], how="left")
 
 # "Disagreement" convention for correlation table: higher = worse report
 # Quality metrics negated; ICARE as 1-agreement; RadCliQ-v1 raw (already higher=worse)
-merged["dis_gt"]      = 1 - merged["ap_gt"]   / 100
-merged["dis_gen"]     = 1 - merged["ap_gen"]  / 100
-merged["dis_avg"]     = 1 - merged["ap_avg"]  / 100
-merged["dis_pred"]    = 1 - merged["ap_pred"] / 100
-merged["neg_crimson"]    = -merged["crimson"]
-merged["neg_green"]      = -merged["green"]
+merged["dis_gt"] = 1 - merged["ap_gt"] / 100
+merged["dis_gen"] = 1 - merged["ap_gen"] / 100
+merged["dis_avg"] = 1 - merged["ap_avg"] / 100
+merged["dis_pred"] = 1 - merged["ap_pred"] / 100
+merged["neg_crimson"] = -merged["crimson"]
+merged["neg_green"] = -merged["green"]
 merged["neg_alignscore"] = -merged["alignscore"]
-merged["neg_bleu"]       = -merged["bleu"]
-merged["neg_bert"]    = -merged["bertscore"]
-merged["neg_semb"]    = -merged["semb"]
-merged["neg_rg"]      = -merged["radgraph"]
+merged["neg_bleu"] = -merged["bleu"]
+merged["neg_bert"] = -merged["bertscore"]
+merged["neg_semb"] = -merged["semb"]
+merged["neg_rg"] = -merged["radgraph"]
 # merged["radcliq"]  — already higher=worse, use raw
+
 
 # ---------------------------------------------------------------------------
 # Correlation helpers
 # ---------------------------------------------------------------------------
 def bootstrap_ci(x, y, stat_fn, n=N_BOOT):
-    idx   = np.arange(len(x))
+    idx = np.arange(len(x))
     boots = []
     for _ in range(n):
         s = RNG.choice(idx, size=len(idx), replace=True)
         boots.append(stat_fn(x[s], y[s]))
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return lo, hi
+
 
 def compute_corr_by_cand(df, score_col):
     """Compute Kendall τ and Pearson r vs errors for each candidate type."""
@@ -173,35 +198,39 @@ def compute_corr_by_cand(df, score_col):
         x = sub[score_col].values
         y = sub["mean_clin_sig_errors"].values
         tau = stats.kendalltau(x, y)[0]
-        r   = stats.pearsonr(x, y)[0]
+        r = stats.pearsonr(x, y)[0]
         tau_lo, tau_hi = bootstrap_ci(x, y, lambda a, b: stats.kendalltau(a, b)[0])
-        r_lo,   r_hi   = bootstrap_ci(x, y, lambda a, b: stats.pearsonr(a, b)[0])
-        results[cand] = dict(tau=tau, r=r,
-                             tau_lo=tau_lo, tau_hi=tau_hi,
-                             r_lo=r_lo, r_hi=r_hi)
+        r_lo, r_hi = bootstrap_ci(x, y, lambda a, b: stats.pearsonr(a, b)[0])
+        results[cand] = dict(
+            tau=tau, r=r, tau_lo=tau_lo, tau_hi=tau_hi, r_lo=r_lo, r_hi=r_hi
+        )
     return results
+
 
 # (label, disagreement_col)  — higher column value = worse report
 CORR_METRICS = [
-    ("BLEU",             "neg_bleu"),
-    ("BERTScore",        "neg_bert"),
-    ("SembScore",        "neg_semb"),
-    ("RadGraph",         "neg_rg"),
-    ("RadCliQ-v1",       "radcliq"),
-    ("GREEN",            "neg_green"),
-    ("AlignScore",       "neg_alignscore"),
-    ("CRIMSON",          "neg_crimson"),
-    ("ICARE_AVG",        "dis_avg"),
+    ("BLEU", "neg_bleu"),
+    ("BERTScore", "neg_bert"),
+    ("SembScore", "neg_semb"),
+    ("RadGraph", "neg_rg"),
+    ("RadCliQ-v1", "radcliq"),
+    ("GREEN", "neg_green"),
+    ("AlignScore", "neg_alignscore"),
+    ("CRIMSON", "neg_crimson"),
+    ("ICARE_AVG", "dis_avg"),
     ("ICARE_PREDEFINED", "dis_pred"),
 ]
 
-print("Computing correlations (Kendall τ / Pearson r vs clinically significant errors)...")
+print(
+    "Computing correlations (Kendall τ / Pearson r vs clinically significant errors)..."
+)
 corr_results = {}
 for label, col in CORR_METRICS:
     corr_results[label] = compute_corr_by_cand(merged, col)
     avg_tau = np.mean([corr_results[label][c]["tau"] for c in CANDIDATES])
-    avg_r   = np.mean([corr_results[label][c]["r"]   for c in CANDIDATES])
+    avg_r = np.mean([corr_results[label][c]["r"] for c in CANDIDATES])
     print(f"  {label:22s}: avg τ={avg_tau:.3f}  avg r={avg_r:.3f}")
+
 
 # ===========================================================================
 # Table: Kendall τ and Pearson r (pandas DataFrame, saved as CSV)
@@ -209,13 +238,14 @@ for label, col in CORR_METRICS:
 def fmt(val, lo, hi):
     return f"{val:.2f} [{lo:.2f}, {hi:.2f}]"
 
+
 rows = []
 for label, col in CORR_METRICS:
     row = {"Metric": label}
     for cand in CANDIDATES:
         c = corr_results[label][cand]
         row[f"{CAND_LABELS[cand]}\nKendall τ"] = fmt(c["tau"], c["tau_lo"], c["tau_hi"])
-        row[f"{CAND_LABELS[cand]}\nPearson r"] = fmt(c["r"],   c["r_lo"],   c["r_hi"])
+        row[f"{CAND_LABELS[cand]}\nPearson r"] = fmt(c["r"], c["r_lo"], c["r_hi"])
     rows.append(row)
 
 corr_table = pd.DataFrame(rows).set_index("Metric")
@@ -231,17 +261,23 @@ print(f"\nCorrelation table saved: {out_csv}")
 # ---------------------------------------------------------------------------
 # LaTeX table — single table* with two tabulars
 # ---------------------------------------------------------------------------
-CAND_HEADER = {"radgraph": "RadGraph", "bertscore": "BERTScore",
-               "s_emb": "SembScore", "bleu": "BLEU"}
+CAND_HEADER = {
+    "radgraph": "RadGraph",
+    "bertscore": "BERTScore",
+    "s_emb": "SembScore",
+    "bleu": "BLEU",
+}
 
 # (candidate list, include top-span "Correlation with Significant Error Counts" row)
 TABLE_SPLITS = [
     (["radgraph", "bertscore"], True),
-    (["s_emb",    "bleu"],      False),
+    (["s_emb", "bleu"], False),
 ]
+
 
 def latex_fmt(val, lo, hi):
     return f"${val:.2f}\\;[{lo:.2f},{hi:.2f}]$"
+
 
 def _col_top2(values):
     """Return the two largest distinct values (higher = better)."""
@@ -253,6 +289,7 @@ def _col_top2(values):
             break
     return unique
 
+
 def latex_fmt_highlight(val, lo, hi, rank):
     """rank 0 = best (green), 1 = second-best (grey), else plain."""
     s = latex_fmt(val, lo, hi)
@@ -262,11 +299,13 @@ def latex_fmt_highlight(val, lo, hi, rank):
         return f"\\cellcolor{{gray!25}}{s}"
     return s
 
+
 LATEX_LABELS = {
-    "ICARE_AVG":        r"\textbf{ICARE}$_{\textbf{AVG}}$",
+    "ICARE_AVG": r"\textbf{ICARE}$_{\textbf{AVG}}$",
     "ICARE_PREDEFINED": r"\textbf{ICARE}$_{\textbf{PRE}}$",
-    "CRIMSON":          r"CRIMSON*",
+    "CRIMSON": r"CRIMSON*",
 }
+
 
 def build_tabular(cands, include_top_header):
     n_data = len(cands) * 2
@@ -276,13 +315,17 @@ def build_tabular(cands, include_top_header):
     lines.append(r"\toprule")
 
     if include_top_header:
-        lines.append(f" & \\multicolumn{{{n_data}}}{{c}}{{\\textbf{{Correlation with Significant Error Counts}}}} \\\\")
+        lines.append(
+            f" & \\multicolumn{{{n_data}}}{{c}}{{\\textbf{{Correlation with Significant Error Counts}}}} \\\\"
+        )
         lines.append(f"\\cmidrule(lr){{2-{n_data + 1}}}")
 
     # Candidate group headers
     grp_headers = [""]
     for cand in cands:
-        grp_headers.append(f"\\multicolumn{{2}}{{c}}{{\\textbf{{{CAND_HEADER[cand]}}}}}")
+        grp_headers.append(
+            f"\\multicolumn{{2}}{{c}}{{\\textbf{{{CAND_HEADER[cand]}}}}}"
+        )
     lines.append(" & ".join(grp_headers) + r" \\")
 
     # Cmidrules under each group
@@ -329,9 +372,11 @@ def build_tabular(cands, include_top_header):
         for ci, cand in enumerate(cands):
             c = corr_results[label][cand]
             tau_str = latex_fmt_highlight(
-                c["tau"], c["tau_lo"], c["tau_hi"], _rank(c["tau"], col_top2_tau[cand]))
-            r_str   = latex_fmt_highlight(
-                c["r"],   c["r_lo"],   c["r_hi"],   _rank(c["r"],   col_top2_r[cand]))
+                c["tau"], c["tau_lo"], c["tau_hi"], _rank(c["tau"], col_top2_tau[cand])
+            )
+            r_str = latex_fmt_highlight(
+                c["r"], c["r_lo"], c["r_hi"], _rank(c["r"], col_top2_r[cand])
+            )
             suffix = r" \\" if ci == len(cands) - 1 else ""
             lines.append(f" & {tau_str} & {r_str}{suffix}")
 
@@ -339,9 +384,12 @@ def build_tabular(cands, include_top_header):
     lines.append(r"\end{tabular}")
     return "\n".join(lines)
 
+
 def build_full_latex_table():
     lines = []
-    lines.append(r"% Requires \usepackage[table]{xcolor} in the main document preamble.")
+    lines.append(
+        r"% Requires \usepackage[table]{xcolor} in the main document preamble."
+    )
     lines.append(r"\begin{table*}[ht]")
     lines.append(r"\centering")
     lines.append(r"\small")
@@ -364,6 +412,7 @@ def build_full_latex_table():
     lines.append(r"\end{table*}")
     return "\n".join(lines)
 
+
 latex_str = build_full_latex_table()
 out_tex = OUT_DIR / "rexval_correlation_table.tex"
 out_tex.write_text(latex_str)
@@ -376,15 +425,22 @@ print(latex_str)
 # ===========================================================================
 print("\nGenerating Figure 1: ICARE vs errors scatter plot...")
 
-ICARE_BLUE  = "#1565C0"
-GRAY        = "#555555"
+ICARE_BLUE = "#1565C0"
+GRAY = "#555555"
 
 fig1, axes1 = plt.subplots(1, 4, figsize=(18, 5), sharey=True)
 for ax, cand in zip(axes1, CANDIDATES):
     sub = merged[merged["origin"] == cand].copy()
-    sub["dis_avg_pct"] = 100 - sub["ap_avg"]   # disagreement in % units
-    ax.scatter(sub["dis_avg_pct"], sub["mean_clin_sig_errors"],
-               alpha=0.7, edgecolors="k", linewidths=0.4, s=55, color="steelblue")
+    sub["dis_avg_pct"] = 100 - sub["ap_avg"]  # disagreement in % units
+    ax.scatter(
+        sub["dis_avg_pct"],
+        sub["mean_clin_sig_errors"],
+        alpha=0.7,
+        edgecolors="k",
+        linewidths=0.4,
+        s=55,
+        color="steelblue",
+    )
     m, b = np.polyfit(sub["dis_avg_pct"], sub["mean_clin_sig_errors"], 1)
     xs = np.linspace(sub["dis_avg_pct"].min(), sub["dis_avg_pct"].max(), 100)
     ax.plot(xs, m * xs + b, "r--", linewidth=1.5)
@@ -397,7 +453,10 @@ for ax, cand in zip(axes1, CANDIDATES):
 axes1[0].set_ylabel("Mean clin. sig. errors", fontsize=14, fontweight="bold")
 fig1.suptitle(
     "ICARE disagreement vs Radiologist Clinically Significant Errors (n=50 per panel)",
-    y=1.02, fontsize=15, fontweight="bold")
+    y=1.02,
+    fontsize=15,
+    fontweight="bold",
+)
 fig1.tight_layout()
 out1 = OUT_DIR / "icare_vs_errors_scatter.png"
 fig1.savefig(out1, dpi=600, bbox_inches="tight")
@@ -416,25 +475,34 @@ for rater in RATERS:
     rt = (
         per_rater_err[per_rater_err["rater_index"] == rater]
         .copy()
-        .assign(_rank=lambda df: df.groupby("study_number")["errors"].rank(
-            ascending=True, method="min"))
+        .assign(
+            _rank=lambda df: df.groupby("study_number")["errors"].rank(
+                ascending=True, method="min"
+            )
+        )
     )
-    rt1 = (rt[rt["_rank"] == 1]
-           .drop_duplicates("study_number")[["study_number", "origin"]]
-           .rename(columns={"origin": "rater_winner"}))
+    rt1 = (
+        rt[rt["_rank"] == 1]
+        .drop_duplicates("study_number")[["study_number", "origin"]]
+        .rename(columns={"origin": "rater_winner"})
+    )
     rater_top1_by_rater[rater] = rt1
 
 # Inter-rater pairwise top-1 agreement (ceiling)
 ir_agrees = []
 rater_list = list(RATERS)
 for i, r1 in enumerate(rater_list):
-    for r2 in rater_list[i+1:]:
+    for r2 in rater_list[i + 1 :]:
         df_ir = rater_top1_by_rater[r1].merge(
             rater_top1_by_rater[r2].rename(columns={"rater_winner": "rater_winner_2"}),
-            on="study_number")
-        ir_agrees.append((df_ir["rater_winner"] == df_ir["rater_winner_2"]).mean() * 100)
+            on="study_number",
+        )
+        ir_agrees.append(
+            (df_ir["rater_winner"] == df_ir["rater_winner_2"]).mean() * 100
+        )
 inter_rater_pct = np.mean(ir_agrees)
 print(f"\nInter-rater pairwise top-1 agreement: {inter_rater_pct:.1f}%")
+
 
 # ---------------------------------------------------------------------------
 # Metric top-1 selection helper
@@ -443,24 +511,28 @@ def get_metric_top1(df_merged, col, ascending):
     """Return DataFrame[study_number, metric_winner] — the top-1 candidate per study."""
     ranked = df_merged.copy()
     ranked["_r"] = ranked.groupby("study_number")[col].rank(
-        ascending=ascending, method="min")
-    top1 = (ranked[ranked["_r"] == 1]
-            .drop_duplicates("study_number")[["study_number", "origin"]]
-            .rename(columns={"origin": "metric_winner"}))
+        ascending=ascending, method="min"
+    )
+    top1 = (
+        ranked[ranked["_r"] == 1]
+        .drop_duplicates("study_number")[["study_number", "origin"]]
+        .rename(columns={"origin": "metric_winner"})
+    )
     return top1
+
 
 # (label, score_col, ascending) — ascending=True means lower score = better
 FOREST_METRICS = [
-    ("ICARE_AVG ◄",       "ap_avg",    False),
-    ("ICARE_PREDEFINED",  "ap_pred",   False),
-    ("CRIMSON",           "crimson",    False),
-    ("GREEN",             "green",      False),
-    ("AlignScore",        "alignscore", False),
-    ("BERTScore",         "bertscore",  False),
-    ("SembScore",          "semb",      False),
-    ("RadGraph",          "radgraph",  False),
-    ("BLEU",              "bleu",      False),
-    ("RadCliQ-v1",        "radcliq",   True),   # lower = fewer errors = better
+    ("ICARE_AVG ◄", "ap_avg", False),
+    ("ICARE_PREDEFINED", "ap_pred", False),
+    ("CRIMSON", "crimson", False),
+    ("GREEN", "green", False),
+    ("AlignScore", "alignscore", False),
+    ("BERTScore", "bertscore", False),
+    ("SembScore", "semb", False),
+    ("RadGraph", "radgraph", False),
+    ("BLEU", "bleu", False),
+    ("RadCliQ-v1", "radcliq", True),  # lower = fewer errors = better
 ]
 N_STUDIES = 50
 
@@ -475,75 +547,139 @@ for label, col, asc in FOREST_METRICS:
     per_rater_pcts = []
     for rater in RATERS:
         df_r = rater_top1_by_rater[rater].merge(metric_top1, on="study_number")
-        pct  = (df_r["rater_winner"] == df_r["metric_winner"]).mean() * 100
+        pct = (df_r["rater_winner"] == df_r["metric_winner"]).mean() * 100
         per_rater_pcts.append(pct)
 
     mean_pct = np.mean(per_rater_pcts)
 
     # Precompute common study set once — intersection across all raters and metric
     m1_idx = metric_top1.set_index("study_number")
-    all_sets = [set(rater_top1_by_rater[r]["study_number"]) for r in RATERS] + [set(m1_idx.index)]
+    all_sets = [set(rater_top1_by_rater[r]["study_number"]) for r in RATERS] + [
+        set(m1_idx.index)
+    ]
     common_arr = np.array(sorted(set.intersection(*all_sets)))
 
     # Bootstrap across studies — resample positionally from common_arr
     boot_means = []
     for _ in range(N_BOOT):
-        pos     = RNG.choice(len(common_arr), len(common_arr), replace=True)
+        pos = RNG.choice(len(common_arr), len(common_arr), replace=True)
         sampled = common_arr[pos]
         boot_per_rater = []
         for rater in RATERS:
             df_r = rater_top1_by_rater[rater].set_index("study_number")
-            hits = (df_r.loc[sampled, "rater_winner"].values
-                    == m1_idx.loc[sampled, "metric_winner"].values)
+            hits = (
+                df_r.loc[sampled, "rater_winner"].values
+                == m1_idx.loc[sampled, "metric_winner"].values
+            )
             boot_per_rater.append(hits.mean() * 100)
         boot_means.append(np.mean(boot_per_rater))
 
     lo, hi = np.percentile(boot_means, 2.5), np.percentile(boot_means, 97.5)
-    forest_per_rater.append(dict(label=label, pcts=per_rater_pcts,
-                                  mean=mean_pct, lo=lo, hi=hi))
-    print(f"  {label:22s}: {mean_pct:.1f}%  [{lo:.1f}, {hi:.1f}]  "
-          f"raters={[round(p, 1) for p in per_rater_pcts]}")
+    forest_per_rater.append(
+        dict(label=label, pcts=per_rater_pcts, mean=mean_pct, lo=lo, hi=hi)
+    )
+    print(
+        f"  {label:22s}: {mean_pct:.1f}%  [{lo:.1f}, {hi:.1f}]  "
+        f"raters={[round(p, 1) for p in per_rater_pcts]}"
+    )
 
 # Draw Figure 2
 RATER_MARKERS = ["o", "s", "D", "^", "v", "P"]
-RATER_COLORS  = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7"]  # Wong colorblind-safe palette
+RATER_COLORS = [
+    "#0072B2",
+    "#D55E00",
+    "#009E73",
+    "#E69F00",
+    "#56B4E9",
+    "#CC79A7",
+]  # Wong colorblind-safe palette
 
-n_fm   = len(forest_per_rater)
-y_pos  = np.arange(n_fm)[::-1]
+n_fm = len(forest_per_rater)
+y_pos = np.arange(n_fm)[::-1]
 jitter = np.linspace(-0.25, 0.25, len(RATERS))
 
 fig2, ax2 = plt.subplots(figsize=(13, 9))
 
 for row, y in zip(forest_per_rater, y_pos):
-    is_avg   = row["label"] == "ICARE_AVG ◄"
+    is_avg = row["label"] == "ICARE_AVG ◄"
     is_icare = row["label"].startswith("ICARE")
-    color    = "#1565C0" if is_icare else "#555555"
-    lw       = 2.0 if is_avg else 1.4
+    color = "#1565C0" if is_icare else "#555555"
+    lw = 2.0 if is_avg else 1.4
 
     for ri, pct in enumerate(row["pcts"]):
-        ax2.plot(pct, y + jitter[ri], marker=RATER_MARKERS[ri],
-                 color=RATER_COLORS[ri], ms=5, alpha=0.8, zorder=3)
+        ax2.plot(
+            pct,
+            y + jitter[ri],
+            marker=RATER_MARKERS[ri],
+            color=RATER_COLORS[ri],
+            ms=5,
+            alpha=0.8,
+            zorder=3,
+        )
 
-    ax2.plot([row["lo"], row["hi"]], [y, y], color=color, lw=lw,
-             solid_capstyle="round", zorder=4)
-    ax2.plot([row["lo"], row["hi"]], [y, y], color=color, marker="|",
-             ms=7, mew=lw, zorder=4)
-    ax2.plot(row["mean"], y, marker="*" if is_avg else "o",
-             color=color, ms=11 if is_avg else 8, zorder=5)
+    ax2.plot(
+        [row["lo"], row["hi"]],
+        [y, y],
+        color=color,
+        lw=lw,
+        solid_capstyle="round",
+        zorder=4,
+    )
+    ax2.plot(
+        [row["lo"], row["hi"]], [y, y], color=color, marker="|", ms=7, mew=lw, zorder=4
+    )
+    ax2.plot(
+        row["mean"],
+        y,
+        marker="*" if is_avg else "o",
+        color=color,
+        ms=11 if is_avg else 8,
+        zorder=5,
+    )
 
-    ax2.text(-1, y, row["label"], ha="right", va="center", fontsize=12,
-             color=color if is_icare else "black", fontweight="bold")
-    ax2.text(max(row["hi"], row["mean"]) + 1.5, y,
-             f"{row['mean']:.1f}%  [{row['lo']:.1f}, {row['hi']:.1f}]",
-             ha="left", va="center", fontsize=11, color=color, fontweight="bold")
+    ax2.text(
+        -1,
+        y,
+        row["label"],
+        ha="right",
+        va="center",
+        fontsize=12,
+        color=color if is_icare else "black",
+        fontweight="bold",
+    )
+    ax2.text(
+        max(row["hi"], row["mean"]) + 1.5,
+        y,
+        f"{row['mean']:.1f}%  [{row['lo']:.1f}, {row['hi']:.1f}]",
+        ha="left",
+        va="center",
+        fontsize=11,
+        color=color,
+        fontweight="bold",
+    )
 
 # Reference lines — labels in header band
 ax2.axvline(25, color="dimgray", linestyle="--", linewidth=1.2, zorder=2)
 ax2.axvline(inter_rater_pct, color="crimson", linestyle=":", linewidth=1.4, zorder=2)
-ax2.text(25.5, n_fm + 0.1, "Chance (25%)", va="bottom", fontsize=12, fontweight="bold", color="dimgray")
-ax2.text(inter_rater_pct + 0.5, n_fm + 0.1,
-         f"Inter-rater ({inter_rater_pct:.0f}%)", va="bottom", ha="left",
-         fontsize=12, fontweight="bold", color="crimson")
+ax2.text(
+    25.5,
+    n_fm + 0.1,
+    "Chance (25%)",
+    va="bottom",
+    fontsize=12,
+    fontweight="bold",
+    color="dimgray",
+)
+ax2.text(
+    inter_rater_pct + 0.5,
+    n_fm + 0.1,
+    f"Inter-rater ({inter_rater_pct:.0f}%)",
+    va="bottom",
+    ha="left",
+    fontsize=12,
+    fontweight="bold",
+    color="crimson",
+)
 
 # Separator between ICARE and baseline rows
 n_icare = sum(1 for r in forest_per_rater if r["label"].startswith("ICARE"))
@@ -551,22 +687,49 @@ ax2.axhline(y_pos[n_icare - 1] - 0.5, color="lightgray", linewidth=0.8)
 
 # Legend
 rater_handles = [
-    plt.Line2D([0], [0], marker=RATER_MARKERS[i], color=RATER_COLORS[i],
-               ms=6, ls="", label=f"Rater {RATERS[i]}")
+    plt.Line2D(
+        [0],
+        [0],
+        marker=RATER_MARKERS[i],
+        color=RATER_COLORS[i],
+        ms=6,
+        ls="",
+        label=f"Rater {RATERS[i]}",
+    )
     for i in range(len(RATERS))
 ]
-rater_handles += [plt.Line2D([0], [0], marker="o", color="#555555",
-                              ms=7, ls="-", lw=1.4, label="Mean [95% CI]")]
-ax2.legend(handles=rater_handles, fontsize=11, loc="upper left",
-           bbox_to_anchor=(0.01, 0.98), framealpha=0.9)
+rater_handles += [
+    plt.Line2D(
+        [0],
+        [0],
+        marker="o",
+        color="#555555",
+        ms=7,
+        ls="-",
+        lw=1.4,
+        label="Mean [95% CI]",
+    )
+]
+ax2.legend(
+    handles=rater_handles,
+    fontsize=11,
+    loc="upper left",
+    bbox_to_anchor=(0.01, 0.98),
+    framealpha=0.9,
+)
 
 ax2.set_xlim(0, 100)
 ax2.set_ylim(-0.8, n_fm + 0.4)
-ax2.set_xlabel("Alignment with individual radiologist preference (%) — top-1 candidate",
-               fontsize=13, fontweight="bold")
-ax2.set_title("Per-rater preference alignment — all metrics\n"
-              "Dots = individual raters  |  Bar = mean ± 95% CI across raters",
-              fontsize=13)
+ax2.set_xlabel(
+    "Alignment with individual radiologist preference (%) — top-1 candidate",
+    fontsize=13,
+    fontweight="bold",
+)
+ax2.set_title(
+    "Per-rater preference alignment — all metrics\n"
+    "Dots = individual raters  |  Bar = mean ± 95% CI across raters",
+    fontsize=13,
+)
 ax2.set_yticks([])
 ax2.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.0f}%"))
 ax2.tick_params(axis="x", labelsize=12)
@@ -578,6 +741,7 @@ fig2.savefig(out2, dpi=600, bbox_inches="tight")
 print(f"\nFigure 2 saved: {out2}")
 plt.close()
 
+
 # ---------------------------------------------------------------------------
 # Figure 3: Decisive-consensus alignment (≥4-of-6 raters agree on top-1)
 # ---------------------------------------------------------------------------
@@ -588,23 +752,29 @@ def build_decisive_consensus(threshold):
         .size()
         .reset_index(name="votes")
     )
-    idx      = vote_counts.groupby("study_number")["votes"].idxmax()
-    winners  = vote_counts.loc[idx, ["study_number", "rater_winner", "votes"]].reset_index(drop=True)
+    idx = vote_counts.groupby("study_number")["votes"].idxmax()
+    winners = vote_counts.loc[
+        idx, ["study_number", "rater_winner", "votes"]
+    ].reset_index(drop=True)
     decisive = winners[winners["votes"] >= threshold].reset_index(drop=True)
     return decisive[["study_number", "rater_winner"]], len(decisive)
+
 
 THRESHOLD = 4
 decisive_df, N_DECISIVE = build_decisive_consensus(THRESHOLD)
 print(f"\nDecisive cases (≥{THRESHOLD}/6 raters agree on top-1): n={N_DECISIVE}")
 
+
 def consensus_alignment_ci(metric_top1_df, dec_df, n_boot=N_BOOT):
     df = dec_df.merge(metric_top1_df, on="study_number")
     hits = (df["rater_winner"] == df["metric_winner"]).values.astype(float)
-    pct  = hits.mean() * 100
-    boots = [RNG.choice(hits, len(hits), replace=True).mean() * 100
-             for _ in range(n_boot)]
+    pct = hits.mean() * 100
+    boots = [
+        RNG.choice(hits, len(hits), replace=True).mean() * 100 for _ in range(n_boot)
+    ]
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return pct, lo, hi
+
 
 print(f"\nDecisive-consensus alignment (≥{THRESHOLD}/6, n={N_DECISIVE}):")
 forest_consensus = []
@@ -625,35 +795,79 @@ print(f"\nInter-rater vs consensus (mean per rater): {ir_cons_pct:.1f}%")
 
 # Draw Figure 3
 fig3, ax3 = plt.subplots(figsize=(13, 8))
-n_fd  = len(forest_consensus)
+n_fd = len(forest_consensus)
 y_pos = np.arange(n_fd)[::-1]
 
 for row, y in zip(forest_consensus, y_pos):
-    is_avg   = row["label"] == "ICARE_AVG ◄"
+    is_avg = row["label"] == "ICARE_AVG ◄"
     is_icare = row["label"].startswith("ICARE")
-    color    = "#1565C0" if is_icare else "#555555"
-    lw       = 2.0 if is_avg else 1.4
-    ms       = 9   if is_avg else 7
+    color = "#1565C0" if is_icare else "#555555"
+    lw = 2.0 if is_avg else 1.4
+    ms = 9 if is_avg else 7
 
-    ax3.plot([row["lo"], row["hi"]], [y, y], color=color, lw=lw,
-             solid_capstyle="round", zorder=3)
-    ax3.plot([row["lo"], row["hi"]], [y, y], color=color, marker="|",
-             ms=ms * 0.8, mew=lw, zorder=3)
+    ax3.plot(
+        [row["lo"], row["hi"]],
+        [y, y],
+        color=color,
+        lw=lw,
+        solid_capstyle="round",
+        zorder=3,
+    )
+    ax3.plot(
+        [row["lo"], row["hi"]],
+        [y, y],
+        color=color,
+        marker="|",
+        ms=ms * 0.8,
+        mew=lw,
+        zorder=3,
+    )
     ax3.plot(row["pct"], y, "o", color=color, ms=ms, zorder=4)
 
-    ax3.text(-1, y, row["label"], ha="right", va="center", fontsize=12,
-             color=color if is_icare else "black", fontweight="bold")
-    ax3.text(max(row["hi"], row["pct"]) + 1.5, y,
-             f"{row['pct']:.1f}%  [{row['lo']:.1f}, {row['hi']:.1f}]",
-             ha="left", va="center", fontsize=11, color=color, fontweight="bold")
+    ax3.text(
+        -1,
+        y,
+        row["label"],
+        ha="right",
+        va="center",
+        fontsize=12,
+        color=color if is_icare else "black",
+        fontweight="bold",
+    )
+    ax3.text(
+        max(row["hi"], row["pct"]) + 1.5,
+        y,
+        f"{row['pct']:.1f}%  [{row['lo']:.1f}, {row['hi']:.1f}]",
+        ha="left",
+        va="center",
+        fontsize=11,
+        color=color,
+        fontweight="bold",
+    )
 
-ax3.axvline(25, color="dimgray", linestyle="--", linewidth=1.2, zorder=2,
-            label="Chance (25%)")
+ax3.axvline(
+    25, color="dimgray", linestyle="--", linewidth=1.2, zorder=2, label="Chance (25%)"
+)
 ax3.axvline(ir_cons_pct, color="crimson", linestyle=":", linewidth=1.4, zorder=2)
-ax3.text(ir_cons_pct + 0.5, n_fd + 0.1,
-         f"Inter-rater ({ir_cons_pct:.0f}%)", va="bottom", ha="left",
-         fontsize=12, fontweight="bold", color="crimson")
-ax3.text(25.5, n_fd + 0.1, "Chance (25%)", va="bottom", fontsize=12, fontweight="bold", color="dimgray")
+ax3.text(
+    ir_cons_pct + 0.5,
+    n_fd + 0.1,
+    f"Inter-rater ({ir_cons_pct:.0f}%)",
+    va="bottom",
+    ha="left",
+    fontsize=12,
+    fontweight="bold",
+    color="crimson",
+)
+ax3.text(
+    25.5,
+    n_fd + 0.1,
+    "Chance (25%)",
+    va="bottom",
+    fontsize=12,
+    fontweight="bold",
+    color="dimgray",
+)
 
 n_icare = sum(1 for r in forest_consensus if r["label"].startswith("ICARE"))
 ax3.axhline(y_pos[n_icare - 1] - 0.5, color="lightgray", linewidth=0.8)
@@ -662,9 +876,12 @@ ax3.set_xlim(0, 120)
 ax3.set_ylim(-0.8, n_fd + 0.4)
 ax3.set_xlabel(
     f"Alignment with ≥{THRESHOLD}-of-6 radiologist consensus  (n = {N_DECISIVE} studies)",
-    fontsize=13, fontweight="bold")
-ax3.set_title("Sample-level alignment: decisive consensus only",
-              fontsize=13, fontweight="bold")
+    fontsize=13,
+    fontweight="bold",
+)
+ax3.set_title(
+    "Sample-level alignment: decisive consensus only", fontsize=13, fontweight="bold"
+)
 ax3.set_yticks([])
 ax3.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.0f}%"))
 ax3.tick_params(axis="x", labelsize=12)
@@ -681,7 +898,6 @@ print(f"  {out_csv}")
 print(f"  {out1}")
 print(f"  {out2}")
 print(f"  {out3}")
-
 
 
 # ============================================================
@@ -705,15 +921,15 @@ import pandas as pd
 rows_rx_forest = []
 for row in forest_per_rater:
     d = {
-        "metric":          row["label"],
-        "mean":            round(row["mean"], 4),
-        "ci_lo":           round(row["lo"],   4),
-        "ci_hi":           round(row["hi"],   4),
+        "metric": row["label"],
+        "mean": round(row["mean"], 4),
+        "ci_lo": round(row["lo"], 4),
+        "ci_hi": round(row["hi"], 4),
         "inter_rater_pct": round(inter_rater_pct, 1),
-        "n_studies":       N_STUDIES,
+        "n_studies": N_STUDIES,
     }
     for ri, pct in enumerate(row["pcts"]):
-        d[f"rater_{RATERS[ri]}"] = round(pct, 4)   # rater_0 … rater_5
+        d[f"rater_{RATERS[ri]}"] = round(pct, 4)  # rater_0 … rater_5
     rows_rx_forest.append(d)
 
 df_rx_forest = pd.DataFrame(rows_rx_forest)
@@ -732,15 +948,17 @@ print(df_rx_forest.to_string(index=False))
 
 rows_rx_dec = []
 for row in forest_consensus:
-    rows_rx_dec.append({
-        "metric":                   row["label"],
-        "pct":                      round(row["pct"], 4),
-        "ci_lo":                    round(row["lo"],  4),
-        "ci_hi":                    round(row["hi"],  4),
-        "n_decisive":               N_DECISIVE,
-        "threshold":                THRESHOLD,
-        "inter_rater_consensus_pct": round(ir_cons_pct, 1),
-    })
+    rows_rx_dec.append(
+        {
+            "metric": row["label"],
+            "pct": round(row["pct"], 4),
+            "ci_lo": round(row["lo"], 4),
+            "ci_hi": round(row["hi"], 4),
+            "n_decisive": N_DECISIVE,
+            "threshold": THRESHOLD,
+            "inter_rater_consensus_pct": round(ir_cons_pct, 1),
+        }
+    )
 
 df_rx_dec = pd.DataFrame(rows_rx_dec)
 df_rx_dec.to_csv(OUT_DIR / "panel_rexval_forest_decisive.csv", index=False)
@@ -760,16 +978,18 @@ rows_rx_corr = []
 for label, _ in CORR_METRICS:
     for cand in CANDIDATES:
         c = corr_results[label][cand]
-        rows_rx_corr.append({
-            "metric":      label,
-            "candidate":   CAND_LABELS[cand],
-            "kendall_tau": round(c["tau"],    4),
-            "kendall_lo":  round(c["tau_lo"], 4),
-            "kendall_hi":  round(c["tau_hi"], 4),
-            "pearson_r":   round(c["r"],      4),
-            "pearson_lo":  round(c["r_lo"],   4),
-            "pearson_hi":  round(c["r_hi"],   4),
-        })
+        rows_rx_corr.append(
+            {
+                "metric": label,
+                "candidate": CAND_LABELS[cand],
+                "kendall_tau": round(c["tau"], 4),
+                "kendall_lo": round(c["tau_lo"], 4),
+                "kendall_hi": round(c["tau_hi"], 4),
+                "pearson_r": round(c["r"], 4),
+                "pearson_lo": round(c["r_lo"], 4),
+                "pearson_hi": round(c["r_hi"], 4),
+            }
+        )
 
 df_rx_corr = pd.DataFrame(rows_rx_corr)
 df_rx_corr.to_csv(OUT_DIR / "panel_rexval_correlation.csv", index=False)
@@ -784,8 +1004,7 @@ print(df_rx_corr.to_string(index=False))
 # Useful if you want to recreate the scatter panel in the combined figure
 # ────────────────────────────────────────────────────────────
 
-scatter_df = merged[["study_number", "origin",
-                      "ap_avg", "mean_clin_sig_errors"]].copy()
+scatter_df = merged[["study_number", "origin", "ap_avg", "mean_clin_sig_errors"]].copy()
 scatter_df["dis_avg_pct"] = 100 - scatter_df["ap_avg"]
 scatter_df = scatter_df.drop(columns=["ap_avg"])
 scatter_df.to_csv(OUT_DIR / "panel_rexval_scatter.csv", index=False)

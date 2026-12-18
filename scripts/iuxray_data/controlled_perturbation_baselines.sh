@@ -7,7 +7,7 @@
 #SBATCH --job-name ctrl_perturb_baselines
 #SBATCH --output logs/ctrl_perturb_baselines_%j.log
 #SBATCH --mail-type END,FAIL
-#SBATCH --mail-user rd3571@nyu.edu
+#SBATCH --mail-user ${SLURM_MAIL_USER:-you@example.com}
 
 # =============================================================================
 # CXR-Report-Metric baselines (BLEU, BERTScore, RadGraph, RadCliQ) for the
@@ -23,8 +23,8 @@ set -eo pipefail
 
 mkdir -p logs
 
-PROJECT_ROOT="/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/CXR-Report-Metric"
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
+PROJECT_ROOT="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/RRG_evaluation/CXR-Report-Metric"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     set -a; source "${SCRIPT_ROOT}/.env"; set +a

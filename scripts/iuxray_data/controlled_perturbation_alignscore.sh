@@ -7,7 +7,7 @@
 #SBATCH --job-name=ctrl_perturb_alignscore_%a
 #SBATCH --output=logs/ctrl_perturb_alignscore_%A_%a.log
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-14
 
 # =============================================================================
@@ -27,8 +27,8 @@ set -eo pipefail
 
 mkdir -p logs
 
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
-CKPT_PATH="/gpfs/data/oermannlab/users/rd3571/AlignScore-base.ckpt"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
+CKPT_PATH="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/AlignScore-base.ckpt"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     set -a; source "${SCRIPT_ROOT}/.env"; set +a

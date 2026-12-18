@@ -1,297 +1,163 @@
 # ICARE: Clinically Grounded Agent-based Report Evaluation
 
-ICARE is an interpretable LLM-based metric for radiology report generation. Given a ground-truth and a generated report, it generates multiple-choice questions, filters them for report-dependency, then measures how consistently an LLM answers those questions when given each report. Higher agreement = higher fidelity to the ground-truth clinical content.
+ICARE is an interpretable, LLM-based metric for radiology report generation. Given a ground-truth and a generated report, the pipeline generates multiple-choice questions, filters them for report-dependency, and measures how consistently an LLM answers those questions against each report. Higher agreement indicates higher clinical fidelity to the reference.
 
-**Paper:** [arXiv:2508.02808](https://arxiv.org/abs/2508.02808)  
-**Code:** This repository
+**Preprint:** [arXiv:2508.02808](https://arxiv.org/abs/2508.02808)  
+**Journal:** Nature Communications (DOI placeholder — see `CITATION.cff`)
 
 ---
 
-## Quickstart
+## Overview
 
-Three steps: host the LLM locally → install the pipeline → run on sample data.
+This repository provides the ICARE evaluation pipeline, frozen paper reproduction tables (`data/processed/`), and scripts to regenerate Source Data figures and tables that do not depend on external Colab notebooks. Peer review clustering and clinical-alignment statistics are shipped as versioned CSV/JSON under `data/processed/clustering/` and `data/processed/results/`.
 
-### Step 1 — Host a local LLM
+---
 
-ICARE queries Llama 3.3 70B. Use [vLLM](https://github.com/vllm-project/vllm) to host it locally — no private API key needed.
+## Environment setup
 
-**GPU requirements:** 2× A100/H100 80 GB (full precision) or 1× A100/H100 40 GB (4-bit AWQ).
+- **Python:** 3.10 or 3.11 (tested with 3.11 in `rrg-eval-clean`).
+- **Install analysis dependencies:**
 
-**a) Request HuggingFace access** (free):
-[https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
-
-**b) Install vLLM** in a Python 3.10 environment:
 ```bash
-conda create -n vllm-server python=3.10 -y
-conda activate vllm-server
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+- **Optional:** `black` and `ruff` for formatting checks on edited files.
+
+For plotting and Bradley–Terry Fig. 3a, you need `matplotlib`, `pandas`, `numpy`, and `seaborn` (included via project environment).
+
+---
+
+## Data access
+
+| Dataset | Access | Used for |
+|--------|--------|----------|
+| **IU-Xray (MIMIC-CXR reports)** | [PhysioNet](https://physionet.org/) — credentialing required | Fig. 3, Extended Data perturbation/stability |
+| **RadPref** | Study-specific release (see paper) | Fig. 2d, Extended Data A2/A5 |
+| **ReXVal** | [PhysioNet ReXVal](https://doi.org/10.13026/2fp8-qr71) | Fig. 2e, Extended Data A8/A5 |
+
+Regenerating **per-report ICARE scores** (LLM `mcqa_eval` outputs) requires a separate run of the ICARE pipeline on those datasets; those trees are not stored in this repo. Frozen alignment and Source Data tables that appear in the paper are under `data/processed/results/`.
+
+Set paths when re-running clinical alignment (optional):
+
+- `ICARE_DATA_ROOT` — directory that contains `outputs/radpref`, `outputs/rexval`, `cxr_report_datasets`, and related evaluation outputs (historically a sibling checkout of the deployment repo).
+- `RRGEVAL_BASE_DATA_PATH` — root of RRG evaluation assets (for Extended Data Fig. A5 PDF export only).
+
+---
+
+## LLM endpoint (`.env`)
+
+ICARE queries **Llama 3.3 70B Instruct** (or compatible OpenAI-style API). Copy `.env.example` to `.env` and set:
+
+- `ICARE_LOCAL_API_BASE` — e.g. `http://localhost:8000/v1`
+- `ICARE_LOCAL_MODEL` — e.g. `meta-llama/Llama-3.3-70B-Instruct`
+
+See **Quickstart** below for hosting with vLLM.
+
+---
+
+## Quickstart (sample reports)
+
+1. **Host the model** (example: vLLM on 2×80 GB GPUs or AWQ on 1×40 GB):
+
+```bash
 pip install -r scripts/local_llm/requirements_local_llm.txt
-huggingface-cli login
-```
-
-**c) Launch the server** (keep this terminal open):
-```bash
 bash scripts/local_llm/launch_vllm_server.sh
-# Wait for: "Application startup complete."
 ```
 
-> **Single-GPU (40 GB) option:** Use a 4-bit quantized model:
-> ```bash
-> ICARE_LOCAL_MODEL="hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4" \
-> ICARE_TENSOR_PARALLEL=1 bash scripts/local_llm/launch_vllm_server.sh
-> ```
+2. **Run the example evaluator** on bundled sample CSVs under `scripts/example_test/`.
 
-### Step 2 — Install the ICARE pipeline
+3. **Inspect outputs** — per-report `mcq_eval_report_level_stats.csv` and agreement summaries under the run output directory.
 
-In a new terminal:
-
-```bash
-git clone https://github.com/nyuolab/ICARE_score.git
-cd ICARE_score
-
-conda create -n rrg-eval-clean python=3.8 -y
-conda activate rrg-eval-clean
-export PYTHONNOUSERSITE=1
-wget -O build-constraints.txt https://raw.githubusercontent.com/explosion/thinc/master/build-constraints.txt
-PIP_CONSTRAINT=./build-constraints.txt pip install -r requirements.txt \
-    "pytz" "python-dateutil" "huggingface-hub>=0.14.1" "bottleneck>=1.3.6" --no-cache-dir
-
-cp .env.local_example .env   # pre-configured to point at the local vLLM server
-```
-
-If using a private hosted API instead, copy `.env.example` and fill in `RRGEVAL_API_KEY`, `RRGEVAL_API_URL`, and `RRGEVAL_MODEL_NAME`.
-
-### Step 3 — Run the end-to-end example
-
-`test_data/sample_iuxray_reports.csv` contains 10 IU-Xray report pairs. Run the full ICARE pipeline with plain Python (no SLURM required):
-
-```bash
-conda activate rrg-eval-clean
-
-# Generate MCQs from ground-truth and generated reports
-python src/mcq_generation.py \
-    --input_csv test_data/sample_iuxray_reports.csv \
-    --output_dir test_data/output \
-    --reference gt --num_questions 5 --seed 123
-
-python src/mcq_generation.py \
-    --input_csv test_data/sample_iuxray_reports.csv \
-    --output_dir test_data/output \
-    --reference gen --num_questions 5 --seed 123
-
-# Filter to report-dependent questions (on shuffled answer choices)
-python src/mcq_filtering.py \
-    --input-json test_data/output/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_data.json \
-    --output-dir test_data/output/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_filtering \
-    --seed 123
-
-python src/mcq_filtering.py \
-    --input-json test_data/output/shuffled_ans_choices_data/gen_reports_as_ref/mcqa_data.json \
-    --output-dir test_data/output/shuffled_ans_choices_data/gen_reports_as_ref/mcqa_filtering \
-    --seed 123
-
-# Compute ICARE agreement scores
-python src/mcqa_evaluation.py \
-    --base_dir test_data/output \
-    --data_type shuffled_ans_choices_data \
-    --seed 123 \
-    --gen_report_csv_file test_data/sample_iuxray_reports.csv \
-    --gt_report_csv_file  test_data/sample_iuxray_reports.csv
-```
-
-These steps are also wrapped in `bash scripts/example_test/run_eval.sh`.
-
-**Output files:**
-```
-test_data/output/shuffled_ans_choices_data/
-├── gt_reports_as_ref/mcqa_eval/mcq_eval_dataset_level_agreement_stats.csv   ← ICARE-GT
-└── gen_reports_as_ref/mcqa_eval/mcq_eval_dataset_level_agreement_stats.csv  ← ICARE-GEN
-```
-
-`agreement_percentage` in these files is the ICARE score (0–100). **ICARE-AVG** is the mean of ICARE-GT and ICARE-GEN.
+Production settings use `--num_questions 40` (IU-Xray) or `60` (RadPref/ReXVal) and multiple evaluation seeds; see dataset shell scripts under `scripts/iuxray_data/`, `scripts/radpref_data/`, and `scripts/rexval_data/`.
 
 ---
 
-## Running on your own data
+## Reproducing paper Source Data
 
-Provide a CSV with columns `ground_truth_report` and `generated_report` (and optionally `id`). Replace the paths in the commands above with your own. Use `--num_questions 40` for production runs (the sample test uses 5 for speed). For ReXVal and RadPref we used `--num_questions 60`.
+From the repository root:
+
+```bash
+export PYTHON=/path/to/python  # optional; defaults in script to your env
+bash scripts/reproduce_paper.sh
+python scripts/export_source_data.py
+```
+
+Compare to the reference pack with `verify_source_data.py` (maintained outside the repo under your `sd_ref/Source Data` directory).
+
+**Expected runtime:** ~15–45 minutes on a single CPU node if all figure scripts run (clustering plots write large PNGs). Steps that need external `mcqa_eval` trees or RRG evaluation outputs are **skipped** with a `skipped: needs <path>` message; frozen tables under `data/processed/` still allow export and verification.
+
+**Skipped without external LLM outputs (typical fresh clone):**
+
+- RadPref / ReXVal paired alignment regeneration, correlation plots, score-gap recompute
+- IU-Xray full quantitative/BT pipeline (requires baseline bundles)
+- Controlled perturbation figure (requires local perturbation eval tree)
+- Extended Data A5 PDF export (requires `RRGEVAL_BASE_DATA_PATH/outputs`)
+
+**Always runs from frozen data:** IU-Xray Fig. 3b/A5 table build, Fig. 3a from frozen BT CSV, clustering supplementary figures, score-gap triptych figures from frozen CSVs, Source Data export.
 
 ---
 
-## Full experiments from the paper (SLURM)
+## Frozen clustering
 
-All scripts support both `sbatch` (SLURM) and plain `bash`.
-
-### Datasets
-
-| Dataset | Access |
-|---------|--------|
-| IU X-ray (590 test studies) | [NLM Open-i](https://openi.nlm.nih.gov/) |
-| ReXVal | [PhysioNet](https://doi.org/10.13026/2fp8-qr71) |
-| RadPref | [CRIMSON GitHub](https://github.com/CRIMSON-radiology/crimson) |
-
-### RRG models (IU-Xray experiments)
-
-| Model | HuggingFace |
-|-------|-------------|
-| MAIRA-2 | [microsoft/maira-2](https://huggingface.co/microsoft/maira-2) |
-| CheXpertPlus MIMIC | [IAMJB/mimic-cxr-findings-baseline](https://huggingface.co/IAMJB/mimic-cxr-findings-baseline) |
-| CheXpertPlus CheX+MIMIC | [IAMJB/chexpert-mimic-cxr-findings-baseline](https://huggingface.co/IAMJB/chexpert-mimic-cxr-findings-baseline) |
-
-All three models use greedy decoding, so generated reports are identical across model seeds. The 5 model seeds exist to support clustering robustness analysis.
-
-### ICARE — dynamic questions
-
-We ran 5 evaluation seeds (123, 456, 789, 202, 101) with 40 questions/report for IU-Xray and 60 for ReXVal/RadPref.
-
-```bash
-# IU-Xray (one script per RRG model)
-sbatch scripts/iuxray_data/maira2.sh
-sbatch scripts/iuxray_data/chexpertplus_mimic.sh
-sbatch scripts/iuxray_data/chexpertplus_chexpertplus_mimic.sh
-
-# RexVal
-sbatch scripts/rexval_data/icare_rexval.sh
-
-# RadPref
-sbatch scripts/radpref_data/icare_radpref.sh
-```
-
-Edit `EVAL_SEED`, `MODEL_SEED`, `INPUT_CSV`, and `OUTPUT_DIR` at the top of each script as needed.
-
-### ICARE — predefined question bank
-
-Generate 45 questions with Claude ([example prompt](https://claude.ai/share/b11b3168-212d-4916-baf2-c7fb8b348da8)) or write your own in the same JSON format. Save to `outputs/predefined_ques_list/mcqa_data.json`. The evaluation scripts convert it to CSV automatically.
-
-```bash
-sbatch scripts/iuxray_data/icare_predefined.sh
-sbatch scripts/rexval_data/icare_rexval_predefined.sh
-sbatch scripts/radpref_data/icare_radpref_predefined.sh
-```
-
-### Analysis and plots
-
-```bash
-# IU-Xray quantitative results (bar chart + Bradley-Terry ranking)
-conda activate rrg-eval-clean && python plot_iuxray_quantitative.py
-
-# RexVal correlation analysis
-conda activate rrg-eval-clean && python scripts/rexval_data/plot_rexval_correlation.py
-
-# RadPref correlation analysis
-conda activate rrg-eval-clean && python scripts/radpref_data/plot_radpref_correlation.py
-```
-
-Output locations:
-- IU-Xray plots and CSVs → `outputs/IU_xray/plots/`
-- ReXVal plots and CSVs → `outputs/rexval/plots/`
-- RadPref plots and CSVs → `outputs/radpref/`
-
-Full results compilation: [src/results_compilation.ipynb](src/results_compilation.ipynb)  
-Human evaluation (NYU Langone): [Google Colab](https://colab.research.google.com/drive/1Dtzzek2cYjro8Gm8jb0CjfcH94mpR6Rl)
-
-### Question categorization and cluster analysis
-
-```bash
-bash scripts/example_test/run_question_categorization.sh   # quick test on sample data
-```
-
-For the full experiment across all models and seeds, see [scripts/iuxray_data/question_categorization_and_analysis/](scripts/iuxray_data/question_categorization_and_analysis/).
-
-> If your compute nodes lack HuggingFace access, pre-download MedCPT-Query-Encoder:
-> ```bash
-> git clone https://huggingface.co/ncbi/MedCPT-Query-Encoder /path/to/MedCPT
-> # Add to .env: MEDCPT_MODEL_PATH=/path/to/MedCPT
-> ```
-
-
-#### Revision analyses (Nature Communications R2): K sensitivity and seed consistency
-
-Purpose: Exp 4 (cluster *K* sensitivity) and Exp 5 (eval-seed consistency) on the **stored 2025 Fig. 4** IU-Xray question-categorization results — no re-embedding. Dominance labels use the manuscript Fig. 4 rule (omission if GT < GEN; hallucination if GT > GEN). Bootstrap CIs and `low_n` are reported separately and do not change labels.
-
-**Inputs (read-only):**  
-`/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/MCQ_generation/MCQ_gen_data_our_eval_summarized_results/IU_xray/question_categorization_and_analysis/`
-
-**Exp 3 (R1-C4):** Fig. 2a–style score-gap quintile triptych on RadPref and ReXVal (figures only) → `results/revision_r2/exp3/` via `python scripts/clinical_stats/run_exp3_score_gap.py` on `cpu_short`.
-
-**ReXVal pairwise (RadPref tie/mismatch rule):** `python scripts/rexval_data/run_rexval_pairwise_alignment.py` (oermannlab). Rater equal clinically significant errors skipped; metric ties count as mismatch. Frozen tables: `data/processed/results/rexval/paired_differences.csv` (Ext. Table A5) and `panel_rexval_forest_per_rater_pairwise.csv` (Fig. 2e); runtime copies under `outputs/rexval/rexval_test_200/clinical_alignment_stats/pairwise/`. The Colab/export label `ReXVal:pairwise_tiemismatch` and legacy filename `panel_rexval_forest_per_rater_pairwise_tiemismatch.csv` refer to the same analysis.
-
-**Outputs:** `results/revision_r2/exp4/` and `results/revision_r2/exp5/` with `model_seeds_all/` (primary) and `model_seed_1/` subdirectories. Summaries + figures are committed; large CSVs / `.npy` / assignments are gitignored.
-
-**Final supplement (from existing outputs only):** `python src/question_categorization_and_analysis/make_r2_supp_figures.py` → `results/revision_r2/final/` (Supp Fig. A–B, Tables A–C, Source Data, captions).
-
-```bash
-# From repo root on a compute node (cpu_short; use -p oermannlab if busy). Never on the login node or sp-0010.
-conda activate rrg-eval-clean
-export OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 CUDA_VISIBLE_DEVICES=
-
-# Exp 5 final: launcher runs both --model-seeds all and 1
-srun -p cpu_short -c 8 --mem=64G --time=02:00:00 \
-  bash scripts/iuxray_data/question_categorization_and_analysis/run_seed_consistency.sh --quick
-
-# Exp 4 (separate)
-srun -p cpu_short -c 8 --mem=64G --time=02:00:00 \
-  bash scripts/iuxray_data/question_categorization_and_analysis/run_cluster_k_sensitivity.sh --quick
-
-# Full runs (2000 bootstraps)
-sbatch scripts/iuxray_data/question_categorization_and_analysis/run_cluster_k_sensitivity.sh
-sbatch scripts/iuxray_data/question_categorization_and_analysis/run_seed_consistency.sh
-
-# Later (optional): name non-20 clusters via Llama — does not recompute scores
-bash scripts/iuxray_data/question_categorization_and_analysis/run_cluster_k_sensitivity.sh --name
-```
-
-Tracked concept names: **Lung Lobe Abnormality**, **Calcified Granuloma Location**. Cluster IDs are internal keys / point labels until names exist (K=20 uses stored names).
-
-Exp 4 Spearman (consistency b): mapped delta is the instance-weighted mean over new clusters with a **defined** delta only (weights re-normalised; clusters with `n_gen=0` or `n_gt=0` are ignored). An original K=20 cluster is dropped from Spearman only if **>50%** of its instances fall in undefined new clusters. Outputs list `spearman_n_clusters_used` and `spearman_dropped_clusters` per model/K/mode.
-
+K-means question clustering and LLM cluster naming can differ slightly across machines and library versions. **Paper values use frozen files** in `data/processed/clustering/` (scores, Hungarian matching, K-sensitivity tables, seed-consistency summaries). Do not expect bit-identical re-clustering without these files.
 
 ---
 
-## Auxiliary experiments
+## `export_source_data.py`
 
-### Baseline metrics
+Writes 22 in-scope CSVs to `outputs/source_data/` (names match the journal Source Data bundle). Reads:
 
-Baseline scores were computed using the following open-source implementations. Refer to each project's own setup instructions to install and run them.
+- Regenerated plots under `outputs/IU_xray/plots/` (Fig. 3a/3b, report stability)
+- Frozen tables under `data/processed/results/` and `data/processed/clustering/`
+- Clustering figure sidecar CSVs under `outputs/figures/*/paper_source_csv/`
 
-| Metric | Reference |
-|--------|-----------|
-| BLEU, BERTScore, SembScore, RadGraph, RadCliQ-v0 | [rajpurkarlab/CXR-Report-Metric](https://github.com/rajpurkarlab/CXR-Report-Metric) |
-| GREEN | [StanfordAIMI/GREEN](https://github.com/StanfordAIMI/GREEN) |
-| AlignScore | [yuh-zha/AlignScore](https://github.com/yuh-zha/AlignScore) |
-| CRIMSON | [CRIMSON GitHub](https://github.com/CRIMSON-radiology/crimson) |
+Colab-only items are documented in the script header and skipped by the verifier.
 
-> **Note on RadCliQ-v0:** Lower is better, so it is negated in all plots (`1/avg_score` in the quantitative bar chart; negated value for correlation analyses).
+---
 
-### Perturbation experiments
+## Figure / table → script → output
 
-**Random word/character deletion** — tests that ICARE degrades proportionally as more of the report is randomly deleted:
+| Item | Regeneration | Primary script(s) | Output path (repo) |
+|------|----------------|-------------------|---------------------|
+| Fig. 2d | Frozen | — | `data/processed/results/radpref/panel_radpref_forest_per_rater.csv` |
+| Fig. 2e | Frozen + optional regen | `scripts/rexval_data/run_rexval_pairwise_alignment.py` | `data/processed/results/rexval/panel_rexval_forest_per_rater_pairwise.csv` |
+| Fig. 3a | Regenerated | `plot_bt_quantitative_results.py` | `outputs/IU_xray/plots/Fig3a_bradley_terry_rankings.csv` |
+| Fig. 3b | Regenerated | `scripts/iuxray_data/build_iuxray_paper_csvs.py` | `outputs/IU_xray/plots/Fig3b_icare_score_distributions.csv` |
+| Fig. 3c | Frozen | — | `data/processed/results/iuxray/controlled_perturbation_data.csv` |
+| Fig. 4 | Export | `scripts/export_source_data.py` | from `data/processed/clustering/k_sensitivity/scores_K20.csv` |
+| Ext. Fig. A2 | Optional PDF | `scripts/paper_figures/plot_extended_a2_a4.py` | `outputs/figures/extended_a2_a4/` |
+| Ext. Fig. A4 perturbation | Frozen | — | `data/processed/results/iuxray/plots/perturbation_word_level/.../plot_data.csv` |
+| Ext. Fig. A5 stability | Regenerated | `build_iuxray_paper_csvs.py` | `outputs/IU_xray/plots/FigA4_icare_report_level_stability.csv` |
+| Ext. Fig. A8 | Frozen | — | `data/processed/results/rexval/panel_rexval_forest_per_rater_clinician_set.csv` |
+| Ext. Fig. A9 | Frozen | `scripts/paper_figures/plot_score_gap_triptychs.py` (figures) | `data/processed/results/{radpref,rexval}/*_panel_triptych.csv` |
+| Ext. Fig. A10–A11 | Regenerated | `plot_k_sensitivity.py`, `plot_seed_consistency.py` | `outputs/figures/*/paper_source_csv/` |
+| Ext. Tab. A5 RadPref/ReXVal | Frozen | — | `data/processed/results/{radpref,rexval}/` paired CSVs |
+| Ext. Tab. A6–A7 | Frozen | — | `data/processed/clustering/hungarian/concept_matching_hungarian.csv` |
 
-```bash
-# IU-Xray — word level
-sbatch scripts/iuxray_data/maira2_perturbed_word_level.sh
-sbatch scripts/iuxray_data/chexpertplus_mimic_perturbed_word_level.sh
-sbatch scripts/iuxray_data/chexpertplus_chexpertplus_mimic_perturbed_word_level.sh
+**Plotted in Colab from the listed CSVs (notebooks / RRG-Pref data in a later release):**
 
-# IU-Xray — character level
-sbatch scripts/iuxray_data/maira2_perturbed.sh
-sbatch scripts/iuxray_data/chexpertplus_mimic_perturbed.sh
-sbatch scripts/iuxray_data/chexpertplus_chexpertplus_mimic_perturbed.sh
-```
+| Item | Source CSV in export |
+|------|----------------------|
+| Fig. 2a | `Fig2a_score_gap_quintiles.csv` (not in repo export) |
+| Fig. 2b | `Fig2b_rrgpref_alignment.csv` |
+| Fig. 2c | `Fig2c_question_endorsement.csv` |
+| Fig. 3a panels | values from `Fig3a_bradley_terry_rankings.csv` |
+| Ext. Fig. A1 | `ExtFigA1_question_relevance_by_cluster.csv` |
+| Ext. Fig. A3 | `ExtFigA3_rrgpref_pearson.csv` |
+| Ext. Fig. A8 forest layout | `ExtFigA8_rexval_top1.csv` |
+| Ext. Tab. A5 RRG-Pref | `ExtTabA5_rrgpref.csv` |
 
-Perturbation agreement plots:
-```bash
-sbatch scripts/iuxray_data/plot_agreement_with_perturbation_stats.sh
-```
+---
 
-**Controlled clinical deletion** — tests that deleting clinically relevant words degrades ICARE more than deleting non-clinical or randomly chosen words (all conditions matched on total words deleted):
+## License
 
-```bash
-# Step 1 — Generate perturbed report CSVs (CPU job, ~1 hr)
-sbatch scripts/iuxray_data/controlled_perturbation_generate.sh
+MIT License — see [LICENSE](LICENSE).
 
-# Step 2 — ICARE evaluation (GPU array, 13 tasks; run after Step 1)
-sbatch scripts/iuxray_data/controlled_perturbation_icare.sh
+---
 
-# Step 3 — Plot results (run after Step 2)
-conda activate rrg-eval-clean && python src/plot_controlled_perturbation.py
-```
+## Citation
+
+See [CITATION.cff](CITATION.cff). If you use this code or frozen results, please cite the Nature Communications article (DOI to be added when available).

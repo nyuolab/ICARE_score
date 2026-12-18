@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Final R2 supplementary figures/tables/Source Data for Exp 4 & 5 (model_seeds_all only).
 
-Reads existing results/revision_r2/exp{4,5}/model_seeds_all/ outputs.
+Reads existing results/clustering_work/exp{4,5}/model_seeds_all/ outputs.
 Does not recompute scores, re-cluster, or call LLMs for naming.
 Re-runnable: picks up cluster_names_K{K}.json when present.
 """
@@ -1457,7 +1457,7 @@ def _write_xlsx_stdlib(path: Path, sheets: Dict[str, pd.DataFrame]) -> None:
 
 
 def write_source_data(out: Path, sheets: Dict[str, pd.DataFrame]) -> None:
-    xlsx = out / "SourceData_R2.xlsx"
+    xlsx = out / "paper_supplementary.xlsx"
     try:
         import openpyxl  # noqa: F401
         with pd.ExcelWriter(xlsx, engine="openpyxl") as writer:
@@ -1466,7 +1466,7 @@ def write_source_data(out: Path, sheets: Dict[str, pd.DataFrame]) -> None:
     except Exception:
         _write_xlsx_stdlib(xlsx, sheets)
     # Always also dump CSVs for transparency
-    sd = out / "SourceData_R2_csv"
+    sd = out / "paper_source_csv"
     sd.mkdir(exist_ok=True)
     for name, df in sheets.items():
         safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)[:40]
@@ -1535,13 +1535,13 @@ def main() -> int:
         "--out",
         type=Path,
         default=None,
-        help="Output directory (default: results/revision_r2/final)",
+        help="Output directory (default: results/clustering_work/final)",
     )
     args = ap.parse_args()
     root: Path = args.root
-    out: Path = args.out or (root / "results" / "revision_r2" / "final")
-    exp4 = root / "results" / "revision_r2" / "exp4"
-    exp5 = root / "results" / "revision_r2" / "exp5"
+    out: Path = args.out or (root / "results" / "clustering_work" / "final")
+    exp4 = root / "results" / "clustering_work" / "exp4"
+    exp5 = root / "results" / "clustering_work" / "exp5"
     out.mkdir(parents=True, exist_ok=True)
 
     print("=== Model-name mapping (from cluster_analysis.py) ===")

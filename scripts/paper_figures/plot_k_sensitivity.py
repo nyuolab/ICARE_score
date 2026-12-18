@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Re-export Supp Fig A/B: original layout; bump3: FigB larger below/above legend; larger K= row labels with more left gap from plots.
-Copied from make_r2_supp_figures.py. Writes outputs/figures/k_sensitivity/ only.
+Copied from cluster_results_utils.py. Writes outputs/figures/k_sensitivity/ only.
 
 Original: Final R2 supplementary figures/tables/Source Data for Exp 4 & 5 (model_seeds_all only).
 
@@ -1460,7 +1460,7 @@ def _write_xlsx_stdlib(path: Path, sheets: Dict[str, pd.DataFrame]) -> None:
 
 
 def write_source_data(out: Path, sheets: Dict[str, pd.DataFrame]) -> None:
-    xlsx = out / "SourceData_R2.xlsx"
+    xlsx = out / "paper_supplementary.xlsx"
     try:
         import openpyxl  # noqa: F401
         with pd.ExcelWriter(xlsx, engine="openpyxl") as writer:
@@ -1469,7 +1469,7 @@ def write_source_data(out: Path, sheets: Dict[str, pd.DataFrame]) -> None:
     except Exception:
         _write_xlsx_stdlib(xlsx, sheets)
     # Always also dump CSVs for transparency
-    sd = out / "SourceData_R2_csv"
+    sd = out / "paper_source_csv"
     sd.mkdir(exist_ok=True)
     for name, df in sheets.items():
         safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)[:40]

@@ -58,7 +58,7 @@ OUT_DIR = (
 )
 HASH_ROOTS = [
     REPO_ROOT / "outputs",
-    REPO_ROOT / "results/revision_r2",
+    REPO_ROOT / "results/clustering_work",
 ]
 N_BOOT_CI = 2000
 N_BOOT_PAIRED = 10000

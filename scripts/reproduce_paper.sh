@@ -1,16 +1,31 @@
 #!/usr/bin/env bash
 # Reproduce in-scope paper analyses. Frozen tables: data/processed/results/ and data/processed/clustering/.
+#
+# Usage:
+#   bash scripts/reproduce_paper.sh
+#   PYTHON=python3 ICARE_DATA_ROOT=/path/to/eval_assets bash scripts/reproduce_paper.sh
+#
+# Steps that need external mcqa_eval trees are skipped when paths are missing (see README).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-PYTHON="${PYTHON:-/gpfs/data/oermannlab/users/rd3571/.conda/envs/rrg-eval-clean/bin/python}"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  sed -n '1,12p' "$0"
+  exit 0
+fi
+PYTHON="${PYTHON:-python3}"
 CLUSTERING="${ROOT}/data/processed/clustering"
 export MPLBACKEND=Agg
 
-ICARE_SCORE="${ICARE_SCORE:-/gpfs/data/oermannlab/users/rd3571/ICARE_score}"
-RADPREF_MCQA_GT="${ICARE_SCORE}/outputs/radpref/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
-REXVAL_MCQA_GT="${ICARE_SCORE}/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
-IUXRAY_BT_BASE="${ICARE_SCORE}/outputs/IU_xray/baselines"
+ICARE_DATA_ROOT="${ICARE_DATA_ROOT:-}"
+RADPREF_MCQA_GT=""
+REXVAL_MCQA_GT=""
+IUXRAY_BT_BASE=""
+if [[ -n "${ICARE_DATA_ROOT}" ]]; then
+  RADPREF_MCQA_GT="${ICARE_DATA_ROOT}/outputs/radpref/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+  REXVAL_MCQA_GT="${ICARE_DATA_ROOT}/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data/gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+  IUXRAY_BT_BASE="${ICARE_DATA_ROOT}/outputs/IU_xray/baselines"
+fi
 CTRL_PERT="${ROOT}/outputs/IU_xray/maira-2/model_seed_1/eval_seed_123"
 
 skip_if_missing() {

@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
@@ -36,21 +37,22 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from bootstrap_utils import (  # noqa: E402
     assert_finite_replicates,
     bootstrap_metric_replicates,
-    holm_adjust,
     make_indices,
     mean_per_rater_from_matrix,
-    null_centered_pvalue,
     paired_comparison_table,
     percentile_ci,
 )
 
-BASE = Path("/gpfs/data/oermannlab/users/rd3571")
-EVAL_DIR = BASE / "ICARE_score/outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data"
-PRED_DIR = BASE / "ICARE_score/outputs/rexval/predefined/eval_seed_123/mcqa_eval"
-BASELINES = BASE / "ICARE_score/outputs/rexval/rexval_test_200/baselines"
-REXVAL_CSV = BASE / "cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
+_DATA_ROOT = Path(os.environ.get("ICARE_DATA_ROOT", "."))
+EVAL_DIR = (
+    _DATA_ROOT
+    / "outputs/rexval/rexval_test_200/eval_seed_123/shuffled_ans_choices_data"
+)
+PRED_DIR = _DATA_ROOT / "outputs/rexval/predefined/eval_seed_123/mcqa_eval"
+BASELINES = _DATA_ROOT / "outputs/rexval/rexval_test_200/baselines"
+REXVAL_CSV = _DATA_ROOT / "cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
 LABELS_CSV = (
-    BASE
+    _DATA_ROOT
     / "cxr_report_datasets/rexval_physionet_labels"
     / "physionet.org/files/rexval-dataset/1.0.0"
     / "6_valid_raters_per_rater_error_categories.csv"
@@ -103,13 +105,17 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def load_study_tables() -> Tuple[pd.DataFrame, np.ndarray, Dict[str, np.ndarray], List[int]]:
+def load_study_tables() -> (
+    Tuple[pd.DataFrame, np.ndarray, Dict[str, np.ndarray], List[int]]
+):
     """Return study metadata, error tensor [S,C,R], metric scores [S,C], rater list."""
     rex = pd.read_csv(REXVAL_CSV).rename(columns={"Unnamed: 0": "row_id"})
     labels = pd.read_csv(LABELS_CSV)
     clin = labels[labels["clinically_significant"] == True].copy()  # noqa: E712
     per = (
-        clin.groupby(["study_number", "candidate_type", "rater_index"], as_index=False)["num_errors"]
+        clin.groupby(["study_number", "candidate_type", "rater_index"], as_index=False)[
+            "num_errors"
+        ]
         .sum()
         .rename(columns={"num_errors": "errors", "candidate_type": "origin"})
     )
@@ -122,22 +128,41 @@ def load_study_tables() -> Tuple[pd.DataFrame, np.ndarray, Dict[str, np.ndarray]
 
     S, C, R = 50, 4, len(raters)
     E = np.zeros((S, C, R), dtype=float)
-    for s, o, r, v in per[["study_number", "origin", "rater_index", "errors"]].itertuples(index=False):
+    for s, o, r, v in per[
+        ["study_number", "origin", "rater_index", "errors"]
+    ].itertuples(index=False):
         E[int(s), order.index(o), raters.index(int(r))] = float(v)
 
-    gt = pd.read_csv(EVAL_DIR / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
-    gen = pd.read_csv(EVAL_DIR / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv").set_index("Report_ID")
-    pred = pd.read_csv(PRED_DIR / "mcq_eval_report_level_stats.csv").set_index("Report_ID")
+    gt = pd.read_csv(
+        EVAL_DIR / "gt_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+    ).set_index("Report_ID")
+    gen = pd.read_csv(
+        EVAL_DIR / "gen_reports_as_ref/mcqa_eval/mcq_eval_report_level_stats.csv"
+    ).set_index("Report_ID")
+    pred = pd.read_csv(PRED_DIR / "mcq_eval_report_level_stats.csv").set_index(
+        "Report_ID"
+    )
     with open(BASELINES / "crimson_results.json") as f:
         crimson = np.array([r["crimson_score"] for r in json.load(f)["results"]])
-    green = pd.read_csv(BASELINES / "green/rexval_prepared_green_results.csv")["green_score"].to_numpy()
-    align = pd.read_csv(BASELINES / "alignscore/rexval_prepared_alignscore_results.csv")["alignscore"].to_numpy()
+    green = pd.read_csv(BASELINES / "green/rexval_prepared_green_results.csv")[
+        "green_score"
+    ].to_numpy()
+    align = pd.read_csv(
+        BASELINES / "alignscore/rexval_prepared_alignscore_results.csv"
+    )["alignscore"].to_numpy()
     rrg = pd.read_csv(BASELINES / "rexval_test_200/rexval_prepared_results.csv")
 
     scores = {
-        "ICARE_AVG": ((gt.loc[range(200), "Agreement_Percentage"].to_numpy()
-                       + gen.loc[range(200), "Agreement_Percentage"].to_numpy()) / 2.0).reshape(S, C),
-        "ICARE_PREDEFINED": pred.loc[range(200), "Agreement_Percentage"].to_numpy().reshape(S, C),
+        "ICARE_AVG": (
+            (
+                gt.loc[range(200), "Agreement_Percentage"].to_numpy()
+                + gen.loc[range(200), "Agreement_Percentage"].to_numpy()
+            )
+            / 2.0
+        ).reshape(S, C),
+        "ICARE_PREDEFINED": pred.loc[range(200), "Agreement_Percentage"]
+        .to_numpy()
+        .reshape(S, C),
         "CRIMSON": crimson.reshape(S, C),
         "GREEN": green.reshape(S, C),
         "AlignScore": align.reshape(S, C),
@@ -331,7 +356,6 @@ def joint_eligible_original(
     return float(prop[unique].mean()), float(base[unique].mean())
 
 
-
 def study_scores_clinician_set(
     E: np.ndarray,
     scores: Dict[str, np.ndarray],
@@ -439,9 +463,7 @@ def run_mode(args: argparse.Namespace) -> None:
         )
         result_class = "alternative_clinician_set"
         # Study-level export: mean over raters who scored the study (nan if none).
-        per_study = {
-            m: np.nanmean(matrices[m], axis=1) * 100.0 for m in ALL_METRICS
-        }
+        per_study = {m: np.nanmean(matrices[m], axis=1) * 100.0 for m in ALL_METRICS}
         points = {m: mean_per_rater_from_matrix(matrices[m]) for m in ALL_METRICS}
     else:
         raise ValueError(f"Unknown mode: {args.mode}")
@@ -524,15 +546,21 @@ def run_mode(args: argparse.Namespace) -> None:
     paired_df.to_csv(paired_path, index=False)
 
     reps_path = out_dir / f"rexval_{args.mode}_paired_bootstrap_replicates.csv"
-    pd.DataFrame({m: boot_paired[m] for m in ALL_METRICS}).to_csv(reps_path, index=False)
+    pd.DataFrame({m: boot_paired[m] for m in ALL_METRICS}).to_csv(
+        reps_path, index=False
+    )
 
     # Study-level export with identifiers for provenance / shared-index clarity.
     export = studies.copy()
     export["inter_rater_study"] = ir_study
     for m in ALL_METRICS:
         export[f"align_{m}"] = per_study[m]
-    export_path = REPO_ROOT / "data/processed/results/rexval" / f"rexval_{args.mode}_study_aligned_scores.csv"
-        export_path.parent.mkdir(parents=True, exist_ok=True)
+    export_path = (
+        REPO_ROOT
+        / "data/processed/results/rexval"
+        / f"rexval_{args.mode}_study_aligned_scores.csv"
+    )
+    export_path.parent.mkdir(parents=True, exist_ok=True)
     export.to_csv(export_path, index=False)
 
     # Jointly eligible sensitivity (original mode only).
@@ -568,7 +596,6 @@ def run_mode(args: argparse.Namespace) -> None:
                 observed = prop_pt - base_pt
                 boot_diff = prop_reps[ok] - base_reps[ok]
                 lo, hi = percentile_ci(boot_diff)
-                p = null_centered_pvalue(observed, boot_diff)
                 joint_rows.append(
                     {
                         "Dataset": "ReXVal:original_jointly_eligible",
@@ -580,14 +607,9 @@ def run_mode(args: argparse.Namespace) -> None:
                         "Difference (pp)": observed,
                         "CI low": lo,
                         "CI high": hi,
-                        "p-value": p,
                     }
                 )
         joint_df = pd.DataFrame(joint_rows)
-        if len(joint_df):
-            adj, reject = holm_adjust(joint_df["p-value"].to_numpy())
-            joint_df["Holm-adjusted p (within dataset)"] = adj
-            joint_df["Significant (within dataset)"] = reject
         joint_path = out_dir / "rexval_original_paired_comparisons_jointly_eligible.csv"
         joint_df.to_csv(joint_path, index=False)
     else:

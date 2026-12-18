@@ -1,11 +1,11 @@
 """Reusable percentile / paired bootstrap helpers for alignment analyses.
 
-Designed for RadPref / ReXVal clinical-alignment statistics. Keeps the same
-hypothesis-testing convention as the RRG-Pref Colab analysis:
+Designed for RadPref / ReXVal clinical-alignment statistics:
   - shared resampling indices across metrics
-  - percentile CIs on paired differences
-  - approximate two-sided null-centered bootstrap p-values
-  - Holm adjustment within a comparison family
+  - percentile 95% CIs on paired bootstrap differences (10,000 resamples by default)
+  - unadjusted paired comparisons (48 paper comparisons across datasets)
+
+``holm_adjust`` and ``null_centered_pvalue`` remain for legacy sensitivity exports.
 """
 
 from __future__ import annotations
@@ -26,7 +26,9 @@ def make_indices(n_units: int, n_boot: int, seed: int) -> np.ndarray:
 
 
 def percentile_ci(replicates: np.ndarray, alpha: float = 0.05) -> Tuple[float, float]:
-    lo, hi = np.percentile(replicates, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    lo, hi = np.percentile(
+        replicates, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)]
+    )
     return float(lo), float(hi)
 
 
@@ -40,7 +42,9 @@ def null_centered_pvalue(observed_diff: float, boot_diff: np.ndarray) -> float:
     return float((1 + np.sum(np.abs(null) >= abs(observed_diff))) / (b + 1))
 
 
-def holm_adjust(pvals: Sequence[float], alpha: float = 0.05) -> Tuple[np.ndarray, np.ndarray]:
+def holm_adjust(
+    pvals: Sequence[float], alpha: float = 0.05
+) -> Tuple[np.ndarray, np.ndarray]:
     """Holm step-down adjustment.
 
     Returns (adjusted_p, reject) with adjusted_p in the original order.
@@ -109,7 +113,8 @@ def paired_comparison_table(
     dataset: str,
     alpha: float = 0.05,
 ) -> pd.DataFrame:
-    """Build ICARE-vs-baseline paired comparison table with Holm adjustment."""
+    """Build ICARE-vs-baseline paired comparison table (difference + percentile CI only)."""
+    del alpha  # percentile CIs only; paper reports unadjusted comparisons
     rows: List[dict] = []
     for proposed in proposed_metrics:
         for baseline in baseline_metrics:
@@ -118,7 +123,6 @@ def paired_comparison_table(
             observed = prop_mean - base_mean
             boot_diff = boot_replicates[proposed] - boot_replicates[baseline]
             lo, hi = percentile_ci(boot_diff)
-            p = null_centered_pvalue(observed, boot_diff)
             rows.append(
                 {
                     "Dataset": dataset,
@@ -129,13 +133,9 @@ def paired_comparison_table(
                     "Difference (pp)": observed,
                     "CI low": lo,
                     "CI high": hi,
-                    "p-value": p,
                 }
             )
     df = pd.DataFrame(rows)
-    adj, reject = holm_adjust(df["p-value"].to_numpy(), alpha=alpha)
-    df["Holm-adjusted p (within dataset)"] = adj
-    df["Significant (within dataset)"] = reject
     return df.sort_values(
         ["Proposed metric", "Difference (pp)"], ascending=[True, False]
     ).reset_index(drop=True)
@@ -145,4 +145,6 @@ def assert_finite_replicates(boot: Mapping[str, np.ndarray], context: str) -> No
     for name, reps in boot.items():
         if not np.isfinite(reps).all():
             bad = int(np.size(reps) - np.isfinite(reps).sum())
-            raise AssertionError(f"{context}: {bad} non-finite bootstrap replicates for {name}")
+            raise AssertionError(
+                f"{context}: {bad} non-finite bootstrap replicates for {name}"
+            )

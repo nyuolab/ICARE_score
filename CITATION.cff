@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "ICARE: Clinically Grounded Agent-based Report Evaluation"
+message: "If you use this software, please cite our article."
+authors:
+  - family-names: "ICARE authors"
+    affiliation: "NYU Oermann Lab"
+preferred-citation:
+  type: article
+  title: "ICARE: Clinically Grounded Agent-based Report Evaluation"
+  journal: "Nature Communications"
+  doi: "10.0000/placeholder-doi"
+  year: 2026

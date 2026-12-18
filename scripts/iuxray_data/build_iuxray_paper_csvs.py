@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build Fig3b and FigA5 (report stability) CSVs from frozen mcqa_eval under data/processed/results/iuxray/."""
+
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -57,7 +59,14 @@ def build_fig3b() -> Path:
                     rows.append(df)
     out = pd.concat(rows, ignore_index=True)
     out = out[
-        ["model", "reference_type", "model_seed", "eval_seed", "report_id", "icare_score"]
+        [
+            "model",
+            "reference_type",
+            "model_seed",
+            "eval_seed",
+            "report_id",
+            "icare_score",
+        ]
     ]
     PLOTS.mkdir(parents=True, exist_ok=True)
     dest = PLOTS / "Fig3b_icare_score_distributions.csv"
@@ -98,7 +107,9 @@ def build_figa4_stability() -> Path:
         columns={"Report_ID": "report_id", "Agreement_Percentage": "icare_score"}
     )
     stats = (
-        df_all.groupby(["model", "reference_type", "model_seed", "report_id"])["icare_score"]
+        df_all.groupby(["model", "reference_type", "model_seed", "report_id"])[
+            "icare_score"
+        ]
         .agg(mean_icare_score="mean", std_icare_score="std", num_eval_seeds="count")
         .reset_index()
     )
@@ -109,8 +120,22 @@ def build_figa4_stability() -> Path:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("--iuxray-root", type=Path, default=IUXRAY_ROOT)
+    parser.add_argument("--plots-dir", type=Path, default=PLOTS)
+    args = parser.parse_args()
+    args.plots_dir.mkdir(parents=True, exist_ok=True)
+    mod = sys.modules[__name__]
+    saved_iuxray, saved_plots = mod.IUXRAY_ROOT, mod.PLOTS
+    mod.IUXRAY_ROOT, mod.PLOTS = args.iuxray_root, args.plots_dir
     f3 = build_fig3b()
     f4 = build_figa4_stability()
+    mod.IUXRAY_ROOT, mod.PLOTS = saved_iuxray, saved_plots
     print(f"Wrote {f3}")
     print(f"Wrote {f4}")
 

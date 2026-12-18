@@ -40,10 +40,10 @@ from question_categorization_and_analysis.question_embedding_and_clustering impo
 )
 
 DEFAULT_FIG4 = Path(
-    "/gpfs/data/oermannlab/users/rd3571/RRG_evaluation/MCQ_generation/"
+    "${ICARE_DATA_ROOT:-.}/RRG_evaluation/MCQ_generation/"
     "MCQ_gen_data_our_eval_summarized_results/IU_xray/question_categorization_and_analysis"
 )
-DEFAULT_OUT = REPO_ROOT / "results" / "revision_r2" / "exp4"
+DEFAULT_OUT = REPO_ROOT / "results" / "clustering_work" / "exp4"
 CONCEPT_LUNG = "Lung Lobe Abnormality"
 CONCEPT_CALC = "Calcified Granuloma Location"
 BOOT_SEED = 42
@@ -815,7 +815,7 @@ def write_top_summary(out_dir: Path, results: Dict[str, Dict], stored_names: Dic
     lines += [
         "## Figure paths",
         "",
-        "Per mode under `results/revision_r2/exp4/model_seeds_all/` and `.../model_seed_1/`:",
+        "Per mode under `results/clustering_work/exp4/model_seeds_all/` and `.../model_seed_1/`:",
         "- `fig4_style_K{10,15,20,25,30}.png/.pdf`",
         "- `scatter_grid.png`, `consistency_share_vs_K.png`",
         "- `correspondence_heatmap_K{K}.png`",

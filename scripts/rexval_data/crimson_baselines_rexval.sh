@@ -6,9 +6,9 @@
 #SBATCH --mem=64G
 #SBATCH --time=40:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines/logs/%x-%j.err
 
 # =============================================================================
 # Run CRIMSON metric on RexVal 200-pair test set as a baseline score.
@@ -17,14 +17,14 @@
 # No patient context (age/indication) is available in RexVal.
 #
 # Usage (from any directory):
-#   sbatch /gpfs/data/oermannlab/users/rd3571/ICARE_score/scripts/rexval_data/crimson_baselines_rexval.sh
+#   sbatch ${ICARE_REPO_ROOT:-$(pwd)}/scripts/rexval_data/crimson_baselines_rexval.sh
 # =============================================================================
 
 set -eo pipefail
 
-CRIMSON_DIR="/gpfs/data/oermannlab/users/rd3571/CRIMSON"
-REXVAL_CSV="/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
-RESULTS_DIR="/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/rexval/rexval_test_200/baselines"
+CRIMSON_DIR="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/CRIMSON"
+REXVAL_CSV="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/rexval/RexVal_test_icare_200.csv"
+RESULTS_DIR="${ICARE_REPO_ROOT:-$(pwd)}/outputs/rexval/rexval_test_200/baselines"
 OUTPUT_JSON="${RESULTS_DIR}/crimson_results.json"
 LOGS_DIR="${RESULTS_DIR}/logs"
 BATCH_SIZE="${BATCH_SIZE:-8}"   # HuggingFace forward-pass batch size
