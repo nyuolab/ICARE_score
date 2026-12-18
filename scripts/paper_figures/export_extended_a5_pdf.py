@@ -24,8 +24,42 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # ---- exact notebook config / plotting (seed1 only for paper A5 deliverables) ----
 DATASET = "IU_xray"
-_rrg = os.environ.get("RRGEVAL_BASE_DATA_PATH", "").strip()
-BASE_DIR = os.path.join(_rrg, "outputs") if _rrg else str(REPO.parent / "ICARE_score" / "outputs")
+def _resolve_outputs_root(input_dir: str | None) -> str:
+    if input_dir:
+        base = Path(input_dir).expanduser().resolve()
+        if not base.is_dir():
+            raise SystemExit(f"--input-dir does not exist: {base}")
+        return str(base)
+    rrg = os.environ.get("RRGEVAL_BASE_DATA_PATH", "").strip()
+    if not rrg:
+        raise SystemExit(
+            "Missing RRG evaluation outputs. Set RRGEVAL_BASE_DATA_PATH to the RRG eval "
+            "repository root, or pass --input-dir pointing at its outputs/ directory."
+        )
+    root = Path(rrg).expanduser().resolve()
+    if not root.is_dir():
+        raise SystemExit(f"RRGEVAL_BASE_DATA_PATH is not a directory: {root}")
+    out = root / "outputs"
+    if not out.is_dir():
+        raise SystemExit(f"Expected outputs/ under RRGEVAL_BASE_DATA_PATH: {out}")
+    return str(out)
+
+
+def _parse_args():
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--input-dir",
+        type=str,
+        default=None,
+        help="Path to RRG eval outputs/ (default: $RRGEVAL_BASE_DATA_PATH/outputs)",
+    )
+    return ap.parse_args()
+
+
+_cli = _parse_args()
+BASE_DIR = _resolve_outputs_root(_cli.input_dir)
 model_names = ["mimic-cxr-findings-baseline", "chexpert-mimic-cxr-findings-baseline", "maira-2"]
 model_names_for_plots = ["ChexPertPlus_MIMIC", "ChexPertPlus_Chex_MIMIC", "MAIRA2"]
 

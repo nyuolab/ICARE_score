@@ -28,7 +28,7 @@ from scipy.optimize import linear_sum_assignment
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from question_categorization_and_analysis.cluster_supp_io import (  # noqa: E402
+from question_categorization_and_analysis.cluster_results_utils import (  # noqa: E402
     MODEL_ORDER,
     all_concept_match_info,
     display,

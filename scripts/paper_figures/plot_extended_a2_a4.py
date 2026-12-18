@@ -233,10 +233,9 @@ def export_a4():
 
 
 # --------------------- A5 heatmaps ---------------------
-def export_a5():
+def export_a5(qa_reference: Path | None = None):
     """Re-export manuscript A5 (files historically named ExtendedData_FigA4_*) with tight pad."""
     csv_path = ICARE / "outputs/IU_xray/plots/FigA4_icare_report_level_stability.csv"
-    old_values = REPO / "results/revision_r2/figures_hires/ExtendedData_FigA4_values.csv"
     df = pd.read_csv(csv_path)
     df2 = df.rename(columns={
         "model": "Model", "reference_type": "Metric", "model_seed": "Model_Seed",
@@ -244,8 +243,8 @@ def export_a5():
     })
     df2["Model_Seed"] = df2["Model_Seed"].astype(str)
     # identity vs previous values export
-    if old_values.is_file():
-        ov = pd.read_csv(old_values)
+    if qa_reference is not None and qa_reference.is_file():
+        ov = pd.read_csv(qa_reference)
         # compare mean/std on overlapping cols
         merge_cols = [c for c in ["Model", "Metric", "Model_Seed", "mean", "std"] if c in ov.columns and c in df2.columns]
         # old has figure col and maybe different names
@@ -350,4 +349,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import argparse
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument("--qa-reference", type=Path, default=None, help="Optional legacy values CSV for QA diff (off by default)")
+    _qa, _ = _ap.parse_known_args()
+
     main()
