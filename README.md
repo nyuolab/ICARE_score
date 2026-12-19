@@ -15,7 +15,7 @@ This repository provides the ICARE evaluation pipeline, frozen paper reproductio
 
 ## Environment setup
 
-- **Python:** 3.10 or 3.11 (tested with 3.11 in `rrg-eval-clean`).
+- **Python:** 3.8 (legacy pins in `requirements.txt`; matches lab env `rrg-eval-clean`, Python 3.8.20). Paper figure scripts also use `matplotlib`, `pandas`, `numpy`, and `seaborn`.
 - **Install analysis dependencies:**
 
 ```bash
@@ -26,7 +26,7 @@ pip install -r requirements.txt
 
 - **Optional:** `black` and `ruff` for formatting checks on edited files.
 
-For plotting and Bradley–Terry Fig. 3a, you need `matplotlib`, `pandas`, `numpy`, and `seaborn` (included via project environment).
+If `pip install -r requirements.txt` fails on `tokenizers==0.8.0-rc4`, use the same Python 3.8 toolchain as the authors’ lab conda env, or install plotting stack only (`pandas`, `matplotlib`, `seaborn`, `scipy`, `numpy`) to run `scripts/reproduce_paper.sh`.
 
 ---
 

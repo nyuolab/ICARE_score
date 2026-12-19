@@ -21,11 +21,28 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 import numpy as np
 import pandas as pd
+from scipy.stats import kendalltau, pearsonr
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "outputs/figures/extended_a2_a4"
+RADPREF_FROZEN = REPO / "data/processed/results/radpref"
 PAD = 0.02
 DPI = 600
+N_BOOT = 2000
+_RNG = np.random.default_rng(42)
+
+PANEL_METRIC_ORDER = [
+    ("SembScore", "SembScore"),
+    ("RadGraph", "RadGraph"),
+    ("BERTScore", "BERTScore"),
+    ("RaTEScore", "RaTEScore"),
+    ("GREEN", "GREEN"),
+    ("AlignScore", "AlignScore"),
+    ("CRIMSON", "CRIMSON"),
+    ("ICARE (predefined)", "ICARE\n(predefined)"),
+    ("ICARE", "ICARE"),
+]
+RATER_ORDER = ["Rater 1", "Rater 2", "Rater 3", "Averaged"]
 
 plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
 
@@ -50,54 +67,343 @@ def save_tight(fig, stem: str):
 
 
 # --------------------- A2 ---------------------
-def export_a2():
-    """Run original correlation figure code with OUT redirected and tighter pad."""
+def _bootstrap_ci(x, y, stat_fn, n=N_BOOT):
+    idx = np.arange(len(x))
+    boots = []
+    for _ in range(n):
+        s = _RNG.choice(idx, size=len(idx), replace=True)
+        boots.append(stat_fn(x[s], y[s]))
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def _paper_from_panel(panel: pd.DataFrame) -> dict:
+    paper: dict = {}
+    for panel_name, display_name in PANEL_METRIC_ORDER:
+        sub = panel[panel["metric"] == panel_name]
+        kendall, pearson, k_ci, p_ci = [], [], [], []
+        for rater in RATER_ORDER:
+            row = sub[sub["rater"] == rater].iloc[0]
+            kendall.append(float(row["kendall_tau"]))
+            pearson.append(float(row["pearson_r"]))
+            kl, kh = row["kendall_lo"], row["kendall_hi"]
+            pl, ph = row["pearson_lo"], row["pearson_hi"]
+            k_ci.append(
+                (float(kl), float(kh))
+                if pd.notna(kl) and pd.notna(kh) and str(kl) != ""
+                else None
+            )
+            p_ci.append(
+                (float(pl), float(ph))
+                if pd.notna(pl) and pd.notna(ph) and str(pl) != ""
+                else None
+            )
+        entry = {"kendall": kendall, "pearson": pearson}
+        if any(c is not None for c in k_ci):
+            entry["kendall_ci"] = [
+                c if c is not None else (kendall[i], kendall[i]) for i, c in enumerate(k_ci)
+            ]
+        if any(c is not None for c in p_ci):
+            entry["pearson_ci"] = [
+                c if c is not None else (pearson[i], pearson[i]) for i, c in enumerate(p_ci)
+            ]
+        paper[display_name] = entry
+    return paper
+
+
+def _interrater_from_case_aligned(case_path: Path) -> dict:
+    cases = pd.read_csv(case_path)
+    rating_diffs = [cases[f"rater_{i}"].to_numpy(dtype=float) for i in (1, 2, 3)]
+    pairs = [(0, 1), (0, 2), (1, 2)]
+    ir_kendall, ir_pearson, ir_k_ci, ir_p_ci = [], [], [], []
+    for i, j in pairs:
+        tau = float(kendalltau(rating_diffs[i], rating_diffs[j])[0])
+        r = float(pearsonr(rating_diffs[i], rating_diffs[j])[0])
+        ir_kendall.append(tau)
+        ir_pearson.append(r)
+        ir_k_ci.append(
+            _bootstrap_ci(
+                rating_diffs[i], rating_diffs[j], lambda a, b: kendalltau(a, b)[0]
+            )
+        )
+        ir_p_ci.append(
+            _bootstrap_ci(rating_diffs[i], rating_diffs[j], lambda a, b: pearsonr(a, b)[0])
+        )
+    return {
+        "kendall": ir_kendall,
+        "pearson": ir_pearson,
+        "kendall_ci": ir_k_ci,
+        "pearson_ci": ir_p_ci,
+    }
+
+
+def _render_radpref_correlation_figure(paper: dict, interrater: dict) -> None:
+    """Same layout as plot_radpref_correlation.py Figure 1."""
+    DARK_RED = "#8B1A1A"
+    IR_COLOR = "#707070"
+    AVG_IDX = 3
+    MARKERS = ["o", "s", "D", "*"]
+    OFFSETS = [-0.27, -0.09, 0.09, 0.27]
+    SIZES = [14, 14, 14, 22]
+    ZORDERS = [2, 2, 2, 4]
+    IR_PAIR_MARKERS = ["o", "D", "^"]
+    IR_PAIR_OFFSETS = [-0.27, -0.09, 0.09]
+    IR_AVG_OFFSET = 0.27
+    IR_PAIR_SIZE = 14
+    IR_AVG_SIZE = 22
+    FS_TITLE = 32
+    FS_YLABEL = 28
+    FS_TICK = 24
+    FS_XLABEL = 22
+    FS_VALUE_AVG = 20
+    FS_LEGEND = 22
+
+    metric_names = list(paper.keys())
+    n_metrics = len(metric_names)
+    YLIMS = {"kendall": (0.0, 0.98), "pearson": (0.0, 1.02)}
+
+    fig, axes = plt.subplots(2, 1, figsize=(28, 14), sharex=True)
+    fig.suptitle(
+        "Correlation with Radiologist Preferences (RadPref)",
+        fontsize=FS_TITLE,
+        fontweight="bold",
+        y=0.98,
+    )
+    fig.subplots_adjust(hspace=0.16, bottom=0.36, top=0.94)
+
+    for corr_key, ax in zip(["kendall", "pearson"], axes):
+        ylabel = "Kendall $\\tau_b$" if corr_key == "kendall" else "Pearson $r$"
+        ax.set_ylabel(ylabel, fontsize=FS_YLABEL, fontweight="bold", labelpad=14)
+        ylo, yhi = YLIMS[corr_key]
+        ax.set_ylim(ylo, yhi)
+        ax.set_yticks(np.arange(0.0, yhi + 0.01, 0.2))
+        ax.tick_params(axis="y", labelsize=FS_TICK, width=1.5, length=6)
+        for label in ax.get_yticklabels():
+            label.set_fontweight("bold")
+        ax.grid(axis="y", alpha=0.35, linewidth=0.8)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
+        for mi, mname in enumerate(metric_names):
+            vals = paper[mname][corr_key]
+            ci_key = f"{corr_key}_ci"
+            ci = paper[mname].get(ci_key)
+
+            for ri, (val, marker, offset, ms, zord) in enumerate(
+                zip(vals, MARKERS, OFFSETS, SIZES, ZORDERS)
+            ):
+                xpos = mi + offset
+                yerr = None
+                y_top = val
+                if ci is not None:
+                    lo, hi = ci[ri]
+                    yerr = [[val - lo], [hi - val]]
+                    y_top = hi
+                ax.errorbar(
+                    xpos,
+                    val,
+                    yerr=yerr,
+                    fmt=marker,
+                    color=DARK_RED,
+                    markersize=ms,
+                    markeredgewidth=1.0,
+                    markeredgecolor="white" if ri == AVG_IDX else DARK_RED,
+                    capsize=7,
+                    capthick=2.0,
+                    elinewidth=2.0,
+                    zorder=zord,
+                )
+                if ri == AVG_IDX:
+                    ax.text(
+                        xpos,
+                        y_top + 0.018,
+                        f"{val:.2f}",
+                        ha="center",
+                        va="bottom",
+                        fontsize=FS_VALUE_AVG,
+                        fontweight="bold",
+                        color=DARK_RED,
+                        zorder=5,
+                    )
+
+        ax.axvline(n_metrics - 0.5, color="black", linewidth=1.5)
+        ir_x = n_metrics
+        ir_vals = interrater[corr_key]
+        ir_cis = interrater[f"{corr_key}_ci"]
+        for val, ci, marker, offset in zip(
+            ir_vals, ir_cis, IR_PAIR_MARKERS, IR_PAIR_OFFSETS
+        ):
+            lo, hi = ci
+            ax.errorbar(
+                ir_x + offset,
+                val,
+                yerr=[[val - lo], [hi - val]],
+                fmt=marker,
+                color=IR_COLOR,
+                markersize=IR_PAIR_SIZE,
+                markeredgewidth=1.0,
+                capsize=7,
+                capthick=2.0,
+                elinewidth=2.0,
+                zorder=3,
+            )
+        ir_mean = float(np.mean(ir_vals))
+        ir_lo = float(np.mean([c[0] for c in ir_cis]))
+        ir_hi = float(np.mean([c[1] for c in ir_cis]))
+        ax.errorbar(
+            ir_x + IR_AVG_OFFSET,
+            ir_mean,
+            yerr=[[ir_mean - ir_lo], [ir_hi - ir_mean]],
+            fmt="*",
+            color=IR_COLOR,
+            markersize=IR_AVG_SIZE,
+            markeredgewidth=1.0,
+            markeredgecolor="white",
+            capsize=7,
+            capthick=2.0,
+            elinewidth=2.0,
+            zorder=4,
+        )
+        ax.text(
+            ir_x + IR_AVG_OFFSET,
+            ir_hi + 0.018,
+            f"{ir_mean:.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=FS_VALUE_AVG,
+            fontweight="bold",
+            color=IR_COLOR,
+            zorder=5,
+        )
+
+    ax_xticks = list(range(n_metrics)) + [n_metrics]
+    ax_xlabels = metric_names + ["Inter-rater"]
+    for ax in axes:
+        ax.set_xticks(ax_xticks)
+        ax.set_xticklabels(
+            ax_xlabels, fontsize=FS_XLABEL, fontweight="bold", rotation=45, ha="right"
+        )
+        ax.tick_params(axis="x", labelsize=FS_XLABEL, width=1.5, length=6)
+        ax.set_xlim(-0.65, n_metrics + 0.75)
+
+    legend_elements = [
+        plt.Line2D(
+            [0], [0], marker="o", color="w", markerfacecolor=DARK_RED, markersize=16, label="Rater 1"
+        ),
+        plt.Line2D(
+            [0], [0], marker="s", color="w", markerfacecolor=DARK_RED, markersize=16, label="Rater 2"
+        ),
+        plt.Line2D(
+            [0], [0], marker="D", color="w", markerfacecolor=DARK_RED, markersize=16, label="Rater 3"
+        ),
+        plt.Line2D(
+            [0], [0], marker="*", color="w", markerfacecolor=DARK_RED, markersize=22, label="Averaged"
+        ),
+        plt.Line2D(
+            [0],
+            [0],
+            marker="o",
+            color="w",
+            markerfacecolor=IR_COLOR,
+            markersize=16,
+            label="Rater 1 vs Rater 2",
+        ),
+        plt.Line2D(
+            [0],
+            [0],
+            marker="D",
+            color="w",
+            markerfacecolor=IR_COLOR,
+            markersize=16,
+            label="Rater 1 vs Rater 3",
+        ),
+        plt.Line2D(
+            [0],
+            [0],
+            marker="^",
+            color="w",
+            markerfacecolor=IR_COLOR,
+            markersize=16,
+            label="Rater 2 vs Rater 3",
+        ),
+        plt.Line2D(
+            [0],
+            [0],
+            marker="*",
+            color="w",
+            markerfacecolor=IR_COLOR,
+            markersize=22,
+            markeredgecolor=IR_COLOR,
+            label="Inter-rater (averaged)",
+        ),
+    ]
+    fig.legend(
+        handles=legend_elements,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.02),
+        ncol=4,
+        framealpha=1.0,
+        edgecolor="#aaaaaa",
+        handlelength=1.8,
+        handletextpad=1.0,
+        columnspacing=2.2,
+        labelspacing=1.4,
+        borderpad=0.8,
+        prop={"size": FS_LEGEND, "weight": "bold"},
+    )
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    out_png = OUT / "radpref_correlation_with_icare.png"
+    out_pdf = OUT / "radpref_correlation_with_icare.pdf"
+    plt.savefig(out_png, dpi=DPI, bbox_inches="tight", pad_inches=PAD)
+    plt.savefig(out_pdf, dpi=DPI, bbox_inches="tight", pad_inches=PAD)
+    plt.close()
+
+
+def export_a2_frozen():
+    panel_path = RADPREF_FROZEN / "panel_radpref_correlation.csv"
+    case_path = RADPREF_FROZEN / "radpref_case_aligned_inputs.csv"
+    panel = pd.read_csv(panel_path)
+    paper = _paper_from_panel(panel)
+    interrater = _interrater_from_case_aligned(case_path)
+    _render_radpref_correlation_figure(paper, interrater)
+    print("A2 from frozen data under", RADPREF_FROZEN)
+
+
+def export_a2_live():
+    """Regenerate Figure 1 from external mcqa_eval when ICARE_DATA_ROOT is set."""
     src = REPO / "scripts/radpref_data/plot_radpref_correlation.py"
-    # Load as module then monkeypatch by exec with modified OUT — cleaner: exec file
-    # with patched globals after reading and rewriting save paths in a temp copy.
     text = src.read_text()
-    # Redirect OUT_DIR and tighten pad; keep figsize/fonts; set fonttype; only save fig1
     text2 = text.replace(
-        'OUT_DIR              = BASE / "ICARE_score/outputs/radpref"',
-        f'OUT_DIR              = Path("{OUT}")',
+        'OUT_DIR = REPO / "outputs/radpref"',
+        f'OUT_DIR = Path(r"{OUT}")',
     )
     text2 = text2.replace("pad_inches=0.3", f"pad_inches={PAD}")
-    # Ensure pdf.fonttype before first save
-    if "pdf.fonttype" not in text2:
-        text2 = text2.replace(
-            "import matplotlib.pyplot as plt",
-            "import matplotlib.pyplot as plt\nplt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42})",
-        )
-    # Stop after figure 1 (correlation) — skip forest plots for this export
     marker = "# ===========================================================================\n# Figure 2 & 3 — Forest plots"
     if marker in text2:
         text2 = text2.split(marker)[0] + "\nprint('A2 correlation export done')\n"
-    # Still write correlation CSV for identity check
-    # Keep the CSV write that comes after forests? It's after marker — add CSV write from panel
-    # Actually CSV write is after forests. Recompute CSV by keeping through panel write only if before forests.
-    # Looking at script: CSV is at end after forests. For identity we compare to existing panel CSV.
     tmp = OUT / "_tmp_a2_export.py"
     tmp.write_text(text2)
-    # hash input panel before
-    old_csv = REPO / "data/processed/results/radpref/panel_radpref_correlation.csv"
-    old_hash = sha256(old_csv) if old_csv.is_file() else None
-    old_pdf = OUT / "A02_radpref_corr.pdf"
-    print("A2 old panel CSV hash", old_hash)
     ns = {"__name__": "__main__", "__file__": str(tmp)}
-    code = compile(text2, str(tmp), "exec")
-    exec(code, ns)
-    # rename outputs to A02_*
+    exec(compile(text2, str(tmp), "exec"), ns)
+    print("A2 from live RadPref outputs (ICARE_DATA_ROOT set)")
+
+
+def export_a2():
+    panel_csv = RADPREF_FROZEN / "panel_radpref_correlation.csv"
+    old_hash = sha256(panel_csv) if panel_csv.is_file() else None
+    print("A2 old panel CSV hash", old_hash)
+    if os.environ.get("ICARE_DATA_ROOT"):
+        export_a2_live()
+    else:
+        export_a2_frozen()
     src_pdf = OUT / "radpref_correlation_with_icare.pdf"
     src_png = OUT / "radpref_correlation_with_icare.png"
     if src_pdf.is_file():
         src_pdf.replace(OUT / "A02_radpref_corr.pdf")
         src_png.replace(OUT / "A02_radpref_corr.png")
-    # Compare: recompute averaged values from same CSV (script didn't rewrite deployment CSV)
-    df = pd.read_csv(old_csv)
-    df.to_csv(OUT / "A02_panel_radpref_correlation.csv", index=False)
-    print(
-        "A2 used stored panel CSV (unchanged deployment); figure regenerated with same code path"
-    )
+    pd.read_csv(panel_csv).to_csv(OUT / "A02_panel_radpref_correlation.csv", index=False)
+    print("A2 panel CSV copied from frozen processed results")
     return {"panel_csv_hash": old_hash}
 
 
