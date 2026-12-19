@@ -9,24 +9,21 @@ ICARE is an interpretable, LLM-based metric for radiology report generation. Giv
 
 ## Overview
 
-This repository provides the ICARE evaluation pipeline, frozen paper reproduction tables (`data/processed/`), and scripts to regenerate Source Data figures and tables that do not depend on external Colab notebooks. Peer review clustering and clinical-alignment statistics are shipped as versioned CSV/JSON under `data/processed/clustering/` and `data/processed/results/`.
+This repository provides the ICARE evaluation pipeline, frozen paper reproduction tables (`data/processed/`), and scripts to regenerate Source Data figures and tables that do not depend on external Colab notebooks. Clustering and clinical-alignment results are shipped as versioned CSV/JSON under `data/processed/clustering/` and `data/processed/results/`.
 
 ---
 
 ## Environment setup
 
-- **Python:** 3.8 (legacy pins in `requirements.txt`; matches lab env `rrg-eval-clean`, Python 3.8.20). Paper figure scripts also use `matplotlib`, `pandas`, `numpy`, and `seaborn`.
-- **Install analysis dependencies:**
+- **Python:** 3.8.20 (matches lab env `rrg-eval-clean`). `requirements.txt` is a `pip freeze` from that environment (conda-only and local path entries removed).
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate   # or: conda create -n icare python=3.8.20 pip && conda activate icare
 pip install -r requirements.txt
 ```
 
 - **Optional:** `black` and `ruff` for formatting checks on edited files.
-
-If `pip install -r requirements.txt` fails on `tokenizers==0.8.0-rc4`, use the same Python 3.8 toolchain as the authors’ lab conda env, or install plotting stack only (`pandas`, `matplotlib`, `seaborn`, `scipy`, `numpy`) to run `scripts/reproduce_paper.sh`.
 
 ---
 
@@ -34,9 +31,10 @@ If `pip install -r requirements.txt` fails on `tokenizers==0.8.0-rc4`, use the s
 
 | Dataset | Access | Used for |
 |--------|--------|----------|
-| **IU-Xray (MIMIC-CXR reports)** | [PhysioNet](https://physionet.org/) — credentialing required | Fig. 3, Extended Data perturbation/stability |
+| **IU-Xray** | [NLM Open-i (Indiana University Chest X-ray collection)](https://openi.nlm.nih.gov/) — public download | Fig. 3, Extended Data perturbation/stability |
 | **RadPref** | Study-specific release (see paper) | Fig. 2d, Extended Data A2/A5 |
-| **ReXVal** | [PhysioNet ReXVal](https://doi.org/10.13026/2fp8-qr71) | Fig. 2e, Extended Data A8/A5 |
+| **ReXVal** | [PhysioNet ReXVal](https://doi.org/10.13026/2fp8-qr71) — PhysioNet credentialing required | Fig. 2e, Extended Data A8/A5 |
+| **MIMIC-CXR–based RRG baselines** | [PhysioNet MIMIC-CXR](https://physionet.org/content/mimic-cxr/) — credentialing required | CheXpertPlus / MIMIC candidate report CSVs for IU-Xray baseline comparisons (not required for frozen Source Data) |
 
 Regenerating **per-report ICARE scores** (LLM `mcqa_eval` outputs) requires a separate run of the ICARE pipeline on those datasets; those trees are not stored in this repo. Frozen alignment and Source Data tables that appear in the paper are under `data/processed/results/`.
 
