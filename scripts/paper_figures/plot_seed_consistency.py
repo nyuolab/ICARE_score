@@ -748,7 +748,9 @@ def k20_unique_cluster_sizes(clustering: Path) -> Dict[int, float]:
     if summary.is_file():
         df = pd.read_csv(summary)
         return {int(r.cluster_id): float(r.n_unique) for r in df.itertuples()}
-    p = clustering / "model_seeds_all" / "clustered_questions_K20.csv"
+    p = clustering / "k_sensitivity" / "clustered_questions_K20.csv"
+    if not p.is_file():
+        p = clustering / "model_seeds_all" / "clustered_questions_K20.csv"
     df = pd.read_csv(p, usecols=["Question_Text", "cluster_id"])
     sizes = (
         df.drop_duplicates(subset=["Question_Text"])

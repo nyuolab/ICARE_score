@@ -277,9 +277,53 @@ bash scripts/reproduce.sh
 | IU clustering | `create_combined_questions.sh` → `question_embedding_and_clustering.sh` → `cluster_analysis.sh` | IU `mcqa_eval` across models/seeds | `outputs/IU_xray/_summary/question_categorization_and_analysis/` |
 | Clinical alignment | `run_radpref_paired_stats.py`, `plot_radpref_correlation.py`, `run_rexval_pairwise_alignment.py`, `run_rexval_alignment_stats.py`, `plot_rexval_correlation.py` | RadPref/ReXVal `mcqa_eval` | `outputs/radpref/`, `outputs/rexval/` |
 | Score-gap panels | `scripts/run_score_gap.py` | RadPref/ReXVal stats | `outputs/{radpref,rexval}/*_panel_triptych.csv` |
-| Clustering supp (optional) | `run_cluster_k_sensitivity.sh`, `run_seed_consistency.sh` | Combined questions, embeddings | `outputs/clustering/` |
+| Clustering supp (optional, `RUN_CLUSTERING_SUPP=1`) | `run_cluster_k_sensitivity.sh` (K-sensitivity, then Hungarian mapping), `run_seed_consistency.sh` | IU clustering output (embeddings, stored clusters, cluster names) | `outputs/clustering/{k_sensitivity,hungarian,seed_consistency}/` |
 | IU / perturbation figures | `build_iuxray_paper_csvs.py`, `plot_iuxray_quantitative.py`, `plot_bt_quantitative_results.py`, `src/plot_agreement_with_perturbation_stats.py`, `src/plot_controlled_perturbation.py` | IU baselines / perturbation eval trees | `outputs/IU_xray/plots/` |
 | Supplementary figures | `scripts/paper_figures/*.py` | `outputs/clustering/`, alignment CSVs | `outputs/figures/` |
+
+### Which steps run on any data
+
+**Need only report pairs** (ground-truth and generated reports, no clinician labels):
+
+- ICARE scoring: `mcq_generation.py`, `mcq_filtering.py`, `mcqa_evaluation.py`.
+- Question clustering: `create_combined_questions.py` → `question_embedding_and_clustering.py` → `cluster_analysis.py`, given ICARE outputs for one or more models.
+- Clustering robustness, given the clustering output above:
+  - `cluster_k_sensitivity.py`: re-clusters at other K and compares with the stored clustering.
+  - `cluster_k_hungarian.py`: maps clusters at each K to the stored K.
+  - `seed_consistency.py`: compares cluster scores across evaluation seeds; needs two or more seeds.
+- Random and controlled deletion perturbation experiments.
+
+The defaults of the clustering-robustness scripts reproduce IU-Xray. For another dataset, set:
+
+```bash
+python src/question_categorization_and_analysis/cluster_k_sensitivity.py \
+    --input-dir <clustering output dir> --output-dir outputs/clustering/exp4 \
+    --ks 10,15,20,25,30 --k-ref 20 --concepts "<cluster name>" ...
+python src/question_categorization_and_analysis/cluster_k_hungarian.py \
+    --clustering-dir outputs/clustering --k-ref 20 --ks 10,15,25,30 --models <model_name> ...
+python src/question_categorization_and_analysis/seed_consistency.py \
+    --input-dir <clustering output dir> --output-dir outputs/clustering/exp5 \
+    --eval-seeds 123,456,789 --t-crit 4.303 --concepts "<cluster name>" ...
+```
+
+- The paper's cluster results (Fig. 4, Extended Data Fig. A10–A11, Tables A6–A7) come from one fixed clustering run: KMeans on the question embeddings, then LLM cluster naming. Re-running the clustering step gives different partitions and names. When reproducing, compare the robustness conclusions (label agreement across K and seeds, which concepts change side), not exact cluster IDs or names. To reuse a stored clustering, pass its folder with `--input-dir`.
+- The paper's K=30 clustering was run on an Intel Xeon node with single-threaded, seeded K-means. K=10–25 reproduce exactly on other CPUs; K=30 can give a different partition on other hardware (e.g. AMD EPYC), so compare robustness conclusions rather than exact values.
+- Cluster names for K≠20 (Extended Data Fig. A10) come from a single LLM naming run and are provided in `resources/cluster_names/` because LLM naming is not exactly reproducible. `scripts/paper_figures/plot_k_sensitivity.py` reads them from there by default (`--names-dir`).
+- `cluster_k_hungarian.py` also needs `networkx` (`pip install networkx`), which is not in `requirements.txt`.
+- `--k-ref` must equal the K used by `question_embedding_and_clustering.py` (20 by default).
+- `--t-crit` is the 0.975 quantile of Student's t with n−1 degrees of freedom, for n evaluation seeds. It defaults to 2.776 for five seeds and is required for any other number.
+- `--concepts` lists stored cluster names to track. The IU-Xray defaults are "Lung Lobe Abnormality" and "Calcified Granuloma Location".
+- `run_cluster_k_sensitivity.sh` and `run_seed_consistency.sh` run both `--model-seeds all` and `--model-seeds 1`, which assumes the combined data has a `model_seed` column.
+- The figure scripts in `scripts/paper_figures/` lay out the IU-Xray panels (three models, K = 10–30, the two concepts above).
+
+**Need baseline metric scores** (no clinician labels): the IU-Xray quantitative bar chart and Bradley–Terry ranking (`plot_iuxray_quantitative.py`, `plot_bt_quantitative_results.py`). Paths and model names are set up for IU-Xray.
+
+**Need clinician ratings:**
+
+- ReXVal alignment: radiologist error counts (`scripts/rexval_data/`).
+- RadPref alignment: radiologist preference ratings (`scripts/radpref_data/`).
+- Score-gap panels and Extended Data figures built from either of these: `run_score_gap.py`, `plot_score_gap_triptychs.py`, `plot_extended_a2_a4.py`.
+- The RRG-Pref clinician study.
 
 **Source Data (journal bundle, optional):** after the above, `python scripts/export_source_data.py` writes `outputs/source_data/` for comparison with the Nature Communications Source Data pack.
 

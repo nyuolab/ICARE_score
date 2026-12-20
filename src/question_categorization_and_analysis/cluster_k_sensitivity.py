@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Exp 4: cluster K sensitivity (Nature Communications R2, reviewer R1-C7).
+"""Exp 4: cluster K sensitivity.
 
-Uses stored 2025 Fig. 4 embeddings. Does not call process_questions().
-Fresh KMeans for every K including 20. Fig. 4 label rule (point estimate).
+Uses the stored question embeddings from the question clustering step (Fig. 4).
+Does not call process_questions(). Fresh KMeans for every K including the stored
+K (--k-ref, default 20). Fig. 4 label rule (point estimate).
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from clinical_stats.bootstrap_utils import make_indices, percentile_ci  # noqa: E402
+from bootstrap_utils import make_indices, percentile_ci  # noqa: E402
 from question_categorization_and_analysis.cluster_analysis import (  # noqa: E402
     calculate_agreement,
 )
@@ -39,13 +40,13 @@ from question_categorization_and_analysis.question_embedding_and_clustering impo
     name_clusters_with_llama,
 )
 
-DEFAULT_FIG4 = Path(
-    "${ICARE_DATA_ROOT:-.}/RRG_evaluation/MCQ_generation/"
-    "MCQ_gen_data_our_eval_summarized_results/IU_xray/question_categorization_and_analysis"
-)
-DEFAULT_OUT = REPO_ROOT / "results" / "clustering_work" / "exp4"
+DEFAULT_FIG4 = REPO_ROOT / "outputs/IU_xray/_summary/question_categorization_and_analysis"
+DEFAULT_OUT = REPO_ROOT / "outputs" / "clustering" / "exp4"
 CONCEPT_LUNG = "Lung Lobe Abnormality"
 CONCEPT_CALC = "Calcified Granuloma Location"
+CONCEPTS: Tuple[str, ...] = (CONCEPT_LUNG, CONCEPT_CALC)
+# K of the stored clustering in --fig4-root (K used by question_embedding_and_clustering.py).
+K_REF = 20
 BOOT_SEED = 42
 KS_DEFAULT = (10, 15, 20, 25, 30)
 LABEL_COLORS = {
@@ -62,8 +63,27 @@ MODEL_SHORT = {
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Exp 4: cluster K sensitivity")
-    p.add_argument("--fig4-root", type=Path, default=DEFAULT_FIG4)
+    p.add_argument(
+        "--fig4-root",
+        "--input-dir",
+        type=Path,
+        default=DEFAULT_FIG4,
+        help="Question clustering output dir (combined_mcqa_data.csv, question_embeddings.pkl, "
+        "clustered_questions_with_names.csv, cluster_names.json, analysis/).",
+    )
     p.add_argument("--output-dir", type=Path, default=DEFAULT_OUT)
+    p.add_argument(
+        "--k-ref",
+        type=int,
+        default=K_REF,
+        help="K of the stored clustering in --fig4-root; must be one of --ks.",
+    )
+    p.add_argument(
+        "--concepts",
+        nargs="*",
+        default=list(CONCEPTS),
+        help="Stored cluster names to track across K (dataset-specific).",
+    )
     p.add_argument("--n-boot", type=int, default=2000)
     p.add_argument("--quick", action="store_true", help="200 bootstrap resamples")
     p.add_argument(
@@ -309,28 +329,28 @@ def consistency_metrics(
     cq_new: pd.DataFrame,
     k: int,
 ) -> List[dict]:
-    mat = correspondence_matrix(q_to_k20, q_to_new, 20, k)
-    best_new = {oid: int(np.argmax(mat[oid])) for oid in range(20)}
+    mat = correspondence_matrix(q_to_k20, q_to_new, K_REF, k)
+    best_new = {oid: int(np.argmax(mat[oid])) for oid in range(K_REF)}
     rows = []
     for model in sorted(scores_k20.Model.unique()):
         so = scores_k20[scores_k20.Model == model].set_index("Cluster")
         sn = scores_new[scores_new.Model == model].set_index("Cluster")
         agree = 0
-        for oid in range(20):
+        for oid in range(K_REF):
             if oid not in so.index or best_new[oid] not in sn.index:
                 continue
             if so.loc[oid, "label"] == sn.loc[best_new[oid], "label"]:
                 agree += 1
-        pct_a = 100.0 * agree / 20.0
+        pct_a = 100.0 * agree / float(K_REF)
 
-        orig_q = {oid: {q for q, o in q_to_k20.items() if int(o) == oid} for oid in range(20)}
+        orig_q = {oid: {q for q, o in q_to_k20.items() if int(o) == oid} for oid in range(K_REF)}
         mdf = cq_new[cq_new["model_name"] == model]
         orig_deltas, mapped_deltas = [], []
         dropped: List[int] = []
         # Mapped delta = instance-weighted mean over new clusters with defined delta only
         # (re-normalise). Drop orig cluster if >50% of its instances land in undefined
         # new clusters (n_gen=0, n_gt=0, or non-finite delta).
-        for oid in range(20):
+        for oid in range(K_REF):
             if oid not in so.index:
                 dropped.append(oid)
                 continue
@@ -447,7 +467,7 @@ def plot_scatter_grid(
                 color = LABEL_COLORS.get(r.label, "#333")
                 size = 20 + 70 * (r.n_gt / max(sub.n_gt.max(), 1))
                 ax.scatter(r.GEN, r.GT, s=size, c=color, alpha=0.85, edgecolors="none")
-                if k == 20:
+                if k == K_REF:
                     lab = k20_names.get(int(r.Cluster), str(int(r.Cluster))).replace(" ", "\n")
                     fs = 5
                 else:
@@ -520,7 +540,7 @@ def compare_to_stored_fig4(
 
 def run_name(mode_dir: Path, ks: Sequence[int], cq_by_k: Dict[int, pd.DataFrame]) -> None:
     for k in ks:
-        if k == 20:
+        if k == K_REF:
             continue
         reps_path = mode_dir / f"cluster_representatives_K{k}.txt"
         reps: Dict[int, List[str]] = {}
@@ -583,14 +603,14 @@ def run_one_mode(
         write_representatives(mode_dir / f"cluster_representatives_K{k}.txt", reps, sizes)
 
     # K=20 reproduction vs stored
-    lab_fresh = np.array([clusterings[20]["q2c"][q] for q in unique_questions])
+    lab_fresh = np.array([clusterings[K_REF]["q2c"][q] for q in unique_questions])
     lab_stored = np.array([q_to_stored[q] for q in unique_questions])
     ari = float(adjusted_rand_score(lab_stored, lab_fresh))
     exact = float((lab_fresh == lab_stored).mean())
-    print(f"K=20 fresh vs stored: ARI={ari} exact={exact}")
+    print(f"K={K_REF} fresh vs stored: ARI={ari} exact={exact}")
 
-    # Copy stored names for K=20 display (do not overwrite 2025 tree)
-    (mode_dir / "cluster_names_K20.json").write_text(
+    # Copy stored names for K_REF display (do not overwrite the stored tree)
+    (mode_dir / f"cluster_names_K{K_REF}.json").write_text(
         json.dumps({str(k): v for k, v in stored_names.items()}, indent=2)
     )
 
@@ -618,17 +638,17 @@ def run_one_mode(
 
         concept_rows.extend(concept_tracking(cq_k, anchor_q, scores, k, reps))
 
-        mat = correspondence_matrix(q_to_stored, q2c, 20, k)
+        mat = correspondence_matrix(q_to_stored, q2c, K_REF, k)
         np.save(mode_dir / f"correspondence_K{k}.npy", mat)
         pd.DataFrame(
             mat,
-            index=[f"orig_{i}" for i in range(20)],
+            index=[f"orig_{i}" for i in range(K_REF)],
             columns=[f"new_{i}" for i in range(k)],
         ).to_csv(mode_dir / f"correspondence_K{k}.csv")
         fig, ax = plt.subplots(figsize=(max(6, k * 0.35), 5))
         im = ax.imshow(mat, aspect="auto", vmin=0, vmax=1, cmap="viridis")
         ax.set_xlabel(f"new cluster (K={k})")
-        ax.set_ylabel("stored K=20 cluster")
+        ax.set_ylabel(f"stored K={K_REF} cluster")
         ax.set_title(f"Overlap share (unique Question_Text), K={k}")
         fig.colorbar(im, ax=ax, fraction=0.046)
         fig.tight_layout()
@@ -650,19 +670,19 @@ def run_one_mode(
             scores,
             k,
             mode_dir / f"fig4_style_K{k}",
-            name_map=stored_names if k == 20 else None,
-            use_names=(k == 20),
+            name_map=stored_names if k == K_REF else None,
+            use_names=(k == K_REF),
         )
 
-    # Recompute consistency properly now that scores_K20 exists
-    scores_k20 = all_scores[20]
+    # Recompute consistency properly now that scores_K{K_REF} exists
+    scores_k20 = all_scores[K_REF]
     cons_rows = []
     for k in ks:
         cons_rows.extend(
             consistency_metrics(
                 scores_k20,
                 all_scores[k],
-                clusterings[20]["q2c"],
+                clusterings[K_REF]["q2c"],
                 clusterings[k]["q2c"],
                 cq_by_k[k],
                 k,
@@ -682,7 +702,7 @@ def run_one_mode(
     fig4_cmp = None
     if mode == "all":
         fig4_cmp = compare_to_stored_fig4(scores_k20, fig4, mode)
-        cq20 = cq_by_k[20].copy()
+        cq20 = cq_by_k[K_REF].copy()
         cq20["cluster_name"] = cq20["cluster_id"].map(stored_names)
         gt_df = cq20[cq20.metric == "gt_reports_as_ref"]
         gen_df = cq20[cq20.metric == "gen_reports_as_ref"]
@@ -790,7 +810,7 @@ def write_top_summary(out_dir: Path, results: Dict[str, Dict], stored_names: Dic
 
     # Concepts
     lines += ["## Matched clusters for tracked concepts", ""]
-    for concept in (CONCEPT_LUNG, CONCEPT_CALC):
+    for concept in CONCEPTS:
         lines.append(f"### {concept}")
         for mode, res in results.items():
             cdf = res["concept_df"]
@@ -805,7 +825,7 @@ def write_top_summary(out_dir: Path, results: Dict[str, Dict], stored_names: Dic
                     for _, r in g.drop_duplicates("Model").iterrows()
                 )
                 lines.append(f"- K={k}: matched cluster **{cid}** (share={share:.3f}); {per_model}")
-                if int(k) != 20:
+                if int(k) != K_REF:
                     reps = g.representatives.iloc[0]
                     if isinstance(reps, str) and reps:
                         lines.append(f"  - representatives: {reps}")
@@ -836,12 +856,17 @@ def write_top_summary(out_dir: Path, results: Dict[str, Dict], stored_names: Dic
 
 
 def main() -> None:
+    global K_REF, CONCEPTS
     args = _parse_args()
     n_boot = 200 if args.quick else args.n_boot
     ks = tuple(int(x) for x in args.ks.split(","))
     mode = args.model_seeds
     if mode not in {"all", "1"}:
         raise SystemExit("--model-seeds must be 'all' or '1'")
+    K_REF = args.k_ref
+    CONCEPTS = tuple(args.concepts)
+    if K_REF not in ks:
+        raise SystemExit(f"--k-ref {K_REF} must be one of --ks {ks}")
 
     fig4 = args.fig4_root
     out_dir = args.output_dir
@@ -865,8 +890,7 @@ def main() -> None:
         .to_dict()
     )
     anchor_q = {
-        CONCEPT_LUNG: set(cq_named.loc[cq_named.cluster_name == CONCEPT_LUNG, "Question_Text"].unique()),
-        CONCEPT_CALC: set(cq_named.loc[cq_named.cluster_name == CONCEPT_CALC, "Question_Text"].unique()),
+        c: set(cq_named.loc[cq_named.cluster_name == c, "Question_Text"].unique()) for c in CONCEPTS
     }
 
     mode_dir = out_dir / ("model_seeds_all" if mode == "all" else "model_seed_1")

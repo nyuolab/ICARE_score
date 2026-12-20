@@ -45,7 +45,8 @@ fi
 
 echo "=== Stage 2: IU question clustering (combine → embed/cluster → analysis) ==="
 if [[ -f "${QCAT}/clustered_questions.csv" ]] && [[ -f "${QCAT}/cluster_names.json" ]]; then
-  echo "using existing IU clustering at ${QCAT} (set RUN_IU_CLUSTERING=1 to re-run)."
+  echo "using existing IU clustering in folder: $(cd "${QCAT}" && pwd -P)"
+  echo "  (cluster_names.json modified $(date -r "${QCAT}/cluster_names.json" '+%Y-%m-%d'); set RUN_IU_CLUSTERING=1 to re-run)"
 elif [[ "${RUN_IU_CLUSTERING:-0}" == "1" ]]; then
   skip_if_missing "${QCAT}/combined_mcqa_data.csv" "IU clustering combine step" \
     bash scripts/iuxray_data/question_categorization_and_analysis/create_combined_questions.sh
@@ -73,12 +74,14 @@ echo "=== Stage 4: Score-gap panels ==="
 skip_if_missing "$RADPREF_MCQA_GT" "score-gap triptych inputs" \
   "$PYTHON" scripts/run_score_gap.py
 
-echo "=== Stage 5: K-sensitivity / seed-consistency (compute; optional, LLM for new cluster names) ==="
+echo "=== Stage 5: K-sensitivity (+ Hungarian mapping) / seed-consistency (no LLM; reads Stage 2 output) ==="
 if [[ "${RUN_CLUSTERING_SUPP:-0}" == "1" ]]; then
-  bash scripts/iuxray_data/question_categorization_and_analysis/run_cluster_k_sensitivity.sh
-  bash scripts/iuxray_data/question_categorization_and_analysis/run_seed_consistency.sh
+  skip_if_missing "${QCAT}/question_embeddings.pkl" "K-sensitivity + Hungarian mapping" \
+    bash scripts/iuxray_data/question_categorization_and_analysis/run_cluster_k_sensitivity.sh
+  skip_if_missing "${QCAT}/clustered_questions_with_names.csv" "seed consistency" \
+    bash scripts/iuxray_data/question_categorization_and_analysis/run_seed_consistency.sh
 else
-  echo "skipped: set RUN_CLUSTERING_SUPP=1 to recompute Exp 4/5 (may call LLM for cluster names)."
+  echo "skipped: set RUN_CLUSTERING_SUPP=1 to recompute K-sensitivity / seed consistency (several CPU hours)."
 fi
 
 echo "=== Stage 6: IU paper CSVs + quantitative plots ==="

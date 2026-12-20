@@ -4,8 +4,8 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=06:00:00
-#SBATCH -o results/clustering_work/exp4/logs/%x_%j.out
-#SBATCH -e results/clustering_work/exp4/logs/%x_%j.err
+#SBATCH -o outputs/clustering/exp4/logs/%x_%j.out
+#SBATCH -e outputs/clustering/exp4/logs/%x_%j.err
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #
@@ -21,7 +21,7 @@ else
   ORIG_DIR="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 fi
 cd "$ORIG_DIR"
-mkdir -p results/clustering_work/exp4/logs
+mkdir -p outputs/clustering/exp4/logs
 
 if [ -f ".env" ]; then
     echo "Loading environment variables from .env file..."
@@ -52,4 +52,9 @@ echo "=== Exp4 model_seeds=all ==="
 "$PY_BIN" src/question_categorization_and_analysis/cluster_k_sensitivity.py --model-seeds all "${EXTRA[@]}"
 echo "=== Exp4 model_seeds=1 ==="
 "$PY_BIN" src/question_categorization_and_analysis/cluster_k_sensitivity.py --model-seeds 1 "${EXTRA[@]}"
+# Primary mode (model_seeds_all) is what the K-sensitivity figure and the Hungarian step read.
+mkdir -p outputs/clustering/k_sensitivity
+cp -r outputs/clustering/exp4/model_seeds_all/. outputs/clustering/k_sensitivity/
+echo "=== Hungarian mapping of each K to the stored K ==="
+"$PY_BIN" src/question_categorization_and_analysis/cluster_k_hungarian.py
 echo "Exp4 launcher done"

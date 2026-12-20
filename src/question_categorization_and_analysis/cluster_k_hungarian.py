@@ -29,7 +29,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from question_categorization_and_analysis.cluster_results_utils import (  # noqa: E402
-    MODEL_ORDER,
+    MODEL_ORDER as DEFAULT_MODEL_ORDER,
     all_concept_match_info,
     display,
     load_names,
@@ -39,8 +39,10 @@ from question_categorization_and_analysis.cluster_results_utils import (  # noqa
 
 K20 = 20
 KS_OTHER = (10, 15, 25, 30)
+ALL_KS = tuple(sorted((K20,) + KS_OTHER))
+MODEL_ORDER = list(DEFAULT_MODEL_ORDER)
 CLUSTERING_REL = Path("outputs/clustering")
-OUT_REL = Path("outputs/IU_xray/question_categorization/hungarian")
+OUT_REL = Path("outputs/clustering/hungarian")
 TABLE_D_REL = Path("results/clustering_work/final/SuppTableD_concept_consistency_by_K.csv")
 M_REQUIRED = 1_000_000_000.0
 
@@ -250,10 +252,8 @@ def cell_side(
     return side_label(float(r.GT), float(r.GEN)), flags_from_row(r), float(r.GT), float(r.GEN)
 
 
-def run(repo: Path) -> None:
-    clustering = repo / CLUSTERING_REL
+def run(repo: Path, clustering: Path, out: Path) -> None:
     ms = clustering / "k_sensitivity"
-    out = repo / OUT_REL
     rev = repo / "results/clustering_work"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -276,11 +276,11 @@ def run(repo: Path) -> None:
                 "Stop — do not improvise."
             )
 
-    names20 = load_names(clustering, 20)
+    names20 = load_names(clustering, K20)
     if len(names20) < K20:
         raise SystemExit(f"K=20 names incomplete ({len(names20)}); stop.")
 
-    map20 = load_unique_cluster_map(ms / "clustered_questions_K20.csv")
+    map20 = load_unique_cluster_map(ms / f"clustered_questions_K{K20}.csv")
     ids20 = sorted(map20.keys())
     if ids20 != list(range(K20)):
         raise SystemExit(f"K20 cluster ids unexpected: {ids20}")
@@ -424,7 +424,7 @@ def run(repo: Path) -> None:
         cname = names20.get(oid, str(oid))
         for model in MODEL_ORDER:
             side20, _, _, _ = cell_side(scores_by_k[K20], model, oid)
-            for k in (10, 15, 20, 25, 30):
+            for k in ALL_KS:
                 info = concept_k_info[oid][k]
                 main = int(info["main_id"])
                 side, fl, gt, gen = cell_side(scores_by_k[k], model, main)
@@ -482,7 +482,7 @@ def run(repo: Path) -> None:
         row = {"concept_id": oid, "concept_name": names20.get(oid, str(oid))}
         for model in MODEL_ORDER:
             md = display(model)
-            for k in (10, 15, 20, 25, 30):
+            for k in ALL_KS:
                 sub = long_df[
                     (long_df.concept_id == oid)
                     & (long_df.model_raw == model)
@@ -504,7 +504,7 @@ def run(repo: Path) -> None:
     agree = {"concept_id": "", "concept_name": "% same side as K=20"}
     for model in MODEL_ORDER:
         md = display(model)
-        for k in (10, 15, 20, 25, 30):
+        for k in ALL_KS:
             sub = long_df[(long_df.model_raw == model) & (long_df.K == k)]
             n_same = int((sub.side == sub.side_at_K20).sum())
             agree[f"{md} | K={k}"] = f"{100.0 * n_same / K20:.0f}%"
@@ -528,7 +528,7 @@ def run(repo: Path) -> None:
     header = (
         "| ID | Concept | "
         + " | ".join(
-            f"{display(m)}@{k}" for m in MODEL_ORDER for k in (10, 15, 20, 25, 30)
+            f"{display(m)}@{k}" for m in MODEL_ORDER for k in ALL_KS
         )
         + " |"
     )
@@ -536,7 +536,7 @@ def run(repo: Path) -> None:
     for oid in range(K20):
         cells = [str(oid), names20.get(oid, str(oid))]
         for model in MODEL_ORDER:
-            for k in (10, 15, 20, 25, 30):
+            for k in ALL_KS:
                 r = long_df[
                     (long_df.concept_id == oid)
                     & (long_df.model_raw == model)
@@ -547,7 +547,7 @@ def run(repo: Path) -> None:
     sum_cells = ["", "% same side as K=20"]
     for model in MODEL_ORDER:
         mdn = display(model)
-        for k in (10, 15, 20, 25, 30):
+        for k in ALL_KS:
             sum_cells.append(str(agree[f"{mdn} | K={k}"]))
     md_lines.append("| " + " | ".join(sum_cells) + " |")
 
@@ -561,7 +561,7 @@ def run(repo: Path) -> None:
         )
         md_lines.append("|---|---:|---|---:|---|---:|---:|---|---:|---|")
         for model in MODEL_ORDER:
-            for k in (10, 15, 20, 25, 30):
+            for k in ALL_KS:
                 r = long_df[
                     (long_df.concept_id == oid)
                     & (long_df.model_raw == model)
@@ -606,7 +606,7 @@ def run(repo: Path) -> None:
             oid = int(tr.concept_id)
             for model in MODEL_ORDER:
                 mdn = display(model)
-                for k in (10, 15, 20, 25, 30):
+                for k in ALL_KS:
                     col = f"{mdn} | K={k}"
                     if col not in tr.index:
                         continue
@@ -669,7 +669,7 @@ def run(repo: Path) -> None:
                 mdn
                 + ": "
                 + ", ".join(
-                    f"K{kk}={agree[f'{mdn} | K={kk}']}" for kk in (10, 15, 20, 25, 30)
+                    f"K{kk}={agree[f'{mdn} | K={kk}']}" for kk in ALL_KS
                 )
             )
         flow_ok = all(bool(v.get("match")) for v in flow_checks.values())
@@ -717,7 +717,7 @@ def run(repo: Path) -> None:
         "input_paths": {
             "clustered_questions": str(ms / "clustered_questions_K{K}.csv"),
             "scores": str(ms / "scores_K{K}.csv"),
-            "names": str(ms / "cluster_names_K20.json"),
+            "names": str(ms / f"cluster_names_K{K20}.json"),
             "table_d": str(table_d_path),
         },
         "flow_cross_check": flow_checks,
@@ -745,14 +745,46 @@ def run(repo: Path) -> None:
     print("PCT_SAME_SIDE:")
     for model in MODEL_ORDER:
         mdn = display(model)
-        print(" ", mdn, {kk: agree[f"{mdn} | K={kk}"] for kk in (10, 15, 20, 25, 30)})
+        print(" ", mdn, {kk: agree[f"{mdn} | K={kk}"] for kk in ALL_KS})
 
 
 def main() -> None:
+    global K20, KS_OTHER, ALL_KS, MODEL_ORDER
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", type=Path, default=REPO)
+    p.add_argument(
+        "--clustering-dir",
+        type=Path,
+        default=None,
+        help="Dir with k_sensitivity/ (default: <repo>/outputs/clustering).",
+    )
+    p.add_argument(
+        "--output-dir", type=Path, default=None, help="Default: <repo>/outputs/clustering/hungarian."
+    )
+    p.add_argument("--k-ref", type=int, default=K20, help="K of the reference clustering.")
+    p.add_argument(
+        "--ks",
+        type=str,
+        default=",".join(str(k) for k in KS_OTHER),
+        help="Comma-separated K values to map to --k-ref.",
+    )
+    p.add_argument(
+        "--models",
+        nargs="+",
+        default=list(DEFAULT_MODEL_ORDER),
+        help="model_name values, in table order.",
+    )
     args = p.parse_args()
-    run(args.repo.resolve())
+    K20 = args.k_ref
+    KS_OTHER = tuple(int(x) for x in args.ks.split(","))
+    ALL_KS = tuple(sorted((K20,) + KS_OTHER))
+    MODEL_ORDER = list(args.models)
+    repo = args.repo.resolve()
+    run(
+        repo,
+        (args.clustering_dir or repo / CLUSTERING_REL).resolve(),
+        (args.output_dir or repo / OUT_REL).resolve(),
+    )
 
 
 if __name__ == "__main__":

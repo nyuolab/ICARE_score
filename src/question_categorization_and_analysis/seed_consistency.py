@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exp 5: eval-seed consistency (Nature Communications R2, reviewer R4).
+"""Exp 5: eval-seed consistency.
 
-Stored K=20 labels/names only. No re-clustering / embedding / LLM.
+Stored cluster labels/names only (K=20 for IU-Xray). No re-clustering / embedding / LLM.
 Unit of comparison = eval_seed. Labels follow Fig. 4 (GT vs GEN diagonal).
 """
 from __future__ import annotations
@@ -25,18 +25,19 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from clinical_stats.bootstrap_utils import make_indices, percentile_ci  # noqa: E402
+from bootstrap_utils import make_indices, percentile_ci  # noqa: E402
 
-DEFAULT_FIG4 = Path(
-    "${ICARE_DATA_ROOT:-.}/RRG_evaluation/MCQ_generation/"
-    "MCQ_gen_data_our_eval_summarized_results/IU_xray/question_categorization_and_analysis"
-)
-DEFAULT_OUT = REPO_ROOT / "results" / "clustering_work" / "exp5"
-EVAL_SEEDS = (123, 456, 789, 202, 101)
+DEFAULT_FIG4 = REPO_ROOT / "outputs/IU_xray/_summary/question_categorization_and_analysis"
+DEFAULT_OUT = REPO_ROOT / "outputs" / "clustering" / "exp5"
+EVAL_SEEDS: Tuple[int, ...] = (123, 456, 789, 202, 101)
 BOOT_SEED = 42
 T_CRIT = 2.776  # t_{0.975, df=4}
 CONCEPT_LUNG = "Lung Lobe Abnormality"
 CONCEPT_CALC = "Calcified Granuloma Location"
+CONCEPTS: Tuple[str, ...] = (CONCEPT_LUNG, CONCEPT_CALC)
+# IU-Xray reference counts recorded in mode_meta.json next to the computed overlap.
+EXPECTED_INTERSECTION = 9569
+TOTAL_UNIQUE_QUESTIONS = 78708
 LABEL_COLORS = {
     "omission-dominated": "#d62728",
     "hallucination-dominated": "#1f77b4",
@@ -51,8 +52,35 @@ MODEL_SHORT = {
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Exp 5: seed consistency")
-    p.add_argument("--fig4-root", type=Path, default=DEFAULT_FIG4)
+    p.add_argument(
+        "--fig4-root",
+        "--input-dir",
+        type=Path,
+        default=DEFAULT_FIG4,
+        help="Question clustering output dir (clustered_questions_with_names.csv, cluster_names.json).",
+    )
     p.add_argument("--output-dir", type=Path, default=DEFAULT_OUT)
+    p.add_argument(
+        "--eval-seeds",
+        type=str,
+        default=",".join(str(s) for s in EVAL_SEEDS),
+        help="Comma-separated eval seeds present in the eval_seed column.",
+    )
+    p.add_argument(
+        "--t-crit",
+        type=float,
+        default=None,
+        help="t_{0.975, n_seeds-1} for the across-seed interval; defaults to 2.776 "
+        "(5 seeds) and is required for any other number of seeds.",
+    )
+    p.add_argument(
+        "--concepts",
+        nargs="*",
+        default=list(CONCEPTS),
+        help="Stored cluster names to track across seeds (dataset-specific).",
+    )
+    p.add_argument("--expected-intersection", type=int, default=EXPECTED_INTERSECTION)
+    p.add_argument("--total-unique-questions", type=int, default=TOTAL_UNIQUE_QUESTIONS)
     p.add_argument("--n-boot", type=int, default=2000)
     p.add_argument("--quick", action="store_true", help="200 bootstrap resamples")
     p.add_argument(
@@ -211,6 +239,14 @@ def label_consistency(summary: pd.DataFrame) -> pd.DataFrame:
         pct_all, w_all = _pct(g)
         g_ok = g[~g["any_low_n"]]
         pct_ex, w_ex = _pct(g_ok)
+        concept_same = {
+            f"{c.replace(' ', '_')}_same": int(
+                g.loc[g.cluster_name == c, "same_label_all_seeds"].iloc[0]
+            )
+            if (g.cluster_name == c).any()
+            else None
+            for c in CONCEPTS
+        }
         rows.append(
             {
                 "Model": model,
@@ -226,16 +262,7 @@ def label_consistency(summary: pd.DataFrame) -> pd.DataFrame:
                 "median_GEN_sd": float(g["GEN_sd"].median()),
                 "max_GEN_sd": float(g["GEN_sd"].max()),
                 "sd_of_cluster_delta_means": float(g["delta_mean"].std(ddof=1)),
-                "Lung_Lobe_Abnormality_same": int(
-                    g.loc[g.cluster_name == CONCEPT_LUNG, "same_label_all_seeds"].iloc[0]
-                )
-                if (g.cluster_name == CONCEPT_LUNG).any()
-                else None,
-                "Calcified_Granuloma_Location_same": int(
-                    g.loc[g.cluster_name == CONCEPT_CALC, "same_label_all_seeds"].iloc[0]
-                )
-                if (g.cluster_name == CONCEPT_CALC).any()
-                else None,
+                **concept_same,
             }
         )
     return pd.DataFrame(rows)
@@ -244,7 +271,7 @@ def label_consistency(summary: pd.DataFrame) -> pd.DataFrame:
 def concept_summary(scores: pd.DataFrame, summary: pd.DataFrame, name_map: Dict[int, str]) -> pd.DataFrame:
     rows = []
     id_by_name = {v: k for k, v in name_map.items()}
-    for concept in (CONCEPT_LUNG, CONCEPT_CALC):
+    for concept in CONCEPTS:
         cid = id_by_name.get(concept)
         if cid is None:
             continue
@@ -406,8 +433,8 @@ def question_overlap(cq: pd.DataFrame) -> Dict:
         "unique_per_eval_seed": {es: len(sets[es]) for es in EVAL_SEEDS},
         "intersection_all_5": len(inter),
         "union_all_5": len(set.union(*sets.values())),
-        "expected_intersection": 9569,
-        "total_unique_questions": 78708,
+        "expected_intersection": EXPECTED_INTERSECTION,
+        "total_unique_questions": TOTAL_UNIQUE_QUESTIONS,
     }
 
 
@@ -728,11 +755,22 @@ def write_top_summary(base: Path, metas: Dict[str, Dict]) -> None:
 
 
 def main() -> None:
+    global EVAL_SEEDS, T_CRIT, CONCEPTS, EXPECTED_INTERSECTION, TOTAL_UNIQUE_QUESTIONS
     args = _parse_args()
     n_boot = 200 if args.quick else args.n_boot
     mode = args.model_seeds
     if mode not in {"all", "1"}:
         raise SystemExit("--model-seeds must be 'all' or '1'")
+    EVAL_SEEDS = tuple(int(x) for x in args.eval_seeds.split(","))
+    if args.t_crit is not None:
+        T_CRIT = args.t_crit
+    elif len(EVAL_SEEDS) != 5:
+        raise SystemExit(
+            f"{len(EVAL_SEEDS)} eval seeds: pass --t-crit (t_0.975 with df={len(EVAL_SEEDS) - 1})."
+        )
+    CONCEPTS = tuple(args.concepts)
+    EXPECTED_INTERSECTION = args.expected_intersection
+    TOTAL_UNIQUE_QUESTIONS = args.total_unique_questions
 
     fig4 = args.fig4_root
     base = args.output_dir
@@ -759,8 +797,8 @@ def main() -> None:
             "label_consistency": [],
             "jaccard_summary": [],
             "concepts": [],
-            "overlap": {"intersection_all_5": "pending", "total_unique_questions": 78708,
-                        "expected_intersection": 9569, "unique_per_eval_seed": {}},
+            "overlap": {"intersection_all_5": "pending", "total_unique_questions": TOTAL_UNIQUE_QUESTIONS,
+                        "expected_intersection": EXPECTED_INTERSECTION, "unique_per_eval_seed": {}},
         }})
 
     print("Exp 5 done →", out)

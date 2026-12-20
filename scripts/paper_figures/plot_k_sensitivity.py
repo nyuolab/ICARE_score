@@ -98,9 +98,16 @@ def display(model: str) -> str:
     return MODEL_DISPLAY_NAMES.get(model, model)
 
 
+# Saved LLM names for K != 20 clusters (LLM naming is not exactly reproducible).
+NAMES_DIR: Optional[Path] = None
+
+
 def load_names(clustering: Path, k: int) -> Dict[int, str]:
     """Load cluster_names_K{k}.json if present (K=20 always; others when named)."""
-    for base in (clustering / "k_sensitivity", clustering / "model_seeds_all", clustering):
+    bases = [clustering / "k_sensitivity", clustering / "model_seeds_all", clustering]
+    if k != 20 and NAMES_DIR is not None:
+        bases.insert(0, NAMES_DIR)
+    for base in bases:
         p = base / f"cluster_names_K{k}.json"
         if p.is_file():
             raw = json.loads(p.read_text())
@@ -748,7 +755,9 @@ def k20_unique_cluster_sizes(clustering: Path) -> Dict[int, float]:
     if summary.is_file():
         df = pd.read_csv(summary)
         return {int(r.cluster_id): float(r.n_unique) for r in df.itertuples()}
-    p = clustering / "model_seeds_all" / "clustered_questions_K20.csv"
+    p = clustering / "k_sensitivity" / "clustered_questions_K20.csv"
+    if not p.is_file():
+        p = clustering / "model_seeds_all" / "clustered_questions_K20.csv"
     df = pd.read_csv(p, usecols=["Question_Text", "cluster_id"])
     sizes = (
         df.drop_duplicates(subset=["Question_Text"])
@@ -1546,8 +1555,20 @@ def main() -> int:
         default=None,
         help="Frozen clustering inputs (default: outputs/clustering)",
     )
+    ap.add_argument(
+        "--names-dir",
+        type=Path,
+        default=None,
+        help="cluster_names_K{K}.json for K != 20 (default: resources/cluster_names); "
+        "pass an empty string to use only names under --clustering-root",
+    )
     args = ap.parse_args()
+    global NAMES_DIR
     root: Path = args.root
+    if args.names_dir is None:
+        NAMES_DIR = root / "resources/cluster_names"
+    elif str(args.names_dir) not in ("", "."):
+        NAMES_DIR = args.names_dir
     out: Path = args.out or (root / "outputs/figures/k_sensitivity")
     clustering: Path = args.clustering_root or (root / "outputs/clustering")
     exp5 = clustering
