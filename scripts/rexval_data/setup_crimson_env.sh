@@ -8,7 +8,7 @@
 
 set -eo pipefail
 
-CRIMSON_DIR="/gpfs/data/oermannlab/users/rd3571/CRIMSON"
+CRIMSON_DIR="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/CRIMSON"
 ENV_NAME="crimson"
 
 source ~/.bashrc
@@ -29,14 +29,14 @@ conda activate "${ENV_NAME}"
 # Clear PYTHONPATH to prevent base conda's Python 3.8 site-packages
 # from contaminating the new Python 3.12 environment.
 unset PYTHONPATH
-/gpfs/data/oermannlab/users/rd3571/.conda/envs/${ENV_NAME}/bin/python -m pip install --upgrade pip
+${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/.conda/envs/${ENV_NAME}/bin/python -m pip install --upgrade pip
 
 echo ""
 echo ">>> Installing CRIMSON from source..."
 cd "${CRIMSON_DIR}"
 # Non-editable install: copies the package into site-packages so Python
 # finds it correctly even when the repo root is on sys.path.
-/gpfs/data/oermannlab/users/rd3571/.conda/envs/${ENV_NAME}/bin/python -m pip install .
+${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/.conda/envs/${ENV_NAME}/bin/python -m pip install .
 
 echo ""
 echo "============================================="

@@ -6,7 +6,7 @@
 #SBATCH --mem=128G
 #SBATCH --time=40:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 
 # =============================================================================
 # Run ICARE on the RadPref preference dataset (100 cases × 2 candidates).
@@ -45,7 +45,7 @@ conda activate rrg-eval-clean
 # -----------------------------------------------------------------------------
 EVAL_SEED="${EVAL_SEED:-123}"
 NUM_QUESTIONS="${NUM_QUESTIONS:-60}"
-BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-/gpfs/data/oermannlab/users/rd3571}"
+BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}}"
 
 RAW_INPUT_JSON="${RAW_INPUT_JSON:-${BASE_DATA_PATH}/CRIMSON/RadPref/preference_data.json}"
 NORMALIZED_INPUT_CSV="${NORMALIZED_INPUT_CSV:-${BASE_DATA_PATH}/cxr_report_datasets/radpref/radpref_icare.csv}"

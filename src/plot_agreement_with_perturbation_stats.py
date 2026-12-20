@@ -3,6 +3,27 @@ import matplotlib.pyplot as plt
 import glob
 import os
 import argparse
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def processed_csv_dir(
+    base_dir: str, perturbation_type: str, model_seed: int, eval_seed: int, dataset: str
+) -> str:
+    path = os.path.join(base_dir, f"plots/perturbation_{perturbation_type}_level")
+    if dataset == "iuxray":
+        path = os.path.join(path, f"model_seed_{model_seed}", f"eval_seed_{eval_seed}")
+    return path
+
+
+def figure_output_dir(
+    perturbation_type: str, model_seed: int, eval_seed: int, dataset: str
+) -> str:
+    path = REPO_ROOT / "outputs" / "IU_xray" / "plots" / f"perturbation_{perturbation_type}_level"
+    if dataset == "iuxray":
+        path = path / f"model_seed_{model_seed}" / f"eval_seed_{eval_seed}"
+    return str(path)
 
 def read_agreement_data(file_path):
     """
@@ -394,16 +415,17 @@ def main():
                         'gen_ques_report': gen_report_data
                     }
         
-        output_path = os.path.join(base_dir, f"plots/perturbation_{perturbation_type}_level")
-        if dataset == 'iuxray':
-            output_path = os.path.join(output_path, f"model_seed_{model_seed}", f"eval_seed_{eval_seed}")
-            
-        # Create all plots
-        create_separate_plots(data_dict, output_dir=output_path)
-        create_combined_plot(data_dict, output_dir=output_path)
-        create_separate_report_level_plots(data_dict, output_dir=output_path)
-        create_combined_report_level_plot(data_dict, output_dir=output_path)
-        save_plot_data_csv(data_dict, perturbation_type, output_dir=output_path, dataset=dataset)
+        csv_dir = processed_csv_dir(base_dir, perturbation_type, model_seed, eval_seed, dataset)
+        fig_dir = figure_output_dir(perturbation_type, model_seed, eval_seed, dataset)
+        os.makedirs(fig_dir, exist_ok=True)
+
+        create_separate_plots(data_dict, output_dir=fig_dir)
+        create_combined_plot(data_dict, output_dir=fig_dir)
+        create_separate_report_level_plots(data_dict, output_dir=fig_dir)
+        create_combined_report_level_plot(data_dict, output_dir=fig_dir)
+        save_plot_data_csv(
+            data_dict, perturbation_type, output_dir=csv_dir, dataset=dataset
+        )
 
 if __name__ == "__main__":
     main() 

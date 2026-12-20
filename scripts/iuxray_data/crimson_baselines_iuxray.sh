@@ -6,10 +6,10 @@
 #SBATCH --mem=64G
 #SBATCH --time=40:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-2
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray/baselines/logs/crimson-%A_%a.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray/baselines/logs/crimson-%A_%a.err
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/IU_xray/baselines/logs/crimson-%A_%a.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/IU_xray/baselines/logs/crimson-%A_%a.err
 
 # =============================================================================
 # Run CRIMSON metric on IU-Xray (all 3 models) at model seed 1 as a baseline.
@@ -24,8 +24,8 @@
 
 set -eo pipefail
 
-CRIMSON_DIR="/gpfs/data/oermannlab/users/rd3571/CRIMSON"
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
+CRIMSON_DIR="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/CRIMSON"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     echo "Loading environment variables from .env file..."
@@ -37,7 +37,7 @@ else
     echo "Warning: .env file not found. Falling back to default base path."
 fi
 
-BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-/gpfs/data/oermannlab/users/rd3571}"
+BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}}"
 MODEL_SEED=1
 BATCH_SIZE="${BATCH_SIZE:-8}"   # HuggingFace forward-pass batch size
 

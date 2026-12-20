@@ -8,7 +8,7 @@
 #SBATCH --job-name ctrl_perturb_green
 #SBATCH --output logs/ctrl_perturb_green_%A_%a.log
 #SBATCH --mail-type END,FAIL
-#SBATCH --mail-user rd3571@nyu.edu
+#SBATCH --mail-user ${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-14   # 15 tasks: 3 conditions × 5 rates
 
 # =============================================================================
@@ -28,7 +28,7 @@ set -eo pipefail
 
 mkdir -p logs
 
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     set -a; source "${SCRIPT_ROOT}/.env"; set +a

@@ -23,7 +23,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 # ── Config ────────────────────────────────────────────────────────────────────
-SCRIPT_ROOT = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_ROOT = REPO_ROOT
 LAYOUT = "2x4"   # "2x4" or "1x8"
 
 MODEL = "maira-2"

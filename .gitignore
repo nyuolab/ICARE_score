@@ -28,3 +28,33 @@ logs/
 .DS_Store
 Thumbs.db
 
+
+# Local clustering reruns (frozen tables live under data/processed/clustering/)
+results/clustering_work/
+results/clustering_work/**/clustered_questions_K*.csv
+results/clustering_work/**/clustered_questions_with_names_K*.csv
+results/clustering_work/**/scores_*.csv
+results/clustering_work/**/correspondence_K*.csv
+results/clustering_work/**/*.npy
+results/clustering_work/**/concept_tracking.csv
+results/clustering_work/**/consistency_by_K.csv
+results/clustering_work/**/correspondence_summary.csv
+results/clustering_work/**/scores_by_eval_seed.csv
+results/clustering_work/**/across_seed_summary.csv
+results/clustering_work/**/label_consistency.csv
+results/clustering_work/**/instance_counts.csv
+results/clustering_work/**/report_jaccard.csv
+results/clustering_work/**/question_overlap.csv
+results/clustering_work/**/_gate/
+results/clustering_work/**/logs/
+results/clustering_work/**/naming_K*/
+
+# Exp4/5 mode subdirs — keep summaries/figures; ignore large tables/assignments
+results/clustering_work/**/model_seeds_all/**/*.csv
+results/clustering_work/**/model_seed_1/**/*.csv
+results/clustering_work/**/model_seeds_all/**/*.npy
+results/clustering_work/**/model_seed_1/**/*.npy
+results/clustering_work/**/model_seeds_all/**/clustered_questions*.csv
+results/clustering_work/**/model_seed_1/**/clustered_questions*.csv
+outputs/source_data/
+data/processed/

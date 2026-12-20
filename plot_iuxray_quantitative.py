@@ -1,5 +1,6 @@
 import glob
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -9,7 +10,8 @@ from scipy.optimize import minimize
 from scipy.special import logsumexp
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-BASE    = "/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray"
+_BASE_ROOT = os.environ.get("ICARE_DATA_ROOT", str(Path(__file__).resolve().parent))
+BASE    = f"{_BASE_ROOT}/outputs/IU_xray"
 OUT_DIR = Path(BASE) / "plots"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

@@ -7,7 +7,8 @@ import seaborn as sns
 # =========================================================
 # CONFIG
 # =========================================================
-OUT_DIR  = Path("/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/IU_xray/plots")
+REPO_ROOT = Path(__file__).resolve().parent
+OUT_DIR = REPO_ROOT / "outputs/IU_xray/plots"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = OUT_DIR / "iuxray_bt_results.csv"
 

@@ -6,7 +6,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=4:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
 #SBATCH --array=0-2
 
 # =============================================================================
@@ -14,15 +14,15 @@
 # Array tasks 0-2 run all 3 models in parallel.
 #
 # Usage:
-#   cd /gpfs/data/oermannlab/users/rd3571/ICARE_score
+#   cd ${ICARE_REPO_ROOT:-$(pwd)}
 #   mkdir -p outputs/IU_xray/baselines/logs
 #   sbatch scripts/iuxray_data/alignscore_eval_baselines.sh
 # =============================================================================
 
 set -eo pipefail
 
-SCRIPT_ROOT="/gpfs/data/oermannlab/users/rd3571/ICARE_score"
-CKPT_PATH="/gpfs/data/oermannlab/users/rd3571/AlignScore-base.ckpt"
+SCRIPT_ROOT="${ICARE_REPO_ROOT:-$(pwd)}"
+CKPT_PATH="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/AlignScore-base.ckpt"
 
 if [ -f "${SCRIPT_ROOT}/.env" ]; then
     set -a
@@ -33,7 +33,7 @@ else
     echo "Warning: .env not found. Falling back to default base path."
 fi
 
-BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-/gpfs/data/oermannlab/users/rd3571}"
+BASE_DATA_PATH="${RRGEVAL_BASE_DATA_PATH:-${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}}"
 MODEL_SEED=1
 
 # -----------------------------------------------------------------------------

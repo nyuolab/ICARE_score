@@ -27,6 +27,11 @@ def make_llama_request(
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json"
         }
+    elif Config.API_AUTH_HEADER_TYPE == "api-key":
+        headers = {
+            "api-key": api_key,
+            "Content-Type": "application/json"
+        }
     else:
         headers = {
             "apiKey": api_key,

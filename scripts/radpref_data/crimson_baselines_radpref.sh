@@ -6,9 +6,9 @@
 #SBATCH --mem=64G
 #SBATCH --time=30:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=rd3571@nyu.edu
-#SBATCH --output=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/logs/%x-%j.out
-#SBATCH --error=/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines/logs/%x-%j.err
+#SBATCH --mail-user=${SLURM_MAIL_USER:-you@example.com}
+#SBATCH --output=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/logs/%x-%j.out
+#SBATCH --error=${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines/logs/%x-%j.err
 
 # =============================================================================
 # Run CRIMSON metric on RadPref preference dataset (100 cases × 2 candidates)
@@ -19,14 +19,14 @@
 # generated_report against the ground_truth_report independently.
 #
 # Usage (from any directory):
-#   sbatch /gpfs/data/oermannlab/users/rd3571/ICARE_score/scripts/radpref_data/crimson_baselines_radpref.sh
+#   sbatch ${ICARE_REPO_ROOT:-$(pwd)}/scripts/radpref_data/crimson_baselines_radpref.sh
 # =============================================================================
 
 set -eo pipefail
 
-CRIMSON_DIR="/gpfs/data/oermannlab/users/rd3571/CRIMSON"
-RADPREF_CSV="/gpfs/data/oermannlab/users/rd3571/cxr_report_datasets/radpref/radpref_icare.csv"
-RESULTS_DIR="/gpfs/data/oermannlab/users/rd3571/ICARE_score/outputs/radpref/baselines"
+CRIMSON_DIR="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/CRIMSON"
+RADPREF_CSV="${ICARE_DATA_ROOT:-${ICARE_REPO_ROOT:-$(pwd)}}/cxr_report_datasets/radpref/radpref_icare.csv"
+RESULTS_DIR="${ICARE_REPO_ROOT:-$(pwd)}/outputs/radpref/baselines"
 OUTPUT_JSON="${RESULTS_DIR}/crimson_results.json"
 LOGS_DIR="${RESULTS_DIR}/logs"
 BATCH_SIZE="${BATCH_SIZE:-8}"   # HuggingFace forward-pass batch size
