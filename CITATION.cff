@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 title: "Clinically Grounded Agent-based Report Evaluation: An Interpretable Metric for Radiology Report Generation"
 message: "If you use this software, please cite our article."
+version: 1.0.0
+repository-code: "https://github.com/nyuolab/ICARE_score"
 authors:
   - family-names: "Dua"
     given-names: "Radhika"
@@ -29,5 +31,4 @@ preferred-citation:
   type: article
   title: "Clinically Grounded Agent-based Report Evaluation: An Interpretable Metric for Radiology Report Generation"
   journal: "Nature Communications"
-  doi: "10.0000/placeholder-doi"
   year: 2026
