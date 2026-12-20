@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fig3b and FigA5 (report stability) CSVs from frozen mcqa_eval under data/processed/results/iuxray/."""
+"""Build Fig3b and FigA5 (report stability) CSVs from frozen mcqa_eval under outputs/IU_xray/."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-IUXRAY_ROOT = REPO / "data/processed/results/iuxray"
+IUXRAY_ROOT = REPO / "outputs/IU_xray"
 PLOTS = REPO / "outputs/IU_xray/plots"
 
 MODELS_FIG3B = [

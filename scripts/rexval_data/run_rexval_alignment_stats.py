@@ -557,7 +557,7 @@ def run_mode(args: argparse.Namespace) -> None:
         export[f"align_{m}"] = per_study[m]
     export_path = (
         REPO_ROOT
-        / "data/processed/results/rexval"
+        / "outputs/rexval"
         / f"rexval_{args.mode}_study_aligned_scores.csv"
     )
     export_path.parent.mkdir(parents=True, exist_ok=True)

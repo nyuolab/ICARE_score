@@ -1,0 +1,100 @@
+Index,Report_ID,Question_ID,Question_Text,Options,Predicted_Answer_with_report,Correct_Answer,Predicted_Answer_without_report
+9,0,9,Is pneumothorax mentioned as a finding?,"{'A': 'Maybe', 'B': 'No, it is not present', 'C': 'Not mentioned', 'D': 'Yes, it is present'}",D,B,B
+12,0,12,Is there any indication of a fractured bone?,"{'A': 'Possibly', 'B': 'No', 'C': 'Yes', 'D': 'Uncertain'}",A,B,B
+14,0,14,Is there evidence of fluid in the pleural space?,"{'A': 'Uncertain', 'B': 'Possibly', 'C': 'Yes', 'D': 'No'}",A,D,B
+21,0,21,How is the heart size described?,"{'A': 'Enlarged', 'B': 'Not mentioned', 'C': 'Normal', 'D': 'Reduced'}",A,C,D
+23,0,23,Are there any signs of bone fractures?,"{'A': 'No', 'B': 'Possibly', 'C': 'Uncertain', 'D': 'Yes'}",A,A,B
+24,0,24,Is the lung field clear of any abnormalities?,"{'A': 'Yes', 'B': 'Partially', 'C': 'No', 'D': 'Not mentioned'}",D,A,B
+27,0,27,Is there any indication of lung disease or infection?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'No', 'D': 'Uncertain'}",A,C,B
+31,0,31,Is the mediastinum enlarged?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'Uncertain', 'D': 'No'}",A,D,B
+32,0,32,Are the lungs clear of infiltrates?,"{'A': 'No', 'B': 'Partially', 'C': 'Yes', 'D': 'Not mentioned'}",A,C,D
+33,0,33,Is there any evidence of bone injury?,"{'A': 'Yes', 'B': 'Uncertain', 'C': 'Possibly', 'D': 'No'}",A,D,B
+36,0,36,Are there any signs of pleural disease?,"{'A': 'Possibly', 'B': 'Uncertain', 'C': 'No', 'D': 'Yes'}",A,C,B
+57,1,17,Are there any issues with the bony structures mentioned in the report?,"{'A': 'Yes, several issues', 'B': 'Yes, one issue', 'C': 'The report does not comment on bony structures', 'D': 'No, the bony structures are intact'}",D,D,C
+63,1,23,Is there any damage to the bony structures according to the report?,"{'A': 'No, the bony structures are intact', 'B': 'Yes, significant damage', 'C': 'Yes, minor damage', 'D': 'The report does not comment on bony structures'}",D,A,C
+71,1,31,How would you describe the condition of the lungs based on the report?,"{'A': 'Clear', 'B': 'Not described', 'C': 'Abnormal', 'D': 'Partially clear'}",A,A,B
+72,1,32,Is there any mention of abnormalities in the bony structures in the report?,"{'A': 'Yes, several abnormalities', 'B': 'No, the bony structures are intact', 'C': 'The report does not mention bony structures', 'D': 'Yes, one abnormality'}",D,B,C
+75,1,35,What does the report indicate about the bony structures?,"{'A': 'The report does not provide information on bony structures', 'B': 'They are partially damaged', 'C': 'They are damaged', 'D': 'They are intact'}",A,D,D
+85,2,5,What type of changes are observed in the spine according to the report?,"{'A': 'Severe degenerative', 'B': 'Acute degenerative', 'C': 'No degenerative', 'D': 'Mild degenerative'}",D,D,A
+90,2,10,Is pneumothorax ruled out in the radiology report?,"{'A': 'No', 'B': 'Yes', 'C': 'Not mentioned', 'D': 'Possibly'}",A,B,D
+96,2,16,Is the mediastinum abnormal according to the radiology report?,"{'A': 'Not mentioned', 'B': 'No', 'C': 'Partially', 'D': 'Yes'}",A,B,D
+101,2,21,What is the extent of degenerative changes in the spine?,"{'A': 'Severe', 'B': 'Extreme', 'C': 'Moderate', 'D': 'Mild'}",D,D,C
+103,2,23,Are there any abnormalities in the pulmonary XXXX?,"{'A': 'No', 'B': 'Possibly', 'C': 'Not mentioned', 'D': 'Yes'}",A,A,D
+109,2,29,Are there any severe degenerative changes in the spine?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'No', 'D': 'Not mentioned'}",A,C,B
+110,2,30,Is pneumonia ruled out in the radiology report?,"{'A': 'No', 'B': 'Not mentioned', 'C': 'Possibly', 'D': 'Yes'}",D,D,B
+113,2,33,Are there any signs of pleural effusion in the radiology report?,"{'A': 'Yes', 'B': 'Maybe', 'C': 'Uncertain', 'D': 'No'}",A,D,B
+114,2,34,Is the heart condition normal according to the radiology report?,"{'A': 'Yes', 'B': 'Not mentioned', 'C': 'No', 'D': 'Partially'}",D,A,B
+116,2,36,What can be inferred about the patient's spinal condition?,"{'A': 'It has mild degenerative changes', 'B': 'It is normal', 'C': 'It is inflamed', 'D': 'It has severe degenerative changes'}",C,A,B
+118,2,38,Are there any indications of lung disease in the radiology report?,"{'A': 'Uncertain', 'B': 'No', 'C': 'Yes', 'D': 'Maybe'}",A,B,B
+119,2,39,"Are the heart, pulmonary XXXX, and mediastinum all normal?","{'A': 'No', 'B': 'Partially', 'C': 'Yes', 'D': 'Not mentioned'}",A,C,D
+120,3,0,What is the size of the heart according to the radiology report?,"{'A': 'Normal', 'B': 'Reduced', 'C': 'Enlarged', 'D': 'Unable to determine'}",A,A,B
+129,3,9,Are there any masses in the mediastinum?,"{'A': 'Yes, one', 'B': 'No', 'C': 'No information provided', 'D': 'Yes, several'}",C,B,A
+132,3,12,Are the XXXX normal?,"{'A': 'No', 'B': 'Possibly', 'C': 'Yes', 'D': 'Unable to determine'}",A,C,D
+133,3,13,Can pneumothorax be ruled out based on the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Unable to determine', 'D': 'Possibly'}",D,B,A
+134,3,14,What is the condition of the pleura?,"{'A': 'Normal', 'B': 'Contains fluid', 'C': 'Possibly contains fluid', 'D': 'Unable to determine'}",A,A,B
+136,3,16,Is free intraperitoneal air visible under the diaphragm?,"{'A': 'Possibly', 'B': 'No', 'C': 'Unable to determine', 'D': 'Yes'}",C,B,A
+139,3,19,Are there any nodules in the lungs?,"{'A': 'Yes', 'B': 'No', 'C': 'Unable to determine', 'D': 'Possibly'}",A,B,B
+141,3,21,Is pneumothorax present?,"{'A': 'Possibly', 'B': 'Unable to determine', 'C': 'Yes', 'D': 'No'}",A,D,B
+147,3,27,Are the XXXX abnormal?,"{'A': 'Possibly', 'B': 'Unable to determine', 'C': 'Yes', 'D': 'No'}",D,D,B
+148,3,28,Can pleural fluid be ruled out based on the report?,"{'A': 'Unable to determine', 'B': 'Yes', 'C': 'Possibly', 'D': 'No'}",C,B,A
+154,3,34,Is pneumothorax visible on the radiograph?,"{'A': 'Possibly', 'B': 'Unable to determine', 'C': 'Yes', 'D': 'No'}",D,D,A
+156,3,36,What can be inferred about the presence of pleural fluid?,"{'A': 'It is not visible', 'B': 'It is present', 'C': 'It is possibly present', 'D': 'Unable to determine'}",C,A,B
+158,3,38,Are there any focal abnormalities in the lungs?,"{'A': 'Possibly', 'B': 'No', 'C': 'Unable to determine', 'D': 'Yes'}",A,B,B
+163,4,3,Is there any focal consolidation mentioned in the radiology report?,"{'A': 'Possibly, but not confirmed', 'B': 'No, there is no focal consolidation', 'C': 'Not mentioned', 'D': 'Yes, there is focal consolidation'}",A,B,D
+165,4,5,Is pneumothorax present according to the radiology report?,"{'A': 'Not mentioned', 'B': 'No, pneumothorax is not present', 'C': 'Possibly, but not confirmed', 'D': 'Yes, pneumothorax is present'}",D,B,B
+166,4,6,Is there a definite pleural effusion mentioned in the report?,"{'A': 'No, there is no definite pleural effusion', 'B': 'Yes, there is a definite pleural effusion', 'C': 'Possibly, but not confirmed', 'D': 'Not assessed'}",A,A,B
+169,4,9,Is pulmonary vascularity abnormal in the report?,"{'A': 'No, it is within normal limits', 'B': 'Not mentioned', 'C': 'Possibly abnormal', 'D': 'Yes, it is abnormal'}",A,A,B
+171,4,11,What can be said about the pulmonary opacities in the report?,"{'A': 'They are possibly suspicious', 'B': 'They are not suspicious', 'C': 'They are suspicious', 'D': 'Not mentioned'}",A,B,B
+178,4,18,Is the pulmonary vascularity increased?,"{'A': 'Yes, it is increased', 'B': 'No, it is within normal limits', 'C': 'Not evaluated', 'D': 'Possibly increased'}",A,B,B
+181,4,21,What can be said about the condition of the osseous structures?,"{'A': 'They are fractured', 'B': 'Not mentioned', 'C': 'They are intact', 'D': 'They are possibly damaged'}",C,C,D
+182,4,22,Are pneumothorax and pleural effusion both present?,"{'A': 'Yes, but only one is present', 'B': 'No, neither is present', 'C': 'Yes, both are present', 'D': 'Not evaluated'}",C,B,A
+183,4,23,Is the heart size reduced?,"{'A': 'Yes, it is reduced', 'B': 'No, it is within normal limits', 'C': 'Possibly reduced', 'D': 'Not mentioned'}",A,B,D
+185,4,25,Is pulmonary vascularity decreased?,"{'A': 'Yes, it is decreased', 'B': 'Not evaluated', 'C': 'Possibly decreased', 'D': 'No, it is within normal limits'}",C,D,A
+187,4,27,Is pleural effusion present?,"{'A': 'Not evaluated', 'B': 'No, it is not definitely present', 'C': 'Yes, it is present', 'D': 'Possibly present'}",A,B,B
+188,4,28,Are the osseous structures visualized as damaged?,"{'A': 'Yes, they are damaged', 'B': 'No, they are intact', 'C': 'Possibly damaged', 'D': 'Not mentioned'}",D,B,B
+191,4,31,Is pneumothorax mentioned in the report?,"{'A': 'No, it is mentioned as not present', 'B': 'Yes, it is mentioned as present', 'C': 'Not evaluated', 'D': 'Possibly mentioned'}",C,A,D
+193,4,33,What is the status of the visualized osseous structures?,"{'A': 'Not mentioned', 'B': 'Damaged', 'C': 'Intact', 'D': 'Possibly damaged'}",A,C,D
+198,4,38,Is pneumothorax or pleural effusion present according to the report?,"{'A': 'Possibly present', 'B': 'Not evaluated', 'C': 'Yes, one or both are present', 'D': 'No, neither is present'}",A,D,B
+206,5,6,Is pneumothorax mentioned as a finding in the report?,"{'A': 'Yes, it is present', 'B': 'No, it is not mentioned as a finding', 'C': 'Yes, it is suspected', 'D': 'No, but it is ruled out'}",B,D,C
+210,5,10,Is there any mention of pleural effusion being present?,"{'A': 'No, there is no mention of it being present', 'B': 'Yes, it is suspected', 'C': 'No, but it is ruled out', 'D': 'Yes, it is present'}",A,C,B
+219,5,19,Are the osseous structures of the thorax abnormal?,"{'A': 'Not mentioned', 'B': 'No', 'C': 'Possibly', 'D': 'Yes'}",A,B,B
+220,5,20,Is focal consolidation present in the lungs?,"{'A': 'Possibly', 'B': 'Not mentioned', 'C': 'No', 'D': 'Yes'}",D,C,B
+227,5,27,Is pneumothorax ruled out by the report?,"{'A': 'Yes', 'B': 'Not mentioned', 'C': 'No', 'D': 'Possibly'}",C,A,A
+229,5,29,Are the osseous structures of the thorax without any abnormalities?,"{'A': 'Possibly', 'B': 'Not mentioned', 'C': 'No', 'D': 'Yes'}",A,D,D
+232,5,32,What can be inferred about the presence of pneumothorax?,"{'A': 'It is present', 'B': 'It is absent', 'C': 'It is not mentioned', 'D': 'It is suspected'}",C,B,B
+238,5,38,Is there any mention of pneumothorax being present in the report?,"{'A': 'Possibly', 'B': 'Not mentioned', 'C': 'Yes', 'D': 'No'}",D,D,B
+260,6,20,Is pneumothorax present in the lungs?,"{'A': 'Yes, it is present', 'B': 'No, it is not present', 'C': 'Maybe, unclear', 'D': 'Possibly present'}",C,B,A
+268,6,28,What does the report indicate about the pleural space?,"{'A': 'Completely abnormal', 'B': 'It is normal', 'C': 'Maybe, partially abnormal', 'D': 'It is abnormal'}",A,B,B
+271,6,31,Is the cardio mediastinal silhouette enlarged?,"{'A': 'Reduced', 'B': 'Yes, it is', 'C': 'Maybe, partially enlarged', 'D': 'No, it is not'}",A,D,B
+288,7,8,Is peribronchial cuffing a normal finding in this context?,"{'A': 'Yes, it is normal', 'B': 'No, it is abnormal', 'C': 'Not mentioned', 'D': 'Maybe, it depends'}",A,B,B
+294,7,14,What does the report say about the presence of pneumothorax?,"{'A': 'Not mentioned', 'B': ""Maybe, it's not clear"", 'C': 'It is present', 'D': 'It is absent'}",A,D,B
+296,7,16,What is the description of the opacities in the perihilar region?,"{'A': 'Nodular', 'B': 'Patchy', 'C': 'Diffuse', 'D': 'Streaky'}",C,D,B
+299,7,19,Are there any large pleural effusions according to the report?,"{'A': 'Not mentioned', 'B': 'No, there are not', 'C': 'Yes, there are', 'D': ""Maybe, it's not clear""}",A,B,B
+308,7,28,What is the nature of the perihilar opacities described?,"{'A': 'Patchy', 'B': 'Nodular', 'C': 'Diffuse', 'D': 'Streaky'}",D,D,B
+310,7,30,What does the report imply about the presence of focal consolidation?,"{'A': ""Maybe, it's unclear"", 'B': 'It is absent', 'C': 'Not mentioned', 'D': 'It is present'}",A,B,B
+315,7,35,Is there any mention of peribronchial cuffing in the lungs?,"{'A': ""Maybe, it's unclear"", 'B': 'Yes, there is', 'C': 'No, there is not', 'D': 'Not mentioned'}",C,B,B
+322,8,2,What is the status of the aeration of the lung bases?,"{'A': 'Decreased', 'B': 'Improved', 'C': 'Unchanged', 'D': 'Not mentioned'}",D,B,A
+327,8,7,What is the purpose of the catheter mentioned in the report?,"{'A': 'Dialysis', 'B': 'Blood sampling', 'C': 'Medication administration', 'D': 'Fluid drainage'}",D,A,C
+336,8,16,Are there any osseous abnormalities mentioned?,"{'A': 'Uncertain', 'B': 'Possibly', 'C': 'Yes', 'D': 'No'}",A,D,B
+339,8,19,Are there any signs of trauma in the report?,"{'A': 'Possibly', 'B': 'Uncertain', 'C': 'Yes', 'D': 'No'}",A,D,B
+341,8,21,Is the mediastinal contour abnormal?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'Uncertain', 'D': 'No'}",D,D,A
+344,8,24,Is the dialysis catheter non-tunneled?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Uncertain'}",A,A,B
+346,8,26,Is the aeration of the lung bases decreased?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Uncertain'}",D,B,A
+350,8,30,What is the nature of the lung effusion in terms of size?,"{'A': 'Small', 'B': 'Not specified', 'C': 'Large', 'D': 'Bilateral'}",A,A,D
+355,8,35,Is the mediastinal contour enlarged?,"{'A': 'No', 'B': 'Uncertain', 'C': 'Possibly', 'D': 'Yes'}",A,A,B
+358,8,38,Are the lung bases poorly aerated?,"{'A': 'No', 'B': 'Yes', 'C': 'Uncertain', 'D': 'Possibly'}",D,A,A
+362,9,2,Which hemidiaphragm remains elevated?,"{'A': 'Neither', 'B': 'Both', 'C': 'Left', 'D': 'Right'}",A,C,B
+363,9,3,What is the status of the right base densities compared to previous observations?,"{'A': 'Worsened', 'B': 'Unchanged', 'C': 'Improved', 'D': 'Not mentioned'}",C,C,D
+365,9,5,What may the left base opacities represent?,"{'A': 'Atelectasis', 'B': 'Pneumonia', 'C': 'Pulmonary embolism', 'D': 'Pleural effusion'}",C,A,B
+366,9,6,What are noted in the mediastinum?,"{'A': 'Lymph nodes', 'B': 'Surgical clips and suture lines', 'C': 'Tumors', 'D': 'Cysts'}",A,B,B
+368,9,8,What is the location of the air-fluid level in relation to the diaphragm?,"{'A': 'Below the left hemidiaphragm', 'B': 'Below the right hemidiaphragm', 'C': 'Above the left hemidiaphragm', 'D': 'Above the right hemidiaphragm'}",A,B,C
+371,9,11,What is the status of the left pleural effusion as per the latest report?,"{'A': 'Decreased', 'B': 'Increased', 'C': 'Present', 'D': 'Resolved'}",A,D,B
+381,9,21,Which hemidiaphragm is elevated according to the radiology report?,"{'A': 'Neither', 'B': 'Both', 'C': 'Right', 'D': 'Left'}",A,D,B
+382,9,22,How do the right base densities appear compared to previous observations?,"{'A': 'Not mentioned', 'B': 'Improved', 'C': 'Unchanged', 'D': 'Worsened'}",A,B,D
+383,9,23,What is the possible cause of the left base opacities?,"{'A': 'Pleural effusion', 'B': 'Pneumonia', 'C': 'Pulmonary embolism', 'D': 'Atelectasis'}",C,D,D
+384,9,24,What are observed in the mediastinum?,"{'A': 'Lymph nodes', 'B': 'Tumors', 'C': 'Cysts', 'D': 'Surgical clips and suture lines'}",D,D,A
+385,9,25,Where is the air-fluid level located?,"{'A': 'Upper left abdomen', 'B': 'Lower right abdomen', 'C': 'Lower left abdomen', 'D': 'Upper right abdomen'}",A,D,B
+386,9,26,In relation to which diaphragm is the air-fluid level seen?,"{'A': 'Below the left hemidiaphragm', 'B': 'Above the left hemidiaphragm', 'C': 'Above the right hemidiaphragm', 'D': 'Below the right hemidiaphragm'}",D,D,C
+391,9,31,How have the right base densities changed since the previous observation?,"{'A': 'They have improved', 'B': 'Not mentioned', 'C': 'They have worsened', 'D': 'They remain unchanged'}",C,A,D
+394,9,34,Where in the abdomen is the air-fluid level seen?,"{'A': 'Upper right', 'B': 'Upper left', 'C': 'Lower left', 'D': 'Lower right'}",D,A,B
+399,9,39,Which hemidiaphragm is noted to be elevated in the report?,"{'A': 'Right', 'B': 'Left', 'C': 'Neither', 'D': 'Both'}",D,B,A

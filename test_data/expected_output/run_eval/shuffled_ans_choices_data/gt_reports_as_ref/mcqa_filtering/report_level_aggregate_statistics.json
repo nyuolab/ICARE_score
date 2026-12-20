@@ -1,0 +1,27 @@
+{
+  "Total_Reports": 10,
+  "Questions_Per_Report": {
+    "Mean": 40.0,
+    "Std": 0.0
+  },
+  "Report_Dependent_Questions": {
+    "Mean_Count": 9.9,
+    "Std_Count": 3.8845849199110067,
+    "Mean_Percentage": 24.75,
+    "Std_Percentage": 9.711462299777516
+  },
+  "Accuracy_Stats": {
+    "With_Report": {
+      "Mean": 99.0,
+      "Std": 2.0
+    },
+    "Without_Report": {
+      "Mean": 75.0,
+      "Std": 9.746794344808963
+    },
+    "Difference": {
+      "Mean": 24.0,
+      "Std": 9.16515138991168
+    }
+  }
+}

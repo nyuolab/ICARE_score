@@ -10,7 +10,7 @@ import seaborn as sns
 REPO_ROOT = Path(__file__).resolve().parent
 OUT_DIR = REPO_ROOT / "outputs/IU_xray/plots"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-CSV_PATH = REPO_ROOT / "data/processed/results/iuxray/iuxray_bt_results.csv"
+CSV_PATH = OUT_DIR / "iuxray_bt_results.csv"
 
 TITLE_SIZE        = 28
 LABEL_SIZE        = 22

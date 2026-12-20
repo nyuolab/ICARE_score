@@ -1,0 +1,4459 @@
+{
+  "metadata": {
+    "generation_timestamp": "2026-12-20T04:33:27.647533",
+    "total_reports": 10,
+    "total_mcqs": 400
+  },
+  "mcq_data": [
+    {
+      "report": "The lungs are clear. No pneumothorax or effusion. Unremarkable cardiomediastinal silhouette.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Clear",
+            "B": "Cloudy with effusion",
+            "C": "Obstructed",
+            "D": "Inflamed"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is there a pneumothorax present in the patient?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What can be said about the presence of effusion in the patient's lungs?",
+          "options": {
+            "A": "There is no effusion",
+            "B": "It is present unilaterally",
+            "C": "It is present bilaterally",
+            "D": "The report does not mention effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 3,
+          "question_text": "How would you describe the cardiomediastinal silhouette based on the report?",
+          "options": {
+            "A": "Enlarged",
+            "B": "Reduced",
+            "C": "Unremarkable",
+            "D": "Abnormal"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Are the lungs described as having any abnormalities?",
+          "options": {
+            "A": "Yes, several",
+            "B": "No",
+            "C": "Yes, a few",
+            "D": "The report does not specify"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Is pneumothorax mentioned in the report as being present?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 6,
+          "question_text": "What is the status of the lungs in terms of clarity?",
+          "options": {
+            "A": "Clear",
+            "B": "Not clear",
+            "C": "Slightly cloudy",
+            "D": "Completely opaque"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Does the report indicate any issues with the cardiomediastinal area?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "No issues",
+            "C": "Yes, minor issues",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Can you confirm the presence of effusion based on the report?",
+          "options": {
+            "A": "Yes, it is present",
+            "B": "The report does not address effusion",
+            "C": "Maybe, the report is unclear",
+            "D": "No, it is not present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 9,
+          "question_text": "How does the report describe the condition of the lungs and surrounding areas?",
+          "options": {
+            "A": "Abnormal and diseased",
+            "B": "The report does not provide enough information",
+            "C": "Inflamed and obstructed",
+            "D": "Normal and clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Is there any mention of lung disease in the report?",
+          "options": {
+            "A": "Yes, a specific disease is mentioned",
+            "B": "No, there is no mention of lung disease",
+            "C": "Yes, but the disease is not specified",
+            "D": "The report is unclear about lung disease"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 11,
+          "question_text": "What does the report say about the presence of pneumothorax?",
+          "options": {
+            "A": "It is present and significant",
+            "B": "It might be present",
+            "C": "It is not present",
+            "D": "The report does not mention pneumothorax"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Can the lungs be described as clear based on the radiology report?",
+          "options": {
+            "A": "Yes, they can",
+            "B": "No, they cannot",
+            "C": "The report does not specify",
+            "D": "The clarity of the lungs is uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Are there any notable findings in the cardiomediastinal silhouette?",
+          "options": {
+            "A": "No, the silhouette is unremarkable",
+            "B": "Yes, several notable findings",
+            "C": "Maybe, the report is not clear",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Does the report mention any abnormalities in the lungs or surrounding areas?",
+          "options": {
+            "A": "No, there are no abnormalities mentioned",
+            "B": "Yes, several abnormalities",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not address abnormalities"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Is the absence of pneumothorax confirmed by the report?",
+          "options": {
+            "A": "No, it is not confirmed",
+            "B": "The report is unclear about pneumothorax",
+            "C": "Yes, it is confirmed",
+            "D": "Pneumothorax is not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "What is the condition of the lungs as described in the report?",
+          "options": {
+            "A": "Diseased and cloudy",
+            "B": "The report does not describe the condition of the lungs",
+            "C": "Inflamed and obstructed",
+            "D": "Clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Does the report indicate the presence of effusion in the lungs?",
+          "options": {
+            "A": "Yes, it does",
+            "B": "Maybe, the report is unclear",
+            "C": "No, it does not",
+            "D": "The report does not address effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 18,
+          "question_text": "How would you describe the cardiomediastinal silhouette according to the report?",
+          "options": {
+            "A": "Abnormal and enlarged",
+            "B": "The report does not describe the cardiomediastinal silhouette",
+            "C": "Reduced and diseased",
+            "D": "Unremarkable"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Are the lungs and surrounding areas normal based on the report?",
+          "options": {
+            "A": "Yes, they are normal",
+            "B": "No, they are not normal",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Is pneumothorax present according to the radiology report?",
+          "options": {
+            "A": "No, it is not present",
+            "B": "Yes, it is present",
+            "C": "The report does not mention pneumothorax",
+            "D": "Maybe, the report is unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 21,
+          "question_text": "What does the report say about the clarity of the lungs?",
+          "options": {
+            "A": "They are clear",
+            "B": "They are not clear",
+            "C": "The clarity is uncertain",
+            "D": "The report does not mention lung clarity"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Does the report mention any issues with the cardiomediastinal area?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "Maybe, the report is unclear",
+            "C": "No, there are no issues",
+            "D": "The report does not address the cardiomediastinal area"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Can you confirm the absence of effusion based on the report?",
+          "options": {
+            "A": "Yes, the absence can be confirmed",
+            "B": "No, the absence cannot be confirmed",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not mention effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 24,
+          "question_text": "How does the report describe the overall condition of the lungs and cardiomediastinal silhouette?",
+          "options": {
+            "A": "Abnormal and diseased",
+            "B": "The report does not provide enough information",
+            "C": "Inflamed and obstructed",
+            "D": "Normal and unremarkable"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Is there any indication of lung disease in the report?",
+          "options": {
+            "A": "Yes, there is an indication",
+            "B": "Maybe, the report is unclear",
+            "C": "No, there is no indication",
+            "D": "The report does not address lung disease"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 26,
+          "question_text": "What does the report confirm about pneumothorax?",
+          "options": {
+            "A": "It is not present",
+            "B": "It is present",
+            "C": "It might be present",
+            "D": "The report does not confirm anything about pneumothorax"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Can the lungs be considered clear based on the radiology report?",
+          "options": {
+            "A": "Yes, they can",
+            "B": "No, they cannot",
+            "C": "The report does not specify",
+            "D": "The clarity of the lungs is uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Are there any notable findings in the cardiomediastinal silhouette according to the report?",
+          "options": {
+            "A": "Yes, there are notable findings",
+            "B": "Maybe, the report is unclear",
+            "C": "No, there are no notable findings",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Does the report mention any abnormalities in the lungs or cardiomediastinal area?",
+          "options": {
+            "A": "Yes, it mentions abnormalities",
+            "B": "The report does not address abnormalities",
+            "C": "Maybe, the report is unclear",
+            "D": "No, it does not mention abnormalities"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 30,
+          "question_text": "Is the report clear about the absence of pneumothorax?",
+          "options": {
+            "A": "No, it is not clear",
+            "B": "The report does not mention pneumothorax",
+            "C": "Yes, it is clear",
+            "D": "Maybe, the report is unclear"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 31,
+          "question_text": "What is the condition of the lungs as stated in the report?",
+          "options": {
+            "A": "Clear",
+            "B": "Diseased",
+            "C": "Inflamed",
+            "D": "The report does not describe the condition of the lungs"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Does the report indicate the presence of effusion?",
+          "options": {
+            "A": "No, it does not",
+            "B": "Yes, it does",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not address effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 33,
+          "question_text": "How would you describe the cardiomediastinal silhouette based on the report?",
+          "options": {
+            "A": "Unremarkable",
+            "B": "Abnormal",
+            "C": "Enlarged",
+            "D": "The report does not describe the cardiomediastinal silhouette"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Are the lungs and surrounding areas described as normal in the report?",
+          "options": {
+            "A": "No, they are not described as normal",
+            "B": "The report does not provide enough information",
+            "C": "Maybe, the report is unclear",
+            "D": "Yes, they are described as normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Is pneumothorax mentioned as being absent in the report?",
+          "options": {
+            "A": "Yes, it is mentioned as being absent",
+            "B": "No, it is not mentioned as being absent",
+            "C": "The report does not mention pneumothorax",
+            "D": "Maybe, the report is unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 36,
+          "question_text": "What does the report say about the lungs' clarity?",
+          "options": {
+            "A": "They are clear",
+            "B": "They are not clear",
+            "C": "The clarity is uncertain",
+            "D": "The report does not mention lung clarity"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Does the report mention any issues with the cardiomediastinal area?",
+          "options": {
+            "A": "No, it does not mention issues",
+            "B": "Yes, it mentions issues",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not address the cardiomediastinal area"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Can the absence of effusion be confirmed based on the report?",
+          "options": {
+            "A": "No, it cannot be confirmed",
+            "B": "Maybe, the report is unclear",
+            "C": "Yes, it can be confirmed",
+            "D": "The report does not mention effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 39,
+          "question_text": "How does the report describe the overall condition of the lungs and cardiomediastinal silhouette?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Inflamed",
+            "C": "Normal",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "C"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are clear. No pneumothorax or effusion. Unremarkable cardiomediastinal silhouette.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Cloudy with effusion",
+            "B": "Inflamed",
+            "C": "Obstructed",
+            "D": "Clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is there a pneumothorax present in the patient?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What can be said about the presence of effusion in the patient's lungs?",
+          "options": {
+            "A": "It is present bilaterally",
+            "B": "There is no effusion",
+            "C": "It is present unilaterally",
+            "D": "The report does not mention effusion"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 3,
+          "question_text": "How would you describe the cardiomediastinal silhouette based on the report?",
+          "options": {
+            "A": "Remarkable",
+            "B": "Abnormal",
+            "C": "Unremarkable",
+            "D": "Enlarged"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Are the lungs described as having any abnormalities?",
+          "options": {
+            "A": "No",
+            "B": "Yes, a few",
+            "C": "Yes, several",
+            "D": "The report does not specify"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Is pneumothorax mentioned in the report as being present?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 6,
+          "question_text": "What is the status of the lungs in terms of clarity?",
+          "options": {
+            "A": "Not clear",
+            "B": "Slightly cloudy",
+            "C": "Clear",
+            "D": "Completely opaque"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Does the report indicate any issues with the cardiomediastinal area?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "Yes, minor issues",
+            "C": "The report is unclear",
+            "D": "No issues"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Can you confirm the presence of effusion based on the report?",
+          "options": {
+            "A": "Yes, it is present",
+            "B": "Maybe, the report is unclear",
+            "C": "No, it is not present",
+            "D": "The report does not address effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 9,
+          "question_text": "How does the report describe the condition of the lungs and surrounding areas?",
+          "options": {
+            "A": "Normal and clear",
+            "B": "Abnormal and diseased",
+            "C": "Inflamed and obstructed",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Is there any mention of lung disease in the report?",
+          "options": {
+            "A": "Yes, a specific disease is mentioned",
+            "B": "Yes, but the disease is not specified",
+            "C": "The report is unclear about lung disease",
+            "D": "No, there is no mention of lung disease"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 11,
+          "question_text": "What does the report say about the presence of pneumothorax?",
+          "options": {
+            "A": "It is present and significant",
+            "B": "The report does not mention pneumothorax",
+            "C": "It might be present",
+            "D": "It is not present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Are the lungs and cardiomediastinal silhouette normal?",
+          "options": {
+            "A": "No, they are not normal",
+            "B": "The lungs are normal, but the cardiomediastinal silhouette is not",
+            "C": "The report does not provide enough information",
+            "D": "Yes, they are normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Does the report mention any abnormalities in the lungs or cardiomediastinal area?",
+          "options": {
+            "A": "Yes, several abnormalities",
+            "B": "Yes, one abnormality",
+            "C": "The report is unclear",
+            "D": "No, there are no abnormalities mentioned"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Can you determine if there is an effusion based on the report?",
+          "options": {
+            "A": "Yes, there is an effusion",
+            "B": "Maybe, the report is not clear",
+            "C": "No, there is no effusion",
+            "D": "The report does not address effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 15,
+          "question_text": "How would you describe the lungs based on the radiology report?",
+          "options": {
+            "A": "Clear and healthy",
+            "B": "Diseased and cloudy",
+            "C": "Inflamed and obstructed",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 16,
+          "question_text": "Is the cardiomediastinal silhouette described as remarkable?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Does the report indicate the presence of pneumothorax or effusion?",
+          "options": {
+            "A": "Yes, both are present",
+            "B": "Yes, one of them is present",
+            "C": "The report is unclear",
+            "D": "No, neither is present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 18,
+          "question_text": "What can be inferred about the patient's lung condition from the report?",
+          "options": {
+            "A": "The patient has a serious lung condition",
+            "B": "The report does not provide enough information",
+            "C": "The patient might have a lung condition",
+            "D": "The patient's lungs are clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Are there any issues with the lungs or cardiomediastinal area according to the report?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "No, there are no issues",
+            "C": "Yes, minor issues",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Does the report confirm the absence of pneumothorax?",
+          "options": {
+            "A": "No, it does not confirm absence",
+            "B": "The report does not mention pneumothorax",
+            "C": "Maybe, the report is unclear",
+            "D": "Yes, it confirms absence"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 21,
+          "question_text": "How does the report describe the lungs in terms of clarity and health?",
+          "options": {
+            "A": "Cloudy and diseased",
+            "B": "Completely opaque",
+            "C": "Slightly cloudy",
+            "D": "Clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Is the cardiomediastinal silhouette normal according to the report?",
+          "options": {
+            "A": "No, it is not normal",
+            "B": "Maybe, the report is unclear",
+            "C": "The report does not provide enough information",
+            "D": "Yes, it is normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Can you determine the presence or absence of effusion from the report?",
+          "options": {
+            "A": "Yes, effusion is present",
+            "B": "The report does not address effusion",
+            "C": "Maybe, the report is not clear",
+            "D": "Yes, effusion is absent"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 24,
+          "question_text": "What does the report indicate about the overall condition of the lungs and cardiomediastinal area?",
+          "options": {
+            "A": "They are abnormal and diseased",
+            "B": "The report does not provide enough information",
+            "C": "They might be abnormal",
+            "D": "They are normal and clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Does the report mention any lung abnormalities or diseases?",
+          "options": {
+            "A": "Yes, it mentions specific abnormalities",
+            "B": "No, it does not mention any lung abnormalities",
+            "C": "Yes, but it does not specify the abnormalities",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Is pneumothorax or effusion present according to the report?",
+          "options": {
+            "A": "Yes, one or both are present",
+            "B": "The report does not address these conditions",
+            "C": "Maybe, the report is unclear",
+            "D": "No, neither is present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 27,
+          "question_text": "How would you describe the condition of the lungs based on the report?",
+          "options": {
+            "A": "Diseased and obstructed",
+            "B": "The report does not provide enough information",
+            "C": "Inflamed",
+            "D": "Clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Does the report indicate any issues with the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "No, there are no issues",
+            "C": "Yes, minor issues",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Can you confirm the absence of pneumothorax and effusion from the report?",
+          "options": {
+            "A": "No, the report does not confirm absence",
+            "B": "Maybe, the report is unclear",
+            "C": "Yes, the report confirms absence",
+            "D": "The report does not mention these conditions"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 30,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Cloudy with disease",
+            "B": "Inflamed",
+            "C": "Obstructed",
+            "D": "Clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is there any mention of lung disease or abnormalities in the report?",
+          "options": {
+            "A": "No, there is no mention of lung disease",
+            "B": "Yes, but the diseases are not specified",
+            "C": "Yes, specific diseases are mentioned",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 32,
+          "question_text": "How does the report describe the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Remarkable",
+            "B": "Enlarged",
+            "C": "Abnormal",
+            "D": "Unremarkable"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Does the report indicate the presence of any lung conditions?",
+          "options": {
+            "A": "No, no conditions are present",
+            "B": "Yes, a condition is present",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Can you determine if the lungs are clear based on the report?",
+          "options": {
+            "A": "No, the lungs are not clear",
+            "B": "The report does not address lung clarity",
+            "C": "Maybe, the report is unclear",
+            "D": "Yes, the lungs are clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Is the cardiomediastinal silhouette described as abnormal?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Does the report confirm the absence of pneumothorax and effusion?",
+          "options": {
+            "A": "No, it does not confirm absence",
+            "B": "Maybe, the report is unclear",
+            "C": "Yes, it confirms absence",
+            "D": "The report does not mention these conditions"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 37,
+          "question_text": "How would you describe the overall condition of the lungs and cardiomediastinal area based on the report?",
+          "options": {
+            "A": "Abnormal and diseased",
+            "B": "The report does not provide enough information",
+            "C": "Possibly abnormal",
+            "D": "Normal and clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Are there any lung abnormalities or diseases mentioned in the report?",
+          "options": {
+            "A": "Yes, specific abnormalities are mentioned",
+            "B": "No, there are no lung abnormalities mentioned",
+            "C": "Yes, but the abnormalities are not specified",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Does the report indicate that the lungs are healthy and clear?",
+          "options": {
+            "A": "Yes, the report indicates the lungs are healthy and clear",
+            "B": "No, the report does not indicate this",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are clear. No pneumothorax or effusion. Unremarkable cardiomediastinal silhouette.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Cloudy with effusion",
+            "B": "Obstructed",
+            "C": "Clear",
+            "D": "Inflamed"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is there a pneumothorax present in the patient?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What can be said about the presence of effusion in the patient's lungs?",
+          "options": {
+            "A": "It is present bilaterally",
+            "B": "It is present unilaterally",
+            "C": "The report does not mention effusion",
+            "D": "There is no effusion"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 3,
+          "question_text": "How would you describe the cardiomediastinal silhouette based on the report?",
+          "options": {
+            "A": "Remarkable",
+            "B": "Abnormal",
+            "C": "Unremarkable",
+            "D": "Enlarged"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Are the lungs described as having any abnormalities?",
+          "options": {
+            "A": "No",
+            "B": "Yes, a few",
+            "C": "Yes, several",
+            "D": "The report does not specify"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Is pneumothorax mentioned in the report as being present?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Maybe",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 6,
+          "question_text": "What is the status of the lungs in terms of clarity?",
+          "options": {
+            "A": "Not clear",
+            "B": "Slightly cloudy",
+            "C": "Clear",
+            "D": "Completely opaque"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Does the report indicate any issues with the cardiomediastinal area?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "No issues",
+            "C": "Yes, minor issues",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Can you confirm the presence of effusion based on the report?",
+          "options": {
+            "A": "Yes, it is present",
+            "B": "The report does not address effusion",
+            "C": "Maybe, the report is unclear",
+            "D": "No, it is not present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 9,
+          "question_text": "How does the report describe the condition of the lungs and surrounding areas?",
+          "options": {
+            "A": "Abnormal and diseased",
+            "B": "Inflamed and obstructed",
+            "C": "Normal and clear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Is there any mention of lung disease in the report?",
+          "options": {
+            "A": "No, there is no mention of lung disease",
+            "B": "Yes, but the disease is not specified",
+            "C": "Yes, a specific disease is mentioned",
+            "D": "The report is unclear about lung disease"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 11,
+          "question_text": "What does the report say about the presence of pneumothorax?",
+          "options": {
+            "A": "It is not present",
+            "B": "It is present and significant",
+            "C": "It might be present",
+            "D": "The report does not mention pneumothorax"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Are the lungs and cardiomediastinal silhouette normal?",
+          "options": {
+            "A": "No, they are not normal",
+            "B": "The lungs are normal, but the cardiomediastinal silhouette is not",
+            "C": "The report does not provide enough information",
+            "D": "Yes, they are normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Does the report mention any abnormalities in the lungs or cardiomediastinal area?",
+          "options": {
+            "A": "No, there are no abnormalities mentioned",
+            "B": "Yes, one abnormality",
+            "C": "Yes, several abnormalities",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Can you determine if there is an effusion based on the report?",
+          "options": {
+            "A": "Yes, there is an effusion",
+            "B": "The report does not address effusion",
+            "C": "Maybe, the report is not clear",
+            "D": "No, there is no effusion"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 15,
+          "question_text": "How would you describe the lungs based on the radiology report?",
+          "options": {
+            "A": "Diseased and cloudy",
+            "B": "Inflamed and obstructed",
+            "C": "Clear and healthy",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "Is the cardiomediastinal silhouette described as remarkable?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Does the report indicate the presence of pneumothorax or effusion?",
+          "options": {
+            "A": "Yes, both are present",
+            "B": "No, neither is present",
+            "C": "Yes, one of them is present",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 18,
+          "question_text": "What can be inferred about the patient's lung condition from the report?",
+          "options": {
+            "A": "The patient's lungs are clear and healthy",
+            "B": "The patient has a serious lung condition",
+            "C": "The patient might have a lung condition",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Are there any issues with the lungs or cardiomediastinal area according to the report?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "No, there are no issues",
+            "C": "Yes, minor issues",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Does the report confirm the absence of pneumothorax?",
+          "options": {
+            "A": "No, it does not confirm absence",
+            "B": "The report does not mention pneumothorax",
+            "C": "Maybe, the report is unclear",
+            "D": "Yes, it confirms absence"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 21,
+          "question_text": "How does the report describe the lungs in terms of clarity and health?",
+          "options": {
+            "A": "Cloudy and diseased",
+            "B": "Completely opaque",
+            "C": "Slightly cloudy",
+            "D": "Clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Is the cardiomediastinal silhouette normal according to the report?",
+          "options": {
+            "A": "No, it is not normal",
+            "B": "Maybe, the report is unclear",
+            "C": "The report does not provide enough information",
+            "D": "Yes, it is normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Can you determine the presence or absence of effusion from the report?",
+          "options": {
+            "A": "Yes, effusion is absent",
+            "B": "Yes, effusion is present",
+            "C": "Maybe, the report is not clear",
+            "D": "The report does not address effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 24,
+          "question_text": "What does the report indicate about the overall condition of the lungs and cardiomediastinal area?",
+          "options": {
+            "A": "They are abnormal and diseased",
+            "B": "The report does not provide enough information",
+            "C": "They might be abnormal",
+            "D": "They are normal and clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Does the report mention any lung abnormalities or diseases?",
+          "options": {
+            "A": "Yes, it mentions specific abnormalities",
+            "B": "No, it does not mention any lung abnormalities",
+            "C": "Yes, but it does not specify the abnormalities",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Is pneumothorax or effusion present according to the report?",
+          "options": {
+            "A": "Yes, one or both are present",
+            "B": "Maybe, the report is unclear",
+            "C": "No, neither is present",
+            "D": "The report does not address these conditions"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 27,
+          "question_text": "How would you describe the condition of the lungs based on the report?",
+          "options": {
+            "A": "Diseased and obstructed",
+            "B": "The report does not provide enough information",
+            "C": "Inflamed",
+            "D": "Clear and healthy"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Does the report indicate any issues with the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Yes, significant issues",
+            "B": "Yes, minor issues",
+            "C": "The report is unclear",
+            "D": "No, there are no issues"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Can you confirm the absence of pneumothorax and effusion from the report?",
+          "options": {
+            "A": "Yes, the report confirms absence",
+            "B": "No, the report does not confirm absence",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not mention these conditions"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 30,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Cloudy with disease",
+            "B": "Inflamed",
+            "C": "Obstructed",
+            "D": "Clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is there any mention of lung disease or abnormalities in the report?",
+          "options": {
+            "A": "Yes, specific diseases are mentioned",
+            "B": "No, there is no mention of lung disease",
+            "C": "Yes, but the diseases are not specified",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 32,
+          "question_text": "How does the report describe the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Unremarkable",
+            "B": "Remarkable",
+            "C": "Abnormal",
+            "D": "Enlarged"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Does the report indicate the presence of any lung conditions?",
+          "options": {
+            "A": "No, no conditions are present",
+            "B": "Yes, a condition is present",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Can you determine if the lungs are clear based on the report?",
+          "options": {
+            "A": "No, the lungs are not clear",
+            "B": "The report does not address lung clarity",
+            "C": "Maybe, the report is unclear",
+            "D": "Yes, the lungs are clear"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Is the cardiomediastinal silhouette described as abnormal?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "The report does not mention the cardiomediastinal silhouette"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Does the report confirm the absence of pneumothorax and effusion?",
+          "options": {
+            "A": "No, it does not confirm absence",
+            "B": "Maybe, the report is unclear",
+            "C": "Yes, it confirms absence",
+            "D": "The report does not mention these conditions"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 37,
+          "question_text": "How would you describe the overall condition of the lungs and cardiomediastinal area based on the report?",
+          "options": {
+            "A": "Abnormal and diseased",
+            "B": "Possibly abnormal",
+            "C": "Normal and clear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Are there any lung abnormalities or diseases mentioned in the report?",
+          "options": {
+            "A": "No, there are no lung abnormalities mentioned",
+            "B": "Yes, but the abnormalities are not specified",
+            "C": "Yes, specific abnormalities are mentioned",
+            "D": "The report is unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Does the report indicate that the lungs are healthy and clear?",
+          "options": {
+            "A": "Yes, the report indicates the lungs are healthy and clear",
+            "B": "No, the report does not indicate this",
+            "C": "Maybe, the report is unclear",
+            "D": "The report does not provide enough information"
+          },
+          "correct_answer": "A"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are clear. An infiltrate is not seen. The heart size is normal. The aorta is mildly tortuous. There is no pulmonary edema or pleural effusion. No significant bony abnormality is demonstrated.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Clear with no infiltrates",
+            "B": "Cloudy with infiltrates",
+            "C": "Enlarged with edema",
+            "D": "Small with effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is an infiltrate visible in the lungs?",
+          "options": {
+            "A": "Yes, it is clearly seen",
+            "B": "Maybe, it's unclear",
+            "C": "No, it is not seen",
+            "D": "Only in one lung"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What is the size of the heart as described in the report?",
+          "options": {
+            "A": "Normal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Abnormal"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 3,
+          "question_text": "How would you describe the aorta based on the radiology report?",
+          "options": {
+            "A": "Mildly tortuous",
+            "B": "Severely tortuous",
+            "C": "Not tortuous at all",
+            "D": "Completely blocked"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Is there any evidence of pulmonary edema?",
+          "options": {
+            "A": "Yes, significant edema",
+            "B": "Maybe, it's hard to tell",
+            "C": "No, no edema",
+            "D": "Only in the lower lobes"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Are there any pleural effusions noted in the report?",
+          "options": {
+            "A": "Yes, bilateral effusions",
+            "B": "Maybe, it's unclear",
+            "C": "No, no effusions",
+            "D": "Only a small effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 6,
+          "question_text": "What can be said about bony abnormalities based on the report?",
+          "options": {
+            "A": "There are significant abnormalities",
+            "B": "Only minor abnormalities",
+            "C": "Maybe, the report is unclear",
+            "D": "No significant abnormalities are demonstrated"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 7,
+          "question_text": "How are the lungs described in terms of clarity?",
+          "options": {
+            "A": "Not clear",
+            "B": "Partially clear",
+            "C": "Clear",
+            "D": "Completely cloudy"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Is the heart described as being of normal size?",
+          "options": {
+            "A": "No, it's not normal",
+            "B": "Maybe, the report doesn't specify",
+            "C": "Yes, it's normal",
+            "D": "It's slightly enlarged"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 9,
+          "question_text": "What is the condition of the aorta in terms of tortuosity?",
+          "options": {
+            "A": "Severely tortuous",
+            "B": "Not tortuous",
+            "C": "Extremely tortuous",
+            "D": "Mildly tortuous"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Are there any signs of fluid accumulation in the lungs (pulmonary edema)?",
+          "options": {
+            "A": "Yes, there are signs",
+            "B": "Maybe, it's unclear",
+            "C": "No, there are no signs",
+            "D": "Only in the upper lobes"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 11,
+          "question_text": "What can be said about the presence of pleural effusions?",
+          "options": {
+            "A": "They are not present",
+            "B": "They are present",
+            "C": "Maybe, the report is unclear",
+            "D": "Only a small amount"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 12,
+          "question_text": "How would you describe the bony structures based on the report?",
+          "options": {
+            "A": "No significant abnormality",
+            "B": "Normal",
+            "C": "Abnormal",
+            "D": "Completely abnormal"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Is the report indicative of any lung infiltrates?",
+          "options": {
+            "A": "Yes, it is",
+            "B": "Only in one lung",
+            "C": "Maybe, it's unclear",
+            "D": "No, it is not"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 14,
+          "question_text": "What is the size of the heart as per the radiology report?",
+          "options": {
+            "A": "Normal",
+            "B": "Smaller than normal",
+            "C": "Larger than normal",
+            "D": "Abnormal"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 15,
+          "question_text": "How is the aorta described in the report?",
+          "options": {
+            "A": "Normal and straight",
+            "B": "Completely blocked",
+            "C": "Severely dilated",
+            "D": "Mildly tortuous"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 16,
+          "question_text": "Are there any signs of fluid in the pleural space?",
+          "options": {
+            "A": "Yes, there are",
+            "B": "Maybe, it's hard to tell",
+            "C": "No, there are not",
+            "D": "Only on one side"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 17,
+          "question_text": "What does the report say about pulmonary edema?",
+          "options": {
+            "A": "It is present",
+            "B": "Only in the lower lobes",
+            "C": "Maybe, it's unclear",
+            "D": "It is not present"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Is there any mention of bony abnormalities in the report?",
+          "options": {
+            "A": "No, no significant abnormalities",
+            "B": "Yes, significant abnormalities",
+            "C": "Maybe, it's unclear",
+            "D": "Only minor issues"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 19,
+          "question_text": "How are the lungs described?",
+          "options": {
+            "A": "Clear and without infiltrates",
+            "B": "Cloudy and infiltrated",
+            "C": "Small and effused",
+            "D": "Large and edematous"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Is an infiltrate seen in the lungs according to the report?",
+          "options": {
+            "A": "Yes, it is seen",
+            "B": "Maybe, it's hard to tell",
+            "C": "No, it is not seen",
+            "D": "Only in the upper lobes"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 21,
+          "question_text": "What is the condition of the heart size?",
+          "options": {
+            "A": "Normal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Unknown"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 22,
+          "question_text": "How would you describe the aorta?",
+          "options": {
+            "A": "Severely tortuous",
+            "B": "Not tortuous at all",
+            "C": "Completely normal",
+            "D": "Mildly tortuous"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Is there any evidence of pleural effusion?",
+          "options": {
+            "A": "Yes, significant effusion",
+            "B": "Maybe, it's unclear",
+            "C": "No, no effusion",
+            "D": "Only a small effusion"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 24,
+          "question_text": "What does the report indicate about bony structures?",
+          "options": {
+            "A": "No significant abnormalities",
+            "B": "Significant abnormalities",
+            "C": "Maybe, it's hard to tell",
+            "D": "Only minor abnormalities"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Are the lungs clear of any infiltrates?",
+          "options": {
+            "A": "No, they are not",
+            "B": "Only one lung is clear",
+            "C": "Maybe, it's unclear",
+            "D": "Yes, they are"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Is the heart of normal size according to the report?",
+          "options": {
+            "A": "No, it's not normal",
+            "B": "It's slightly enlarged",
+            "C": "Maybe, the report doesn't specify",
+            "D": "Yes, it's normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 27,
+          "question_text": "How is the aorta described in terms of its tortuosity?",
+          "options": {
+            "A": "Extremely tortuous",
+            "B": "Not tortuous",
+            "C": "Severely tortuous",
+            "D": "Mildly tortuous"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Is there any pulmonary edema?",
+          "options": {
+            "A": "Yes, there is",
+            "B": "Maybe, it's hard to tell",
+            "C": "No, there is not",
+            "D": "Only in the upper lobes"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Are there any pleural effusions?",
+          "options": {
+            "A": "No, there are not",
+            "B": "Yes, there are",
+            "C": "Maybe, it's unclear",
+            "D": "Only a small amount"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 30,
+          "question_text": "What can be said about the bony structures in the report?",
+          "options": {
+            "A": "They are significantly abnormal",
+            "B": "No significant abnormality is demonstrated",
+            "C": "They are completely normal",
+            "D": "Only minor issues are seen"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is the lung condition described as clear?",
+          "options": {
+            "A": "No, it's not clear",
+            "B": "Maybe, it's partially clear",
+            "C": "Yes, it's clear",
+            "D": "It's completely cloudy"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 32,
+          "question_text": "What is the heart size as per the radiology report?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Enlarged",
+            "C": "Normal",
+            "D": "Reduced"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 33,
+          "question_text": "How would you describe the condition of the aorta?",
+          "options": {
+            "A": "Mildly tortuous",
+            "B": "Severely dilated",
+            "C": "Completely blocked",
+            "D": "Normal and straight"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Is there any sign of fluid accumulation in the pleural space (pleural effusion)?",
+          "options": {
+            "A": "Yes, there is",
+            "B": "Only on one side",
+            "C": "Maybe, it's unclear",
+            "D": "No, there is not"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "What does the report say about the presence of pulmonary edema?",
+          "options": {
+            "A": "It is present",
+            "B": "Maybe, it's hard to tell",
+            "C": "It is not present",
+            "D": "Only in the lower lobes"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Are there any significant bony abnormalities?",
+          "options": {
+            "A": "Yes, there are",
+            "B": "Maybe, it's unclear",
+            "C": "No, there are not",
+            "D": "Only minor abnormalities"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 37,
+          "question_text": "How are the lungs described in the report?",
+          "options": {
+            "A": "Cloudy with infiltrates",
+            "B": "Small with effusion",
+            "C": "Clear without infiltrates",
+            "D": "Large with edema"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Is the aorta mildly tortuous?",
+          "options": {
+            "A": "Yes, it is",
+            "B": "No, it's not",
+            "C": "Maybe, the report is unclear",
+            "D": "It's severely tortuous"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 39,
+          "question_text": "What can be concluded about the heart, lungs, and bony structures from the report?",
+          "options": {
+            "A": "They all have significant abnormalities",
+            "B": "They are all completely normal",
+            "C": "The heart is enlarged, lungs are cloudy, and bony structures are abnormal",
+            "D": "The heart is normal, lungs are clear, and no significant bony abnormality is demonstrated"
+          },
+          "correct_answer": "D"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are adequately inflated. No focal airspace opacity, pleural effusion or pneumothorax. Normal cardiomediastinal silhouette. A small, gas-containing hiatal hernia is suggested. Degenerative changes are present at the spine.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs in terms of inflation as described in the radiology report?",
+          "options": {
+            "A": "Underinflated",
+            "B": "Overinflated",
+            "C": "Not mentioned",
+            "D": "Adequately inflated"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Are there any focal airspace opacities observed in the lungs according to the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes, few",
+            "C": "Yes, multiple",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 2,
+          "question_text": "Is a pleural effusion present as per the radiology report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 3,
+          "question_text": "Does the report mention the presence of a pneumothorax?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Suspected",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 4,
+          "question_text": "What is the description of the cardiomediastinal silhouette in the report?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 5,
+          "question_text": "What type of hernia is suggested by the radiology report?",
+          "options": {
+            "A": "Diaphragmatic hernia",
+            "B": "Umbilical hernia",
+            "C": "Inguinal hernia",
+            "D": "Hiatal hernia"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 6,
+          "question_text": "Is the suggested hiatal hernia described as containing gas?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Not specified"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 7,
+          "question_text": "What is the size of the hiatal hernia as described in the report?",
+          "options": {
+            "A": "Large",
+            "B": "Small",
+            "C": "Medium",
+            "D": "Not specified"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Are there any degenerative changes mentioned in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes, at the lungs",
+            "C": "Yes, at the heart",
+            "D": "Yes, at the spine"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 9,
+          "question_text": "In which part of the body are degenerative changes present according to the report?",
+          "options": {
+            "A": "Spine",
+            "B": "Cardiomediastinal area",
+            "C": "Lungs",
+            "D": "Abdomen"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Does the report indicate any issues with lung inflation that could suggest respiratory distress?",
+          "options": {
+            "A": "Yes",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 11,
+          "question_text": "Are there any signs of fluid accumulation in the pleural space as per the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Uncertain",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Is the presence of air in the pleural space (pneumothorax) ruled out by the report?",
+          "options": {
+            "A": "No",
+            "B": "Not evaluated",
+            "C": "Uncertain",
+            "D": "Yes"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 13,
+          "question_text": "What can be inferred about the heart's size and position from the description of the cardiomediastinal silhouette?",
+          "options": {
+            "A": "It is normal",
+            "B": "It is abnormal",
+            "C": "It is enlarged",
+            "D": "It is reduced"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Does the report suggest any abnormality in the diaphragm?",
+          "options": {
+            "A": "Yes, a large hernia",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Yes, a small hiatal hernia"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Is the hiatal hernia described as being large?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not specified"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "What is the nature of the content of the suggested hiatal hernia?",
+          "options": {
+            "A": "Solid",
+            "B": "Not specified",
+            "C": "Liquid",
+            "D": "Gas-containing"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Are degenerative changes at the spine indicative of a specific disease process?",
+          "options": {
+            "A": "Yes, a specific disease",
+            "B": "Possibly",
+            "C": "No, a general condition",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Does the report mention any acute findings in the lungs?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Is the cardiomediastinal silhouette abnormal in size or shape?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 20,
+          "question_text": "What is the significance of a normal cardiomediastinal silhouette in the context of this report?",
+          "options": {
+            "A": "It indicates heart disease",
+            "B": "It suggests a normal heart size and position",
+            "C": "It rules out heart disease",
+            "D": "It is insignificant"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 21,
+          "question_text": "Does the report indicate the presence of any hernia other than hiatal?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not specified"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Are there any signs of infection or inflammation in the lungs as per the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Is a small hiatal hernia considered a significant finding?",
+          "options": {
+            "A": "Possibly, depending on context",
+            "B": "No, never",
+            "C": "Yes, always",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 24,
+          "question_text": "Does the presence of degenerative changes at the spine imply a recent injury?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Can the report be used to rule out all types of lung disease?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Is the report suggestive of any chronic conditions affecting the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Does the report provide any information about the patient's respiratory function?",
+          "options": {
+            "A": "No, no information",
+            "B": "Yes, detailed information",
+            "C": "Possibly, some information",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Are there any indications of trauma to the chest as per the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Can the size of the hiatal hernia be considered small based on the report?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Not specified"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 30,
+          "question_text": "Does the report mention any abnormalities in the shape or size of the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is the cardiomediastinal silhouette relevant for assessing heart conditions?",
+          "options": {
+            "A": "No",
+            "B": "Possibly",
+            "C": "Yes",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Does the report indicate the presence of any masses in the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Are degenerative changes at the spine typically associated with aging?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Can a hiatal hernia cause symptoms even if it is small?",
+          "options": {
+            "A": "No",
+            "B": "Not mentioned",
+            "C": "Possibly",
+            "D": "Yes"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Does the report provide any information about the function of the diaphragm?",
+          "options": {
+            "A": "No, no information",
+            "B": "Yes, detailed information",
+            "C": "Possibly, some information",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Is the absence of pleural effusion significant in the context of this report?",
+          "options": {
+            "A": "No",
+            "B": "Possibly",
+            "C": "Yes",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Does the report suggest any need for further evaluation of the cardiomediastinal area?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Are there any indications of a recent spinal injury as per the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Does the report provide a comprehensive assessment of all body systems?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are hypoinflated. No focal airspace opacity, pleural effusion or pneumothorax. Normal cardiomediastinal silhouette. Surgical clips project over the right upper quadrant. Degenerative changes are present at the spine.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Hyperinflated",
+            "B": "Hypoinflated",
+            "C": "Normally inflated",
+            "D": "Overinflated"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Are there any focal airspace opacities present in the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Maybe",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What is the condition of the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 3,
+          "question_text": "Are there any pleural effusions present?",
+          "options": {
+            "A": "Yes",
+            "B": "Cannot be determined",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Is pneumothorax present?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Partially",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 5,
+          "question_text": "What is projecting over the right upper quadrant?",
+          "options": {
+            "A": "Surgical staples",
+            "B": "None of the above",
+            "C": "Medical tape",
+            "D": "Surgical clips"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 6,
+          "question_text": "Are there any degenerative changes mentioned in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes, at the spine",
+            "C": "Yes, at the lungs",
+            "D": "Yes, at the cardiomediastinal silhouette"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 7,
+          "question_text": "What type of changes are present at the spine?",
+          "options": {
+            "A": "Inflammatory",
+            "B": "Infectious",
+            "C": "Degenerative",
+            "D": "Traumatic"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Are the lungs hyperinflated or hypoinflated?",
+          "options": {
+            "A": "Hyperinflated",
+            "B": "Normally inflated",
+            "C": "Hypoinflated",
+            "D": "Both"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 9,
+          "question_text": "Is the cardiomediastinal silhouette abnormal?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Are surgical clips visible in the radiology report?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Maybe",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 11,
+          "question_text": "Where do the surgical clips project?",
+          "options": {
+            "A": "Left upper quadrant",
+            "B": "Right lower quadrant",
+            "C": "Left lower quadrant",
+            "D": "Right upper quadrant"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Are there any signs of pneumothorax?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Cannot be determined"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 13,
+          "question_text": "What is the status of the pleural space?",
+          "options": {
+            "A": "Effusion present",
+            "B": "Uncertain",
+            "C": "Partial effusion",
+            "D": "No effusion"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Are degenerative changes present at the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Maybe",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Where are the degenerative changes located?",
+          "options": {
+            "A": "Lungs",
+            "B": "Cardiomediastinal silhouette",
+            "C": "Abdomen",
+            "D": "Spine"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 16,
+          "question_text": "Is the lung inflation normal?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Uncertain",
+            "D": "Partially"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 17,
+          "question_text": "What is the condition of the lungs in terms of inflation?",
+          "options": {
+            "A": "Overinflated",
+            "B": "Hypoinflated",
+            "C": "Hyperinflated",
+            "D": "Normally inflated"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Are there any focal opacities in the lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Is the cardiomediastinal silhouette enlarged?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Are there any signs of pleural effusion?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Maybe",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 21,
+          "question_text": "What is the status of pneumothorax in the report?",
+          "options": {
+            "A": "Present",
+            "B": "Partial",
+            "C": "Uncertain",
+            "D": "Absent"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Are surgical staples mentioned in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 23,
+          "question_text": "What type of clips are mentioned in the report?",
+          "options": {
+            "A": "Surgical clips",
+            "B": "Medical clips",
+            "C": "Dental clips",
+            "D": "None of the above"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 24,
+          "question_text": "Where are the surgical clips projecting over?",
+          "options": {
+            "A": "Left lower quadrant",
+            "B": "Right lower quadrant",
+            "C": "Left upper quadrant",
+            "D": "Right upper quadrant"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Are there any inflammatory changes at the spine?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 26,
+          "question_text": "What type of changes are mentioned at the spine?",
+          "options": {
+            "A": "Degenerative",
+            "B": "Infectious",
+            "C": "Traumatic",
+            "D": "Inflammatory"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Is the lung condition described as hyperinflation?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Partially"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Are there any abnormalities in the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Are there any signs of medical tape in the radiology report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 30,
+          "question_text": "What is the condition of the lungs regarding airspace opacity?",
+          "options": {
+            "A": "No focal opacity",
+            "B": "Focal opacity present",
+            "C": "Diffuse opacity",
+            "D": "Partial opacity"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is pneumothorax mentioned as present in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Are there any pleural effusions mentioned in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Maybe",
+            "C": "No",
+            "D": "Uncertain"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 33,
+          "question_text": "What is the status of the cardiomediastinal silhouette in terms of normalcy?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Enlarged",
+            "C": "Normal",
+            "D": "Reduced"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Are there any degenerative changes mentioned at the cardiomediastinal silhouette?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Where do the surgical clips project according to the report?",
+          "options": {
+            "A": "Over the left upper quadrant",
+            "B": "Over the right lower quadrant",
+            "C": "Over the left lower quadrant",
+            "D": "Over the right upper quadrant"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Are there any signs of infection at the spine?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 37,
+          "question_text": "What is the nature of the changes at the spine?",
+          "options": {
+            "A": "Degenerative",
+            "B": "Infectious",
+            "C": "Traumatic",
+            "D": "Inflammatory"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Is the lung inflation described as normal in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Partially",
+            "C": "Uncertain",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Are there any focal airspace opacities, pleural effusions, or pneumothorax mentioned in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Maybe",
+            "D": "Uncertain"
+          },
+          "correct_answer": "A"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are hyperinflated, likely due to good inspiratory effort. No focal airspace opacity, pleural effusion or pneumothorax. No pulmonary nodules are appreciated. Normal cardiomediastinal silhouette. No evidence of lymphadenopathy. Normal imaged portion of the upper abdomen. No acute osseous findings.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the likely reason for the hyperinflation of the lungs?",
+          "options": {
+            "A": "Good inspiratory effort",
+            "B": "Poor inspiratory effort",
+            "C": "Presence of pulmonary nodules",
+            "D": "Pleural effusion"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Are there any focal airspace opacities present in the lungs?",
+          "options": {
+            "A": "No, none are present",
+            "B": "Yes, a single opacity",
+            "C": "Yes, multiple opacities",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 2,
+          "question_text": "Is there evidence of a pneumothorax in the report?",
+          "options": {
+            "A": "Yes, a large pneumothorax",
+            "B": "No, no pneumothorax",
+            "C": "Yes, a small pneumothorax",
+            "D": "Possibly, but unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 3,
+          "question_text": "What is the condition of the cardiomediastinal silhouette?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Are pulmonary nodules visible in the report?",
+          "options": {
+            "A": "No, none are appreciated",
+            "B": "Yes, a single nodule",
+            "C": "Yes, multiple nodules",
+            "D": "Possibly, but unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Is there any evidence of lymphadenopathy?",
+          "options": {
+            "A": "No, no evidence",
+            "B": "Yes, mild lymphadenopathy",
+            "C": "Yes, significant lymphadenopathy",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 6,
+          "question_text": "What is the condition of the imaged portion of the upper abdomen?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Reduced",
+            "C": "Enlarged",
+            "D": "Normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Are there any acute osseous findings mentioned?",
+          "options": {
+            "A": "Yes, multiple findings",
+            "B": "No, none are present",
+            "C": "Yes, a single finding",
+            "D": "Possibly, but unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Is pleural effusion present according to the report?",
+          "options": {
+            "A": "No, no effusion",
+            "B": "Yes, a small effusion",
+            "C": "Yes, a large effusion",
+            "D": "Possibly, but unclear"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 9,
+          "question_text": "What can be inferred about the patient's lung condition based on the hyperinflation?",
+          "options": {
+            "A": "The patient has a severe respiratory disease",
+            "B": "The patient has pneumonia",
+            "C": "The patient has made a good inspiratory effort",
+            "D": "The patient has a tumor"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 10,
+          "question_text": "Are there any indications of an abnormal cardiomediastinal silhouette size?",
+          "options": {
+            "A": "Yes, it is enlarged",
+            "B": "Yes, it is reduced",
+            "C": "Unable to determine",
+            "D": "No, it is normal"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 11,
+          "question_text": "Can pulmonary nodules be ruled out based on the report?",
+          "options": {
+            "A": "No, they cannot be ruled out",
+            "B": "Only small nodules can be ruled out",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, they can be ruled out"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Is the absence of lymphadenopathy significant?",
+          "options": {
+            "A": "Yes, it is significant",
+            "B": "No, it is not significant",
+            "C": "Possibly, but more information is needed",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 13,
+          "question_text": "What does the normal upper abdomen indicate?",
+          "options": {
+            "A": "The presence of a disease",
+            "B": "Abnormal digestive function",
+            "C": "Normal digestive function",
+            "D": "The absence of a disease"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 14,
+          "question_text": "Are acute osseous findings common in this type of report?",
+          "options": {
+            "A": "No, they are not common",
+            "B": "Yes, they are common",
+            "C": "Possibly, but more information is needed",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Can a pneumothorax be present without being mentioned in the report?",
+          "options": {
+            "A": "Yes, it is possible",
+            "B": "Possibly, but more information is needed",
+            "C": "No, it is not possible",
+            "D": "Only small pneumothoraces can be missed"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "What is the significance of no focal airspace opacity?",
+          "options": {
+            "A": "It indicates a severe disease",
+            "B": "It suggests the absence of certain lung conditions",
+            "C": "It indicates a mild disease",
+            "D": "It is insignificant"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Is the report comprehensive enough to rule out all lung conditions?",
+          "options": {
+            "A": "Yes, it is comprehensive",
+            "B": "Only for certain conditions",
+            "C": "Possibly, but more information is needed",
+            "D": "No, it is not comprehensive"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Can the presence of hyperinflation be used to diagnose a condition?",
+          "options": {
+            "A": "Yes, it can be used for diagnosis",
+            "B": "Possibly, but more information is needed",
+            "C": "No, it cannot be used for diagnosis",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Is the normal cardiomediastinal silhouette a good prognostic sign?",
+          "options": {
+            "A": "No, it is a bad sign",
+            "B": "Yes, it is a good sign",
+            "C": "Possibly, but more information is needed",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Are there any mentions of chronic osseous findings?",
+          "options": {
+            "A": "Yes, multiple findings",
+            "B": "No, none are mentioned",
+            "C": "Yes, a single finding",
+            "D": "Possibly, but unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 21,
+          "question_text": "Can the report be used to monitor the progression of a disease?",
+          "options": {
+            "A": "Only for certain diseases",
+            "B": "No, it cannot be used",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, it can be used"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Is the absence of pleural effusion significant?",
+          "options": {
+            "A": "No, it is not significant",
+            "B": "Only in certain contexts",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, it is significant"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 23,
+          "question_text": "What does the report suggest about the patient's overall lung health?",
+          "options": {
+            "A": "The patient has severe lung disease",
+            "B": "The patient's lungs appear healthy",
+            "C": "The patient has mild lung disease",
+            "D": "The patient's lung health is unclear"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 24,
+          "question_text": "Can the report be used to diagnose lymphadenopathy?",
+          "options": {
+            "A": "Yes, it can be used",
+            "B": "Possibly, but more information is needed",
+            "C": "No, it cannot be used",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Is the hyperinflation of the lungs a common finding?",
+          "options": {
+            "A": "Yes, it is common",
+            "B": "Possibly, but more information is needed",
+            "C": "No, it is not common",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 26,
+          "question_text": "What is the significance of no pulmonary nodules being appreciated?",
+          "options": {
+            "A": "It suggests the absence of certain lung conditions",
+            "B": "It indicates a mild disease",
+            "C": "It indicates a severe disease",
+            "D": "It is insignificant"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Can a normal cardiomediastinal silhouette be seen in healthy individuals?",
+          "options": {
+            "A": "No, it is only seen in diseased individuals",
+            "B": "Only in certain contexts",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, it can be seen in healthy individuals"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Is the report sufficient to rule out all types of pneumothorax?",
+          "options": {
+            "A": "No, it is not sufficient",
+            "B": "Yes, it is sufficient",
+            "C": "Possibly, but more information is needed",
+            "D": "Only for certain types of pneumothorax"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 29,
+          "question_text": "What does the absence of acute osseous findings indicate?",
+          "options": {
+            "A": "The presence of a chronic condition",
+            "B": "The absence of a chronic condition",
+            "C": "The absence of an acute condition",
+            "D": "The presence of an acute condition"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 30,
+          "question_text": "Can the report be used to monitor the progression of lymphadenopathy?",
+          "options": {
+            "A": "Yes, it can be used",
+            "B": "Only for certain types of lymphadenopathy",
+            "C": "Possibly, but more information is needed",
+            "D": "No, it cannot be used"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is the normal upper abdomen significant in the context of lung health?",
+          "options": {
+            "A": "No, it is not significant",
+            "B": "Yes, it is significant",
+            "C": "Possibly, but more information is needed",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 32,
+          "question_text": "What is the significance of no pleural effusion being present?",
+          "options": {
+            "A": "It indicates a severe disease",
+            "B": "It indicates a mild disease",
+            "C": "It is insignificant",
+            "D": "It suggests the absence of certain lung conditions"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Can the report be used to diagnose hyperinflation of the lungs?",
+          "options": {
+            "A": "Only in certain contexts",
+            "B": "No, it cannot be used",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, it can be used"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Is the normal cardiomediastinal silhouette a guarantee of good health?",
+          "options": {
+            "A": "Yes, it is a guarantee",
+            "B": "Possibly, but more information is needed",
+            "C": "No, it is not a guarantee",
+            "D": "Only in certain contexts"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 35,
+          "question_text": "What does the report suggest about the patient's respiratory effort?",
+          "options": {
+            "A": "The patient has poor respiratory effort",
+            "B": "The patient's respiratory effort is unclear",
+            "C": "The patient has good respiratory effort",
+            "D": "The patient's respiratory effort is not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Can the absence of pulmonary nodules be used to rule out cancer?",
+          "options": {
+            "A": "Yes, it can be used",
+            "B": "Only in certain contexts",
+            "C": "Possibly, but more information is needed",
+            "D": "No, it cannot be used"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Is the report comprehensive enough to diagnose all lung conditions?",
+          "options": {
+            "A": "Yes, it is comprehensive",
+            "B": "Only for certain conditions",
+            "C": "Possibly, but more information is needed",
+            "D": "No, it is not comprehensive"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 38,
+          "question_text": "What is the significance of the normal imaged portion of the upper abdomen?",
+          "options": {
+            "A": "It suggests the absence of certain abdominal conditions",
+            "B": "It indicates a mild disease",
+            "C": "It indicates a severe disease",
+            "D": "It is insignificant"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Can the report be used to monitor the progression of hyperinflation?",
+          "options": {
+            "A": "Only for certain types of hyperinflation",
+            "B": "No, it cannot be used",
+            "C": "Possibly, but more information is needed",
+            "D": "Yes, it can be used"
+          },
+          "correct_answer": "D"
+        }
+      ]
+    },
+    {
+      "report": "PA and lateral views of the chest. No pleural effusion or pneumothorax. There is patchy airspace disease in the right lower lobe. The left lung is clear. Cardiac silhouette is within normal limits. Osseous structures are intact.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the presence of pleural effusion in the given radiology report?",
+          "options": {
+            "A": "Absent",
+            "B": "Present",
+            "C": "Uncertain",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is pneumothorax observed in the radiology report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 2,
+          "question_text": "Which lobe of the lung shows patchy airspace disease?",
+          "options": {
+            "A": "Left upper lobe",
+            "B": "Left lower lobe",
+            "C": "Right lower lobe",
+            "D": "Right upper lobe"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 3,
+          "question_text": "What is the condition of the left lung according to the report?",
+          "options": {
+            "A": "Diseased",
+            "B": "Obstructed",
+            "C": "Clear",
+            "D": "Collapsed"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Are there any abnormalities mentioned in the cardiac silhouette?",
+          "options": {
+            "A": "Yes",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 5,
+          "question_text": "What is the size of the cardiac silhouette in relation to normal limits?",
+          "options": {
+            "A": "Enlarged",
+            "B": "Within normal limits",
+            "C": "Reduced",
+            "D": "Uncertain"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 6,
+          "question_text": "Are the osseous structures intact according to the report?",
+          "options": {
+            "A": "No",
+            "B": "Partially",
+            "C": "Yes",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Which of the following conditions is NOT mentioned in the report?",
+          "options": {
+            "A": "Pneumothorax",
+            "B": "Osseous fracture",
+            "C": "Cardiac abnormality",
+            "D": "Pleural effusion"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 8,
+          "question_text": "In which views of the chest was the patchy airspace disease observed?",
+          "options": {
+            "A": "Both PA and lateral views",
+            "B": "Lateral view only",
+            "C": "PA view only",
+            "D": "Not specified"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 9,
+          "question_text": "Is the right lung completely clear of any disease?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 10,
+          "question_text": "What type of disease is present in the right lower lobe?",
+          "options": {
+            "A": "Interstitial",
+            "B": "Vascular",
+            "C": "Airspace",
+            "D": "Lymphatic"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 11,
+          "question_text": "Are there any signs of lung collapse mentioned in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Which of the following is a finding in the left lung?",
+          "options": {
+            "A": "Clear",
+            "B": "Patchy airspace disease",
+            "C": "Pleural effusion",
+            "D": "Pneumothorax"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Is the cardiac silhouette enlarged?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 14,
+          "question_text": "What can be inferred about the osseous structures from the report?",
+          "options": {
+            "A": "They are intact",
+            "B": "They are fractured",
+            "C": "They are diseased",
+            "D": "They are not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Are both lungs clear of disease?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "In which part of the lung is the airspace disease NOT present?",
+          "options": {
+            "A": "Right lower lobe",
+            "B": "Right upper lobe",
+            "C": "Left lung",
+            "D": "Both lungs"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 17,
+          "question_text": "What is the status of pneumothorax in the given report?",
+          "options": {
+            "A": "Present",
+            "B": "Not mentioned",
+            "C": "Uncertain",
+            "D": "Absent"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Is there any mention of a fracture in the osseous structures?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Which of the following is NOT a finding in the right lung?",
+          "options": {
+            "A": "Pleural effusion",
+            "B": "Patchy airspace disease",
+            "C": "Clear",
+            "D": "Pneumothorax"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 20,
+          "question_text": "What views of the chest were taken?",
+          "options": {
+            "A": "PA view only",
+            "B": "Lateral view only",
+            "C": "Oblique views",
+            "D": "PA and lateral views"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 21,
+          "question_text": "Is the left lung affected by any disease according to the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 22,
+          "question_text": "What is the nature of the disease in the right lower lobe?",
+          "options": {
+            "A": "Focal",
+            "B": "Patchy",
+            "C": "Diffuse",
+            "D": "Infiltrative"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Are there any signs of cardiac abnormality mentioned?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 24,
+          "question_text": "Is the right lower lobe clear of disease?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Which lung lobe shows no evidence of disease?",
+          "options": {
+            "A": "All of the above (except right lower lobe)",
+            "B": "Right lower lobe",
+            "C": "Left lower lobe",
+            "D": "Right upper lobe"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 26,
+          "question_text": "What can be said about the presence of pleural effusion and pneumothorax?",
+          "options": {
+            "A": "Both are present",
+            "B": "One is present, one is absent",
+            "C": "Both are absent",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Is there any disease present in the left lung?",
+          "options": {
+            "A": "Yes",
+            "B": "Not mentioned",
+            "C": "Uncertain",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Which of the following conditions is present in the right lower lobe?",
+          "options": {
+            "A": "Interstitial disease",
+            "B": "Lymphatic disease",
+            "C": "Vascular disease",
+            "D": "Airspace disease"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Are the osseous structures normal?",
+          "options": {
+            "A": "Uncertain",
+            "B": "No",
+            "C": "Yes",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 30,
+          "question_text": "Is pneumothorax or pleural effusion mentioned as present?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 31,
+          "question_text": "What type of airspace disease is present in the right lower lobe?",
+          "options": {
+            "A": "Focal",
+            "B": "Patchy",
+            "C": "Diffuse",
+            "D": "Infiltrative"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Is the cardiac silhouette normal in size?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Uncertain",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Are there any fractures in the osseous structures?",
+          "options": {
+            "A": "Yes",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Which of the following is a characteristic of the left lung?",
+          "options": {
+            "A": "Diseased",
+            "B": "Obstructed",
+            "C": "Clear",
+            "D": "Collapsed"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Is the right lung completely free of any abnormalities?",
+          "options": {
+            "A": "Yes",
+            "B": "Uncertain",
+            "C": "No",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 36,
+          "question_text": "What is the status of the osseous structures according to the report?",
+          "options": {
+            "A": "Intact",
+            "B": "Fractured",
+            "C": "Diseased",
+            "D": "Not mentioned"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Are both pleural effusion and pneumothorax absent?",
+          "options": {
+            "A": "Possibly",
+            "B": "No",
+            "C": "Yes",
+            "D": "Not evaluated"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Which part of the lung has patchy airspace disease?",
+          "options": {
+            "A": "Left lung",
+            "B": "Right lung",
+            "C": "Left lower lobe",
+            "D": "Right lower lobe"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Is the cardiac silhouette within normal limits?",
+          "options": {
+            "A": "No",
+            "B": "Not evaluated",
+            "C": "Possibly",
+            "D": "Yes"
+          },
+          "correct_answer": "D"
+        }
+      ]
+    },
+    {
+      "report": "The lungs are hyperinflated. No pneumothorax. There is blunting of the left costophrenic angle with density in the posterior costophrenic angle, consistent with small left pleural effusion. There is also density in the right posterior costophrenic angle, consistent with small right pleural effusion. There is cardiomegaly. Appropriate appearance of the pulmonary vascularity. No acute osseous findings. Stable right internal jugular double-lumen catheter.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the condition of the lungs according to the radiology report?",
+          "options": {
+            "A": "Hypoinflated",
+            "B": "Normal inflation",
+            "C": "Hyperinflated",
+            "D": "Atelectasis"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 1,
+          "question_text": "Is there a pneumothorax present in the radiology report?",
+          "options": {
+            "A": "No",
+            "B": "Yes, unilateral",
+            "C": "Yes, bilateral",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What is the finding at the left costophrenic angle?",
+          "options": {
+            "A": "Normal",
+            "B": "Blunting with no density",
+            "C": "Fracture",
+            "D": "Blunting with density, consistent with small pleural effusion"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 3,
+          "question_text": "Which side has a small pleural effusion according to the report?",
+          "options": {
+            "A": "Only right side",
+            "B": "Both sides",
+            "C": "Only left side",
+            "D": "Neither side"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 4,
+          "question_text": "What is the condition of the heart according to the radiology report?",
+          "options": {
+            "A": "Normal size",
+            "B": "Pericardial effusion",
+            "C": "Cardiomegaly",
+            "D": "Cardiac tamponade"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 5,
+          "question_text": "What is the appearance of the pulmonary vascularity?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Increased",
+            "C": "Appropriate",
+            "D": "Decreased"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 6,
+          "question_text": "Are there any acute osseous findings in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 7,
+          "question_text": "What type of catheter is present in the right internal jugular?",
+          "options": {
+            "A": "Single-lumen",
+            "B": "Quad-lumen",
+            "C": "Triple-lumen",
+            "D": "Double-lumen"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Is the right internal jugular double-lumen catheter stable?",
+          "options": {
+            "A": "No",
+            "B": "Possibly",
+            "C": "Yes",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 9,
+          "question_text": "In which location is density seen, consistent with a small pleural effusion on the right side?",
+          "options": {
+            "A": "Posterior costophrenic angle",
+            "B": "Anterior costophrenic angle",
+            "C": "Apical region",
+            "D": "Basilar region"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 10,
+          "question_text": "What is the significance of blunting of the costophrenic angle?",
+          "options": {
+            "A": "Normal variant",
+            "B": "Indicates pneumonia",
+            "C": "Indicates a large pleural effusion",
+            "D": "Indicates a small pleural effusion"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 11,
+          "question_text": "How many pleural effusions are mentioned in the report?",
+          "options": {
+            "A": "One",
+            "B": "Three",
+            "C": "Two",
+            "D": "Four"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 12,
+          "question_text": "On which side is the costophrenic angle blunted?",
+          "options": {
+            "A": "Right",
+            "B": "Neither",
+            "C": "Both",
+            "D": "Left"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Is there any mention of a pericardial effusion?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 14,
+          "question_text": "What is the condition of the pulmonary vascularity in relation to being acute?",
+          "options": {
+            "A": "Acute",
+            "B": "Appropriate",
+            "C": "Chronic",
+            "D": "Abnormal"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Are there any findings of atelectasis in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 16,
+          "question_text": "Is the size of the heart normal according to the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 17,
+          "question_text": "What is the location of the density consistent with a small pleural effusion on the left side?",
+          "options": {
+            "A": "Posterior costophrenic angle",
+            "B": "Anterior costophrenic angle",
+            "C": "Apical region",
+            "D": "Basilar region"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 18,
+          "question_text": "Is there a mention of any cardiac tamponade in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 19,
+          "question_text": "How is the stability of the right internal jugular catheter described?",
+          "options": {
+            "A": "Stable",
+            "B": "Unstable",
+            "C": "Possibly unstable",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Are there any osseous findings mentioned in the report?",
+          "options": {
+            "A": "Yes, acute",
+            "B": "No",
+            "C": "Yes, chronic",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 21,
+          "question_text": "What type of findings are described for the pulmonary vascularity?",
+          "options": {
+            "A": "Abnormal",
+            "B": "Decreased",
+            "C": "Increased",
+            "D": "Appropriate"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Is there a pneumothorax on the left side?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Is the heart size described as normal in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 24,
+          "question_text": "What is the nature of the pleural effusions described?",
+          "options": {
+            "A": "Small",
+            "B": "Large",
+            "C": "Moderate",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Are there any findings of pneumonia in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Is the right internal jugular catheter described as single-lumen?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 27,
+          "question_text": "What is the condition of the lungs in terms of inflation?",
+          "options": {
+            "A": "Hyperinflated",
+            "B": "Hypoinflated",
+            "C": "Normally inflated",
+            "D": "Atelectatic"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 28,
+          "question_text": "Are there any acute findings in the osseous structures?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Is there a description of the heart being of normal size?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 30,
+          "question_text": "What is the location of the small pleural effusion on the right?",
+          "options": {
+            "A": "Posterior costophrenic angle",
+            "B": "Anterior costophrenic angle",
+            "C": "Apical region",
+            "D": "Basilar region"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Is cardiomegaly present according to the report?",
+          "options": {
+            "A": "Possibly",
+            "B": "No",
+            "C": "Yes",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Are there any findings of a large pleural effusion?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 33,
+          "question_text": "What is the nature of the pulmonary vascularity described in the report?",
+          "options": {
+            "A": "Appropriate",
+            "B": "Abnormal",
+            "C": "Increased",
+            "D": "Decreased"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Is the catheter in the right internal jugular vein single-lumen?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Are there any signs of cardiac tamponade in the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 36,
+          "question_text": "What is the condition of the costophrenic angles according to the report?",
+          "options": {
+            "A": "Normal",
+            "B": "Blunted on the left with density, consistent with small pleural effusion",
+            "C": "Blunted on both sides",
+            "D": "Blunted on the left"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Is there any mention of a pericardial effusion in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Are the pleural effusions described as bilateral?",
+          "options": {
+            "A": "Unable to determine",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Yes"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Is the stability of the catheter in the right internal jugular vein mentioned?",
+          "options": {
+            "A": "No",
+            "B": "Yes, it is unstable",
+            "C": "Yes, it is stable",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        }
+      ]
+    },
+    {
+      "report": "The lung volumes are low. The cardiomediastinal silhouette is borderline enlarged. There is a large hiatal hernia. There is a moderate right pleural effusion. There is atelectasis at the right lung base. No consolidation, pulmonary edema, or pneumothorax. Surgical clips are noted in the left upper quadrant. The osseous structures are intact.",
+      "questions": [
+        {
+          "question_id": 0,
+          "question_text": "What is the status of the lung volumes in the radiology report?",
+          "options": {
+            "A": "Normal",
+            "B": "High",
+            "C": "Unable to determine",
+            "D": "Low"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 1,
+          "question_text": "How would you describe the cardiomediastinal silhouette based on the report?",
+          "options": {
+            "A": "Significantly enlarged",
+            "B": "Reduced",
+            "C": "Normal",
+            "D": "Borderline enlarged"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 2,
+          "question_text": "What type of hernia is mentioned in the report?",
+          "options": {
+            "A": "Hiatal hernia",
+            "B": "Diaphragmatic hernia",
+            "C": "Inguinal hernia",
+            "D": "Umbilical hernia"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 3,
+          "question_text": "Which side of the pleural effusion is described as moderate?",
+          "options": {
+            "A": "Left",
+            "B": "Bilateral",
+            "C": "Right",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 4,
+          "question_text": "Where is the atelectasis located according to the report?",
+          "options": {
+            "A": "Left lung base",
+            "B": "Diffuse throughout both lungs",
+            "C": "Bilateral lung bases",
+            "D": "Right lung base"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 5,
+          "question_text": "Is there any consolidation mentioned in the report?",
+          "options": {
+            "A": "Yes, significant consolidation",
+            "B": "No consolidation",
+            "C": "Yes, minimal consolidation",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 6,
+          "question_text": "Is pulmonary edema present according to the report?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 7,
+          "question_text": "Is a pneumothorax mentioned in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 8,
+          "question_text": "Where are the surgical clips noted in the report?",
+          "options": {
+            "A": "Left upper quadrant",
+            "B": "Right upper quadrant",
+            "C": "Right lower quadrant",
+            "D": "Left lower quadrant"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 9,
+          "question_text": "What is the condition of the osseous structures according to the report?",
+          "options": {
+            "A": "Fractured",
+            "B": "Degenerated",
+            "C": "Intact",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 10,
+          "question_text": "How many pleural effusions are described in the report?",
+          "options": {
+            "A": "Three",
+            "B": "Two",
+            "C": "One",
+            "D": "None"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 11,
+          "question_text": "Which lung is affected by atelectasis?",
+          "options": {
+            "A": "Right lung",
+            "B": "Left lung",
+            "C": "Both lungs",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 12,
+          "question_text": "Is the hiatal hernia described as small or large?",
+          "options": {
+            "A": "Small",
+            "B": "Medium",
+            "C": "Large",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 13,
+          "question_text": "Are there any signs of pulmonary edema or consolidation?",
+          "options": {
+            "A": "Yes, both are present",
+            "B": "No, neither is present",
+            "C": "Yes, one of them is present",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": 14,
+          "question_text": "What is the location of the atelectasis in relation to the lung?",
+          "options": {
+            "A": "Apex",
+            "B": "Middle",
+            "C": "Base",
+            "D": "Diffuse"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 15,
+          "question_text": "Are surgical clips present in the report?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 16,
+          "question_text": "In which quadrant are the surgical clips located?",
+          "options": {
+            "A": "Right lower quadrant",
+            "B": "Left lower quadrant",
+            "C": "Right upper quadrant",
+            "D": "Left upper quadrant"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 17,
+          "question_text": "Is the cardiomediastinal silhouette significantly enlarged?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 18,
+          "question_text": "What is the size of the right pleural effusion?",
+          "options": {
+            "A": "Small",
+            "B": "Large",
+            "C": "Moderate",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 19,
+          "question_text": "Are the lung volumes within the normal range?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 20,
+          "question_text": "Is there any mention of a diaphragmatic hernia?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 21,
+          "question_text": "How would you describe the size of the hiatal hernia?",
+          "options": {
+            "A": "Large",
+            "B": "Medium",
+            "C": "Small",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 22,
+          "question_text": "Are there any fractures in the osseous structures?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 23,
+          "question_text": "Is atelectasis present in both lungs?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 24,
+          "question_text": "Where is the hiatal hernia located?",
+          "options": {
+            "A": "Unable to determine",
+            "B": "In the abdominal cavity",
+            "C": "At the lung bases",
+            "D": "In the thoracic cavity"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 25,
+          "question_text": "Is pneumothorax present on either side?",
+          "options": {
+            "A": "No",
+            "B": "Yes",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 26,
+          "question_text": "Are the osseous structures described as degenerated?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 27,
+          "question_text": "Is there a pleural effusion on the left side?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Unable to determine",
+            "D": "Possibly"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 28,
+          "question_text": "What is the condition of the lung volumes?",
+          "options": {
+            "A": "Low",
+            "B": "Normal",
+            "C": "High",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 29,
+          "question_text": "Are there any signs of pulmonary issues such as edema or consolidation?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 30,
+          "question_text": "Is the cardiomediastinal silhouette normal in size?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 31,
+          "question_text": "Are surgical clips noted in the report?",
+          "options": {
+            "A": "No",
+            "B": "Possibly",
+            "C": "Yes",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 32,
+          "question_text": "Where are the surgical clips located in relation to the abdominal quadrants?",
+          "options": {
+            "A": "Left upper quadrant",
+            "B": "Right upper quadrant",
+            "C": "Right lower quadrant",
+            "D": "Left lower quadrant"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 33,
+          "question_text": "Is atelectasis mentioned in the report?",
+          "options": {
+            "A": "No",
+            "B": "Possibly",
+            "C": "Yes",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 34,
+          "question_text": "Is the hiatal hernia small?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 35,
+          "question_text": "Are the osseous structures intact?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 36,
+          "question_text": "Is there a right pleural effusion?",
+          "options": {
+            "A": "Yes",
+            "B": "No",
+            "C": "Possibly",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": 37,
+          "question_text": "Is the lung volume normal?",
+          "options": {
+            "A": "Yes",
+            "B": "Possibly",
+            "C": "No",
+            "D": "Unable to determine"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": 38,
+          "question_text": "Are there any fractures noted in the osseous structures?",
+          "options": {
+            "A": "Yes",
+            "B": "Unable to determine",
+            "C": "Possibly",
+            "D": "No"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": 39,
+          "question_text": "Is pneumothorax or pulmonary edema present?",
+          "options": {
+            "A": "Yes, one of them is present",
+            "B": "Yes, both are present",
+            "C": "Unable to determine",
+            "D": "No, neither is present"
+          },
+          "correct_answer": "D"
+        }
+      ]
+    }
+  ]
+}

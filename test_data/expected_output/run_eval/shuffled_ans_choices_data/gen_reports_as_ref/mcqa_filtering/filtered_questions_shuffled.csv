@@ -1,0 +1,119 @@
+Index,Report_ID,Question_ID,Question_Text,Options,Predicted_Answer_with_report,Correct_Answer,Predicted_Answer_without_report
+0,0,0,What is the condition of the lungs according to the radiology report?,"{'A': 'Obstructed', 'B': 'Inflamed', 'C': 'Cloudy with effusion', 'D': 'Clear'}",A,D,B
+2,0,2,What can be said about the presence of effusion in the patient's lungs?,"{'A': 'It is present bilaterally', 'B': 'There is no effusion', 'C': 'It is present unilaterally', 'D': 'The report does not mention effusion'}",A,B,C
+5,0,5,Is pneumothorax mentioned in the report as being present?,"{'A': 'Not mentioned', 'B': 'Maybe', 'C': 'Yes', 'D': 'No'}",A,D,B
+8,0,8,Can you confirm the presence of effusion based on the report?,"{'A': 'The report does not address effusion', 'B': 'No, it is not present', 'C': 'Yes, it is present', 'D': 'Maybe, the report is unclear'}",D,B,B
+9,0,9,How does the report describe the condition of the lungs and surrounding areas?,"{'A': 'Abnormal and diseased', 'B': 'Inflamed and obstructed', 'C': 'Normal and clear', 'D': 'The report does not provide enough information'}",D,C,A
+16,0,16,What is the condition of the lungs as described in the report?,"{'A': 'Clear and healthy', 'B': 'Inflamed and obstructed', 'C': 'Diseased and cloudy', 'D': 'The report does not describe the condition of the lungs'}",D,A,B
+20,0,20,Is pneumothorax present according to the radiology report?,"{'A': 'The report does not mention pneumothorax', 'B': 'Yes, it is present', 'C': 'No, it is not present', 'D': 'Maybe, the report is unclear'}",A,C,B
+23,0,23,Can you confirm the absence of effusion based on the report?,"{'A': 'Maybe, the report is unclear', 'B': 'No, the absence cannot be confirmed', 'C': 'The report does not mention effusion', 'D': 'Yes, the absence can be confirmed'}",A,D,B
+26,0,26,What does the report confirm about pneumothorax?,"{'A': 'It is present', 'B': 'It might be present', 'C': 'It is not present', 'D': 'The report does not confirm anything about pneumothorax'}",A,C,B
+31,0,31,What is the condition of the lungs as stated in the report?,"{'A': 'Diseased', 'B': 'The report does not describe the condition of the lungs', 'C': 'Inflamed', 'D': 'Clear'}",A,D,D
+32,0,32,Does the report indicate the presence of effusion?,"{'A': 'Maybe, the report is unclear', 'B': 'The report does not address effusion', 'C': 'No, it does not', 'D': 'Yes, it does'}",A,C,B
+35,0,35,Is pneumothorax mentioned as being absent in the report?,"{'A': 'Yes, it is mentioned as being absent', 'B': 'No, it is not mentioned as being absent', 'C': 'The report does not mention pneumothorax', 'D': 'Maybe, the report is unclear'}",A,A,C
+36,0,36,What does the report say about the lungs' clarity?,"{'A': 'The report does not mention lung clarity', 'B': 'They are clear', 'C': 'They are not clear', 'D': 'The clarity is uncertain'}",A,B,D
+37,0,37,Does the report mention any issues with the cardiomediastinal area?,"{'A': 'No, it does not mention issues', 'B': 'The report does not address the cardiomediastinal area', 'C': 'Yes, it mentions issues', 'D': 'Maybe, the report is unclear'}",A,A,B
+38,0,38,Can the absence of effusion be confirmed based on the report?,"{'A': 'No, it cannot be confirmed', 'B': 'The report does not mention effusion', 'C': 'Yes, it can be confirmed', 'D': 'Maybe, the report is unclear'}",C,C,A
+44,1,4,Are the lungs described as having any abnormalities?,"{'A': 'The report does not specify', 'B': 'Yes, several', 'C': 'Yes, a few', 'D': 'No'}",A,D,D
+49,1,9,How does the report describe the condition of the lungs and surrounding areas?,"{'A': 'Normal and clear', 'B': 'Abnormal and diseased', 'C': 'Inflamed and obstructed', 'D': 'The report does not provide enough information'}",A,A,B
+55,1,15,How would you describe the lungs based on the radiology report?,"{'A': 'Diseased and cloudy', 'B': 'Clear and healthy', 'C': 'The report does not provide enough information', 'D': 'Inflamed and obstructed'}",A,B,D
+58,1,18,What can be inferred about the patient's lung condition from the report?,"{'A': ""The patient's lungs are clear and healthy"", 'B': 'The patient has a serious lung condition', 'C': 'The patient might have a lung condition', 'D': 'The report does not provide enough information'}",D,A,B
+60,1,20,Does the report confirm the absence of pneumothorax?,"{'A': 'No, it does not confirm absence', 'B': 'The report does not mention pneumothorax', 'C': 'Maybe, the report is unclear', 'D': 'Yes, it confirms absence'}",D,D,A
+63,1,23,Can you determine the presence or absence of effusion from the report?,"{'A': 'Yes, effusion is present', 'B': 'Maybe, the report is not clear', 'C': 'Yes, effusion is absent', 'D': 'The report does not address effusion'}",D,C,B
+67,1,27,How would you describe the condition of the lungs based on the report?,"{'A': 'Inflamed', 'B': 'The report does not provide enough information', 'C': 'Diseased and obstructed', 'D': 'Clear and healthy'}",D,D,B
+73,1,33,Does the report indicate the presence of any lung conditions?,"{'A': 'No, no conditions are present', 'B': 'Yes, a condition is present', 'C': 'Maybe, the report is unclear', 'D': 'The report does not provide enough information'}",A,A,B
+74,1,34,Can you determine if the lungs are clear based on the report?,"{'A': 'The report does not address lung clarity', 'B': 'Maybe, the report is unclear', 'C': 'Yes, the lungs are clear', 'D': 'No, the lungs are not clear'}",D,C,B
+75,1,35,Is the cardiomediastinal silhouette described as abnormal?,"{'A': 'The report does not mention the cardiomediastinal silhouette', 'B': 'Yes', 'C': 'No', 'D': 'Maybe'}",A,C,B
+79,1,39,Does the report indicate that the lungs are healthy and clear?,"{'A': 'Maybe, the report is unclear', 'B': 'Yes, the report indicates the lungs are healthy and clear', 'C': 'The report does not provide enough information', 'D': 'No, the report does not indicate this'}",A,B,B
+82,2,2,What can be said about the presence of effusion in the patient's lungs?,"{'A': 'There is no effusion', 'B': 'It is present bilaterally', 'C': 'It is present unilaterally', 'D': 'The report does not mention effusion'}",D,A,B
+84,2,4,Are the lungs described as having any abnormalities?,"{'A': 'Yes, a few', 'B': 'Yes, several', 'C': 'No', 'D': 'The report does not specify'}",A,C,D
+85,2,5,Is pneumothorax mentioned in the report as being present?,"{'A': 'Yes', 'B': 'Maybe', 'C': 'Not mentioned', 'D': 'No'}",D,D,B
+88,2,8,Can you confirm the presence of effusion based on the report?,"{'A': 'The report does not address effusion', 'B': 'Maybe, the report is unclear', 'C': 'No, it is not present', 'D': 'Yes, it is present'}",D,C,B
+89,2,9,How does the report describe the condition of the lungs and surrounding areas?,"{'A': 'Inflamed and obstructed', 'B': 'Normal and clear', 'C': 'Abnormal and diseased', 'D': 'The report does not provide enough information'}",C,B,A
+94,2,14,Can you determine if there is an effusion based on the report?,"{'A': 'Yes, there is an effusion', 'B': 'No, there is no effusion', 'C': 'The report does not address effusion', 'D': 'Maybe, the report is not clear'}",D,B,B
+96,2,16,Is the cardiomediastinal silhouette described as remarkable?,"{'A': 'No', 'B': 'Yes', 'C': 'Maybe', 'D': 'The report does not mention the cardiomediastinal silhouette'}",A,A,D
+98,2,18,What can be inferred about the patient's lung condition from the report?,"{'A': 'The patient has a serious lung condition', 'B': 'The patient might have a lung condition', 'C': 'The report does not provide enough information', 'D': ""The patient's lungs are clear and healthy""}",A,D,D
+100,2,20,Does the report confirm the absence of pneumothorax?,"{'A': 'The report does not mention pneumothorax', 'B': 'No, it does not confirm absence', 'C': 'Yes, it confirms absence', 'D': 'Maybe, the report is unclear'}",D,C,A
+103,2,23,Can you determine the presence or absence of effusion from the report?,"{'A': 'Maybe, the report is not clear', 'B': 'The report does not address effusion', 'C': 'Yes, effusion is present', 'D': 'Yes, effusion is absent'}",A,D,D
+107,2,27,How would you describe the condition of the lungs based on the report?,"{'A': 'Inflamed', 'B': 'The report does not provide enough information', 'C': 'Diseased and obstructed', 'D': 'Clear and healthy'}",D,D,B
+109,2,29,Can you confirm the absence of pneumothorax and effusion from the report?,"{'A': 'The report does not mention these conditions', 'B': 'Maybe, the report is unclear', 'C': 'No, the report does not confirm absence', 'D': 'Yes, the report confirms absence'}",A,D,B
+113,2,33,Does the report indicate the presence of any lung conditions?,"{'A': 'Maybe, the report is unclear', 'B': 'Yes, a condition is present', 'C': 'No, no conditions are present', 'D': 'The report does not provide enough information'}",A,C,B
+114,2,34,Can you determine if the lungs are clear based on the report?,"{'A': 'Maybe, the report is unclear', 'B': 'No, the lungs are not clear', 'C': 'The report does not address lung clarity', 'D': 'Yes, the lungs are clear'}",D,D,B
+119,2,39,Does the report indicate that the lungs are healthy and clear?,"{'A': 'Maybe, the report is unclear', 'B': 'Yes, the report indicates the lungs are healthy and clear', 'C': 'The report does not provide enough information', 'D': 'No, the report does not indicate this'}",A,B,B
+122,3,2,What is the size of the heart as described in the report?,"{'A': 'Enlarged', 'B': 'Normal', 'C': 'Abnormal', 'D': 'Reduced'}",A,B,C
+131,3,11,What can be said about the presence of pleural effusions?,"{'A': 'They are present', 'B': 'Only a small amount', 'C': 'Maybe, the report is unclear', 'D': 'They are not present'}",A,D,B
+141,3,21,What is the condition of the heart size?,"{'A': 'Normal', 'B': 'Reduced', 'C': 'Enlarged', 'D': 'Unknown'}",A,A,C
+149,3,29,Are there any pleural effusions?,"{'A': 'No, there are not', 'B': 'Only a small amount', 'C': ""Maybe, it's unclear"", 'D': 'Yes, there are'}",A,A,B
+151,3,31,Is the lung condition described as clear?,"{'A': ""Yes, it's clear"", 'B': ""No, it's not clear"", 'C': ""Maybe, it's partially clear"", 'D': ""It's completely cloudy""}",C,A,A
+160,4,0,What is the condition of the lungs in terms of inflation as described in the radiology report?,"{'A': 'Overinflated', 'B': 'Underinflated', 'C': 'Adequately inflated', 'D': 'Not mentioned'}",D,C,C
+163,4,3,Does the report mention the presence of a pneumothorax?,"{'A': 'No', 'B': 'Not mentioned', 'C': 'Suspected', 'D': 'Yes'}",A,A,B
+166,4,6,Is the suggested hiatal hernia described as containing gas?,"{'A': 'No', 'B': 'Possibly', 'C': 'Yes', 'D': 'Not specified'}",A,C,B
+167,4,7,What is the size of the hiatal hernia as described in the report?,"{'A': 'Small', 'B': 'Large', 'C': 'Medium', 'D': 'Not specified'}",B,A,D
+168,4,8,Are there any degenerative changes mentioned in the report?,"{'A': 'No', 'B': 'Yes, at the spine', 'C': 'Yes, at the lungs', 'D': 'Yes, at the heart'}",D,B,A
+172,4,12,Is the presence of air in the pleural space (pneumothorax) ruled out by the report?,"{'A': 'Yes', 'B': 'No', 'C': 'Not evaluated', 'D': 'Uncertain'}",D,A,A
+174,4,14,Does the report suggest any abnormality in the diaphragm?,"{'A': 'Yes, a large hernia', 'B': 'Yes, a small hiatal hernia', 'C': 'No', 'D': 'Possibly'}",D,B,C
+175,4,15,Is the hiatal hernia described as being large?,"{'A': 'No', 'B': 'Yes', 'C': 'Not specified', 'D': 'Uncertain'}",C,A,D
+178,4,18,Does the report mention any acute findings in the lungs?,"{'A': 'Not evaluated', 'B': 'Yes', 'C': 'No', 'D': 'Possibly'}",A,C,B
+200,5,0,What is the condition of the lungs according to the radiology report?,"{'A': 'Normally inflated', 'B': 'Overinflated', 'C': 'Hypoinflated', 'D': 'Hyperinflated'}",B,C,A
+205,5,5,What is projecting over the right upper quadrant?,"{'A': 'Surgical staples', 'B': 'Medical tape', 'C': 'Surgical clips', 'D': 'None of the above'}",D,C,A
+208,5,8,Are the lungs hyperinflated or hypoinflated?,"{'A': 'Normally inflated', 'B': 'Hypoinflated', 'C': 'Hyperinflated', 'D': 'Both'}",C,B,A
+209,5,9,Is the cardiomediastinal silhouette abnormal?,"{'A': 'Uncertain', 'B': 'No', 'C': 'Possibly', 'D': 'Yes'}",A,B,B
+214,5,14,Are degenerative changes present at the lungs?,"{'A': 'Maybe', 'B': 'Uncertain', 'C': 'No', 'D': 'Yes'}",D,C,A
+216,5,16,Is the lung inflation normal?,"{'A': 'Uncertain', 'B': 'Partially', 'C': 'No', 'D': 'Yes'}",A,C,B
+217,5,17,What is the condition of the lungs in terms of inflation?,"{'A': 'Hyperinflated', 'B': 'Normally inflated', 'C': 'Hypoinflated', 'D': 'Overinflated'}",B,C,C
+219,5,19,Is the cardiomediastinal silhouette enlarged?,"{'A': 'No', 'B': 'Possibly', 'C': 'Uncertain', 'D': 'Yes'}",A,A,B
+227,5,27,Is the lung condition described as hyperinflation?,"{'A': 'No', 'B': 'Uncertain', 'C': 'Yes', 'D': 'Partially'}",C,A,A
+235,5,35,Where do the surgical clips project according to the report?,"{'A': 'Over the left upper quadrant', 'B': 'Over the left lower quadrant', 'C': 'Over the right lower quadrant', 'D': 'Over the right upper quadrant'}",D,D,C
+238,5,38,Is the lung inflation described as normal in the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Uncertain', 'D': 'Partially'}",D,A,A
+248,6,8,Is pleural effusion present according to the report?,"{'A': 'Possibly, but unclear', 'B': 'Yes, a small effusion', 'C': 'Yes, a large effusion', 'D': 'No, no effusion'}",A,D,B
+249,6,9,What can be inferred about the patient's lung condition based on the hyperinflation?,"{'A': 'The patient has pneumonia', 'B': 'The patient has a severe respiratory disease', 'C': 'The patient has a tumor', 'D': 'The patient has made a good inspiratory effort'}",C,D,A
+251,6,11,Can pulmonary nodules be ruled out based on the report?,"{'A': 'Yes, they can be ruled out', 'B': 'Possibly, but more information is needed', 'C': 'Only small nodules can be ruled out', 'D': 'No, they cannot be ruled out'}",D,A,A
+253,6,13,What does the normal upper abdomen indicate?,"{'A': 'The presence of a disease', 'B': 'Abnormal digestive function', 'C': 'The absence of a disease', 'D': 'Normal digestive function'}",D,C,C
+254,6,14,Are acute osseous findings common in this type of report?,"{'A': 'Only in certain contexts', 'B': 'No, they are not common', 'C': 'Yes, they are common', 'D': 'Possibly, but more information is needed'}",A,B,B
+255,6,15,Can a pneumothorax be present without being mentioned in the report?,"{'A': 'No, it is not possible', 'B': 'Yes, it is possible', 'C': 'Possibly, but more information is needed', 'D': 'Only small pneumothoraces can be missed'}",C,A,A
+270,6,30,Can the report be used to monitor the progression of lymphadenopathy?,"{'A': 'Possibly, but more information is needed', 'B': 'Yes, it can be used', 'C': 'No, it cannot be used', 'D': 'Only for certain types of lymphadenopathy'}",D,C,A
+271,6,31,Is the normal upper abdomen significant in the context of lung health?,"{'A': 'No, it is not significant', 'B': 'Possibly, but more information is needed', 'C': 'Yes, it is significant', 'D': 'Only in certain contexts'}",A,A,D
+273,6,33,Can the report be used to diagnose hyperinflation of the lungs?,"{'A': 'Only in certain contexts', 'B': 'Yes, it can be used', 'C': 'Possibly, but more information is needed', 'D': 'No, it cannot be used'}",D,B,B
+280,7,0,What is the presence of pleural effusion in the given radiology report?,"{'A': 'Not mentioned', 'B': 'Present', 'C': 'Absent', 'D': 'Uncertain'}",A,C,B
+282,7,2,Which lobe of the lung shows patchy airspace disease?,"{'A': 'Right upper lobe', 'B': 'Right lower lobe', 'C': 'Left lower lobe', 'D': 'Left upper lobe'}",C,B,A
+287,7,7,Which of the following conditions is NOT mentioned in the report?,"{'A': 'Cardiac abnormality', 'B': 'Pleural effusion', 'C': 'Osseous fracture', 'D': 'Pneumothorax'}",B,C,C
+289,7,9,Is the right lung completely clear of any disease?,"{'A': 'No', 'B': 'Yes', 'C': 'Uncertain', 'D': 'Not mentioned'}",C,A,D
+292,7,12,Which of the following is a finding in the left lung?,"{'A': 'Clear', 'B': 'Patchy airspace disease', 'C': 'Pleural effusion', 'D': 'Pneumothorax'}",A,A,B
+294,7,14,What can be inferred about the osseous structures from the report?,"{'A': 'They are intact', 'B': 'They are not mentioned', 'C': 'They are diseased', 'D': 'They are fractured'}",A,A,D
+295,7,15,Are both lungs clear of disease?,"{'A': 'Yes', 'B': 'Not mentioned', 'C': 'Uncertain', 'D': 'No'}",C,D,D
+296,7,16,In which part of the lung is the airspace disease NOT present?,"{'A': 'Right lower lobe', 'B': 'Both lungs', 'C': 'Left lung', 'D': 'Right upper lobe'}",C,C,B
+304,7,24,Is the right lower lobe clear of disease?,"{'A': 'Not mentioned', 'B': 'Yes', 'C': 'Uncertain', 'D': 'No'}",C,D,D
+305,7,25,Which lung lobe shows no evidence of disease?,"{'A': 'Right upper lobe', 'B': 'Left lower lobe', 'C': 'All of the above (except right lower lobe)', 'D': 'Right lower lobe'}",A,C,D
+306,7,26,What can be said about the presence of pleural effusion and pneumothorax?,"{'A': 'Both are present', 'B': 'One is present, one is absent', 'C': 'Both are absent', 'D': 'Not mentioned'}",C,C,D
+307,7,27,Is there any disease present in the left lung?,"{'A': 'Uncertain', 'B': 'Yes', 'C': 'No', 'D': 'Not mentioned'}",D,C,B
+323,8,3,Which side has a small pleural effusion according to the report?,"{'A': 'Both sides', 'B': 'Only right side', 'C': 'Only left side', 'D': 'Neither side'}",B,A,C
+327,8,7,What type of catheter is present in the right internal jugular?,"{'A': 'Double-lumen', 'B': 'Single-lumen', 'C': 'Quad-lumen', 'D': 'Triple-lumen'}",D,A,C
+332,8,12,On which side is the costophrenic angle blunted?,"{'A': 'Left', 'B': 'Both', 'C': 'Neither', 'D': 'Right'}",D,A,C
+334,8,14,What is the condition of the pulmonary vascularity in relation to being acute?,"{'A': 'Abnormal', 'B': 'Chronic', 'C': 'Appropriate', 'D': 'Acute'}",B,C,A
+336,8,16,Is the size of the heart normal according to the report?,"{'A': 'Unable to determine', 'B': 'No', 'C': 'Possibly', 'D': 'Yes'}",A,B,B
+343,8,23,Is the heart size described as normal in the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Unable to determine', 'D': 'Possibly'}",D,A,B
+344,8,24,What is the nature of the pleural effusions described?,"{'A': 'Small', 'B': 'Moderate', 'C': 'Large', 'D': 'Unable to determine'}",A,A,B
+346,8,26,Is the right internal jugular catheter described as single-lumen?,"{'A': 'Unable to determine', 'B': 'No', 'C': 'Possibly', 'D': 'Yes'}",D,B,B
+347,8,27,What is the condition of the lungs in terms of inflation?,"{'A': 'Hypoinflated', 'B': 'Hyperinflated', 'C': 'Normally inflated', 'D': 'Atelectatic'}",A,B,C
+349,8,29,Is there a description of the heart being of normal size?,"{'A': 'Possibly', 'B': 'No', 'C': 'Yes', 'D': 'Unable to determine'}",D,B,A
+351,8,31,Is cardiomegaly present according to the report?,"{'A': 'Unable to determine', 'B': 'Possibly', 'C': 'Yes', 'D': 'No'}",C,C,B
+353,8,33,What is the nature of the pulmonary vascularity described in the report?,"{'A': 'Appropriate', 'B': 'Decreased', 'C': 'Abnormal', 'D': 'Increased'}",A,A,B
+354,8,34,Is the catheter in the right internal jugular vein single-lumen?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'No', 'D': 'Unable to determine'}",D,C,B
+359,8,39,Is the stability of the catheter in the right internal jugular vein mentioned?,"{'A': 'Unable to determine', 'B': 'Yes, it is stable', 'C': 'Yes, it is unstable', 'D': 'No'}",C,B,A
+360,9,0,What is the status of the lung volumes in the radiology report?,"{'A': 'Low', 'B': 'Normal', 'C': 'Unable to determine', 'D': 'High'}",D,A,A
+361,9,1,How would you describe the cardiomediastinal silhouette based on the report?,"{'A': 'Significantly enlarged', 'B': 'Normal', 'C': 'Reduced', 'D': 'Borderline enlarged'}",D,D,C
+364,9,4,Where is the atelectasis located according to the report?,"{'A': 'Bilateral lung bases', 'B': 'Diffuse throughout both lungs', 'C': 'Right lung base', 'D': 'Left lung base'}",D,C,C
+366,9,6,Is pulmonary edema present according to the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Unable to determine'}",A,A,B
+368,9,8,Where are the surgical clips noted in the report?,"{'A': 'Right lower quadrant', 'B': 'Left upper quadrant', 'C': 'Left lower quadrant', 'D': 'Right upper quadrant'}",A,B,B
+370,9,10,How many pleural effusions are described in the report?,"{'A': 'None', 'B': 'One', 'C': 'Three', 'D': 'Two'}",C,B,B
+371,9,11,Which lung is affected by atelectasis?,"{'A': 'Left lung', 'B': 'Both lungs', 'C': 'Unable to determine', 'D': 'Right lung'}",A,D,D
+372,9,12,Is the hiatal hernia described as small or large?,"{'A': 'Large', 'B': 'Unable to determine', 'C': 'Medium', 'D': 'Small'}",C,A,A
+375,9,15,Are surgical clips present in the report?,"{'A': 'Unable to determine', 'B': 'Possibly', 'C': 'No', 'D': 'Yes'}",A,D,B
+377,9,17,Is the cardiomediastinal silhouette significantly enlarged?,"{'A': 'Yes', 'B': 'Possibly', 'C': 'Unable to determine', 'D': 'No'}",A,D,B
+379,9,19,Are the lung volumes within the normal range?,"{'A': 'Yes', 'B': 'Unable to determine', 'C': 'Possibly', 'D': 'No'}",D,D,B
+381,9,21,How would you describe the size of the hiatal hernia?,"{'A': 'Small', 'B': 'Large', 'C': 'Unable to determine', 'D': 'Medium'}",A,B,C
+382,9,22,Are there any fractures in the osseous structures?,"{'A': 'No', 'B': 'Yes', 'C': 'Unable to determine', 'D': 'Possibly'}",A,A,B
+388,9,28,What is the condition of the lung volumes?,"{'A': 'Unable to determine', 'B': 'Low', 'C': 'High', 'D': 'Normal'}",A,B,B
+392,9,32,Where are the surgical clips located in relation to the abdominal quadrants?,"{'A': 'Left lower quadrant', 'B': 'Right upper quadrant', 'C': 'Left upper quadrant', 'D': 'Right lower quadrant'}",A,C,B
+394,9,34,Is the hiatal hernia small?,"{'A': 'Possibly', 'B': 'Yes', 'C': 'No', 'D': 'Unable to determine'}",D,C,B
+397,9,37,Is the lung volume normal?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Unable to determine'}",C,A,D

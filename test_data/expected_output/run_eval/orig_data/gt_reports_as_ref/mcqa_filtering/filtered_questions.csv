@@ -1,0 +1,35 @@
+Index,Report_ID,Question_ID,Question_Text,Options,Predicted_Answer_with_report,Correct_Answer,Predicted_Answer_without_report
+94,2,14,What can be inferred about the patient's lung condition from the report?,"{'A': 'Diseased', 'B': 'Normal', 'C': 'Inflamed', 'D': 'Abnormal'}",B,B,D
+129,3,9,Are there any masses in the mediastinum?,"{'A': 'Yes, several', 'B': 'Yes, one', 'C': 'No information provided', 'D': 'No'}",D,D,A
+133,3,13,Can pneumothorax be ruled out based on the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Unable to determine'}",B,B,A
+136,3,16,Is free intraperitoneal air visible under the diaphragm?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Unable to determine'}",B,B,A
+148,3,28,Can pleural fluid be ruled out based on the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Unable to determine'}",B,B,A
+154,3,34,Is pneumothorax visible on the radiograph?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Unable to determine'}",B,B,A
+156,3,36,What can be inferred about the presence of pleural fluid?,"{'A': 'It is present', 'B': 'It is not visible', 'C': 'It is possibly present', 'D': 'Unable to determine'}",B,B,C
+182,4,22,Are pneumothorax and pleural effusion both present?,"{'A': 'Yes, both are present', 'B': 'No, neither is present', 'C': 'Yes, but only one is present', 'D': 'Not evaluated'}",B,B,A
+185,4,25,Is pulmonary vascularity decreased?,"{'A': 'Yes, it is decreased', 'B': 'No, it is within normal limits', 'C': 'Possibly decreased', 'D': 'Not evaluated'}",B,B,A
+206,5,6,Is pneumothorax mentioned as a finding in the report?,"{'A': 'Yes, it is present', 'B': 'Yes, it is suspected', 'C': 'No, it is not mentioned as a finding', 'D': 'No, but it is ruled out'}",D,D,C
+210,5,10,Is there any mention of pleural effusion being present?,"{'A': 'Yes, it is present', 'B': 'No, there is no mention of it being present', 'C': 'Yes, it is suspected', 'D': 'No, but it is ruled out'}",D,D,B
+227,5,27,Is pneumothorax ruled out by the report?,"{'A': 'No', 'B': 'Yes', 'C': 'Possibly', 'D': 'Not mentioned'}",B,B,A
+260,6,20,Is pneumothorax present in the lungs?,"{'A': 'Yes, it is present', 'B': 'No, it is not present', 'C': 'Maybe, unclear', 'D': 'Possibly present'}",B,B,A
+296,7,16,What is the description of the opacities in the perihilar region?,"{'A': 'Nodular', 'B': 'Streaky', 'C': 'Patchy', 'D': 'Diffuse'}",B,B,C
+297,7,17,Is peribronchial cuffing mentioned as a finding in the report?,"{'A': 'Yes, it is mentioned', 'B': 'No, it is not mentioned', 'C': ""Maybe, it's unclear"", 'D': 'Not mentioned'}",A,A,B
+303,7,23,Is there any mention of peribronchial cuffing in the report?,"{'A': 'Yes, there is', 'B': 'No, there is not', 'C': ""Maybe, it's unclear"", 'D': 'Not mentioned'}",A,A,B
+315,7,35,Is there any mention of peribronchial cuffing in the lungs?,"{'A': 'Yes, there is', 'B': 'No, there is not', 'C': ""Maybe, it's unclear"", 'D': 'Not mentioned'}",A,A,B
+320,8,0,What is the status of the cardiomegaly in the radiology report?,"{'A': 'Increased', 'B': 'Decreased', 'C': 'Stable', 'D': 'Unknown'}",C,C,A
+322,8,2,What is the status of the aeration of the lung bases?,"{'A': 'Decreased', 'B': 'Improved', 'C': 'Unchanged', 'D': 'Not mentioned'}",B,B,A
+327,8,7,What is the purpose of the catheter mentioned in the report?,"{'A': 'Medication administration', 'B': 'Dialysis', 'C': 'Fluid drainage', 'D': 'Blood sampling'}",B,B,C
+344,8,24,Is the dialysis catheter non-tunneled?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Uncertain'}",B,B,A
+346,8,26,Is the aeration of the lung bases decreased?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Uncertain'}",B,B,A
+358,8,38,Are the lung bases poorly aerated?,"{'A': 'Yes', 'B': 'No', 'C': 'Possibly', 'D': 'Uncertain'}",B,B,A
+363,9,3,What is the status of the right base densities compared to previous observations?,"{'A': 'Worsened', 'B': 'Improved', 'C': 'Unchanged', 'D': 'Not mentioned'}",B,B,D
+365,9,5,What may the left base opacities represent?,"{'A': 'Pneumonia', 'B': 'Atelectasis', 'C': 'Pleural effusion', 'D': 'Pulmonary embolism'}",B,B,C
+368,9,8,What is the location of the air-fluid level in relation to the diaphragm?,"{'A': 'Above the left hemidiaphragm', 'B': 'Below the right hemidiaphragm', 'C': 'Above the right hemidiaphragm', 'D': 'Below the left hemidiaphragm'}",B,B,C
+373,9,13,How have the right base densities changed?,"{'A': 'They have worsened', 'B': 'They have improved', 'C': 'They are unchanged', 'D': 'Not mentioned'}",B,B,D
+376,9,16,Where is the air-fluid level located in the abdomen?,"{'A': 'Lower left', 'B': 'Upper right', 'C': 'Lower right', 'D': 'Upper left'}",B,B,C
+383,9,23,What is the possible cause of the left base opacities?,"{'A': 'Pneumonia', 'B': 'Atelectasis', 'C': 'Pulmonary embolism', 'D': 'Pleural effusion'}",B,B,D
+384,9,24,What are observed in the mediastinum?,"{'A': 'Lymph nodes', 'B': 'Surgical clips and suture lines', 'C': 'Tumors', 'D': 'Cysts'}",B,B,A
+386,9,26,In relation to which diaphragm is the air-fluid level seen?,"{'A': 'Above the left hemidiaphragm', 'B': 'Below the right hemidiaphragm', 'C': 'Above the right hemidiaphragm', 'D': 'Below the left hemidiaphragm'}",B,B,C
+391,9,31,How have the right base densities changed since the previous observation?,"{'A': 'They have worsened', 'B': 'They have improved', 'C': 'They remain unchanged', 'D': 'Not mentioned'}",B,B,D
+394,9,34,Where in the abdomen is the air-fluid level seen?,"{'A': 'Upper left', 'B': 'Upper right', 'C': 'Lower left', 'D': 'Lower right'}",B,B,D
+399,9,39,Which hemidiaphragm is noted to be elevated in the report?,"{'A': 'Right', 'B': 'Left', 'C': 'Both', 'D': 'Neither'}",B,B,A

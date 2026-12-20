@@ -16,7 +16,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PROC = REPO_ROOT / "data/processed/results"
+PROC = REPO_ROOT / "outputs"
 OUT_DIR = REPO_ROOT / "outputs/figures/score_gap_triptychs"
 
 PLOT_ORDER = [

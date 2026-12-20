@@ -57,3 +57,4 @@ results/clustering_work/**/model_seed_1/**/*.npy
 results/clustering_work/**/model_seeds_all/**/clustered_questions*.csv
 results/clustering_work/**/model_seed_1/**/clustered_questions*.csv
 outputs/source_data/
+data/processed/

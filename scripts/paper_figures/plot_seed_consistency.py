@@ -4,7 +4,7 @@ Copied from cluster_results_utils.py. Writes outputs/figures/seed_consistency/ o
 
 Original: Final R2 supplementary figures/tables/Source Data for Exp 4 & 5 (model_seeds_all only).
 
-Reads existing data/processed/clustering/model_seeds_all/ outputs.
+Reads existing outputs/clustering/model_seeds_all/ outputs.
 Does not recompute scores, re-cluster, or call LLMs for naming.
 Re-runnable: picks up cluster_names_K{K}.json when present.
 """
@@ -1531,12 +1531,12 @@ def main() -> int:
         "--clustering-root",
         type=Path,
         default=None,
-        help="Frozen clustering inputs (default: data/processed/clustering)",
+        help="Frozen clustering inputs (default: outputs/clustering)",
     )
     args = ap.parse_args()
     root: Path = args.root
     out: Path = args.out or (root / "outputs/figures/seed_consistency")
-    clustering: Path = args.clustering_root or (root / "data/processed/clustering")
+    clustering: Path = args.clustering_root or (root / "outputs/clustering")
     exp5 = clustering
     out.mkdir(parents=True, exist_ok=True)
 

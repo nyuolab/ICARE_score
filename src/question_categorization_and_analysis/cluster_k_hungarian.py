@@ -39,7 +39,7 @@ from question_categorization_and_analysis.cluster_results_utils import (  # noqa
 
 K20 = 20
 KS_OTHER = (10, 15, 25, 30)
-CLUSTERING_REL = Path("data/processed/clustering")
+CLUSTERING_REL = Path("outputs/clustering")
 OUT_REL = Path("outputs/IU_xray/question_categorization/hungarian")
 TABLE_D_REL = Path("results/clustering_work/final/SuppTableD_concept_consistency_by_K.csv")
 M_REQUIRED = 1_000_000_000.0

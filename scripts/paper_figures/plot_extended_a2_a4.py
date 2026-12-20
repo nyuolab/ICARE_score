@@ -25,7 +25,7 @@ from scipy.stats import kendalltau, pearsonr
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "outputs/figures/extended_a2_a4"
-RADPREF_FROZEN = REPO / "data/processed/results/radpref"
+RADPREF_FROZEN = REPO / "outputs/radpref"
 PAD = 0.02
 DPI = 600
 N_BOOT = 2000
@@ -417,7 +417,7 @@ def export_a4():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
 
-    base_dir = str(REPO / "data/processed/results/iuxray")
+    base_dir = str(REPO / "outputs/IU_xray")
     perturbation_type = "word"
     model_seed, eval_seed = 1, 123
     models = {

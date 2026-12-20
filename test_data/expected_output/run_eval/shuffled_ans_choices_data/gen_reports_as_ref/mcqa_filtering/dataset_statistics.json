@@ -1,0 +1,7 @@
+{
+  "Total_Questions": 400,
+  "Dataset_Accuracy_With_Report": 96.5,
+  "Dataset_Accuracy_Without_Report": 68.75,
+  "Report_Dependent_Questions_count": 118,
+  "Report_Dependent_Questions_percentage": 29.5
+}

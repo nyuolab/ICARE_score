@@ -1,2 +1,0 @@
-dataset,protocol,statistic,point,ci_lo,ci_hi,n_boot,seed,result_class
-ReXVal,clinician_set,inter_rater_agreement,53.026315789473685,46.06451023391812,60.49032856385797,2000,42,alternative_clinician_set
